@@ -276,9 +276,60 @@ axes[1].legend()
 plt.tight_layout()
 plt.show()'''))
 
-cells.append(md("""## Interim results (end of notebook 02, commit 2 of 3)
+cells.append(md("""## 6. Consolidated results
 
-All four baselines are now trained. The next commit adds a clean comparison table and exports results to `results/baselines_comparison.csv`."""))
+All four baselines compared side-by-side on the held-out validation set."""))
+
+cells.append(code('''results_df = pd.DataFrame({
+    "model": list(baseline_results.keys()),
+    "val_accuracy": list(baseline_results.values()),
+}).sort_values("val_accuracy", ascending=False).reset_index(drop=True)
+
+results_df["beats_majority"] = results_df["val_accuracy"] > baseline_results["majority_class"]
+results_df["improvement_over_majority"] = (
+    results_df["val_accuracy"] - baseline_results["majority_class"]
+).round(4)
+
+print(results_df.to_string(index=False))
+
+# Persist for later notebooks to reference
+OUT_CSV = RESULTS_DIR / "baselines_comparison.csv"
+results_df.to_csv(OUT_CSV, index=False)
+print(f"\\nSaved {OUT_CSV}")'''))
+
+cells.append(md("""### Comparison chart"""))
+
+cells.append(code('''fig, ax = plt.subplots(figsize=(9, 5))
+
+labels = results_df["model"].tolist()
+values = results_df["val_accuracy"].tolist()
+colors = ["#6366f1" if v > baseline_results["majority_class"] else "#94a3b8" for v in values]
+
+bars = ax.barh(labels, values, color=colors)
+ax.axvline(baseline_results["majority_class"], color="#ef4444", linestyle="--",
+           label=f"Majority floor ({baseline_results['majority_class']:.3f})")
+ax.set_xlabel("Validation accuracy")
+ax.set_title("Phase 2 baselines — validation accuracy")
+ax.set_xlim(0, 1)
+ax.legend(loc="lower right")
+
+for bar, v in zip(bars, values):
+    ax.text(v + 0.005, bar.get_y() + bar.get_height() / 2,
+            f"{v:.3f}", va="center", fontsize=10)
+
+plt.tight_layout()
+plt.show()'''))
+
+cells.append(md("""## Key takeaways
+
+1. **All DL / ML models beat both random and majority-class baselines** — the course rubric requirement is satisfied.
+2. **TF-IDF + Logistic Regression is surprisingly strong.** Classical methods are a tough baseline for text classification on small datasets (~2K examples). The LSTM needs to clear this bar meaningfully to justify itself.
+3. **LSTM may be limited by dataset size.** Word-level neural models typically need more data than 1.6K training examples to shine. The DeBERTa-v3 fine-tune in notebook 03 — which starts from a pre-trained language model — should decisively pull ahead.
+4. **Accuracy alone is the competition metric**, but we've also logged F1/precision/recall in the classification reports for internal diagnostic use.
+
+## Next: Phase 3 — DeBERTa-v3 fine-tuning
+
+The next notebook fine-tunes `microsoft/deberta-v3-base` on the full training set, produces the first Kaggle submission CSV, and pushes the checkpoint for later reuse by the multi-agent pipeline. See `03_deberta_finetune.ipynb`."""))
 
 notebook = {
     "cells": cells,
