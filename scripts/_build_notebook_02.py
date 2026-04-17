@@ -176,15 +176,109 @@ ax.set_title("TF-IDF + Logistic Regression — confusion matrix")
 plt.tight_layout()
 plt.show()'''))
 
-cells.append(md("""## Interim results
+cells.append(md("""## 5. PyTorch Bi-LSTM (deep learning baseline)
 
-| Model | Validation accuracy |
-|---|---|
-| Random (biased) | see above |
-| Majority class | see above |
-| TF-IDF + LogReg | see above |
+This satisfies the course rubric's requirement to implement at least one deep learning method in PyTorch or TensorFlow. The architecture is intentionally simple — token embeddings fed into a 2-layer bidirectional LSTM, with final hidden states concatenated and passed through a linear classifier.
 
-The deep learning baseline (PyTorch Bi-LSTM) will be added in the next commit."""))
+Reusable components live in `src/baselines.py` so the multi-agent system (later notebooks) can import them."""))
+
+cells.append(code('''# Make src/ importable from the notebook
+if str(PROJECT_ROOT) not in sys.path:
+    sys.path.insert(0, str(PROJECT_ROOT))
+
+import torch
+from torch.utils.data import DataLoader
+
+from src.baselines import (
+    BiLSTMClassifier,
+    TextDataset,
+    Vocabulary,
+    predict_lstm,
+    set_seed,
+    train_lstm,
+)
+
+set_seed(SEED)
+device = "cuda" if torch.cuda.is_available() else "cpu"
+print(f"Device: {device}")
+print(f"PyTorch version: {torch.__version__}")'''))
+
+cells.append(md("""### Build vocabulary
+
+Word-level vocabulary limited to the 30k most frequent tokens that appear at least twice in the training split. Reserved indices: `<pad>=0`, `<unk>=1`."""))
+
+cells.append(code('''vocab = Vocabulary(max_size=30_000, min_freq=2)
+vocab.build(list(X_train))
+print(f"Vocabulary size: {len(vocab):,} tokens")'''))
+
+cells.append(md("""### DataLoaders
+
+Posts are tokenized and padded/truncated to 200 tokens — the EDA notebook showed the 95th percentile word count is well under 200 for this corpus."""))
+
+cells.append(code('''MAX_LEN = 200
+BATCH_SIZE = 32
+
+train_ds = TextDataset(list(X_train), y_train, vocab, max_len=MAX_LEN)
+val_ds = TextDataset(list(X_val), y_val, vocab, max_len=MAX_LEN)
+
+train_loader = DataLoader(train_ds, batch_size=BATCH_SIZE, shuffle=True)
+val_loader = DataLoader(val_ds, batch_size=BATCH_SIZE, shuffle=False)
+
+print(f"Train batches: {len(train_loader)}   Val batches: {len(val_loader)}")'''))
+
+cells.append(md("""### Train
+
+5 epochs with Adam and BCE loss. Reports train/val loss and validation accuracy each epoch."""))
+
+cells.append(code('''model = BiLSTMClassifier(
+    vocab_size=len(vocab),
+    embed_dim=128,
+    hidden_dim=128,
+    num_layers=2,
+    dropout=0.3,
+)
+
+n_params = sum(p.numel() for p in model.parameters() if p.requires_grad)
+print(f"Trainable parameters: {n_params:,}\\n")
+
+history = train_lstm(
+    model, train_loader, val_loader,
+    epochs=5, lr=1e-3, device=device,
+)
+
+# Best val acc across epochs
+lstm_acc = max(history["val_acc"])
+baseline_results["pytorch_bilstm"] = lstm_acc
+print(f"\\nBest validation accuracy: {lstm_acc:.4f}")'''))
+
+cells.append(md("""### Training curves"""))
+
+cells.append(code('''fig, axes = plt.subplots(1, 2, figsize=(12, 4))
+
+epochs_range = range(1, len(history["train_loss"]) + 1)
+axes[0].plot(epochs_range, history["train_loss"], "o-", label="train")
+axes[0].plot(epochs_range, history["val_loss"], "s-", label="val")
+axes[0].set_xlabel("Epoch")
+axes[0].set_ylabel("BCE loss")
+axes[0].set_title("Loss over epochs")
+axes[0].legend()
+
+axes[1].plot(epochs_range, history["val_acc"], "o-", color="#6366f1")
+axes[1].axhline(baseline_results["tfidf_logreg"], color="#ef4444", linestyle="--",
+                label=f"TF-IDF+LogReg ({baseline_results['tfidf_logreg']:.3f})")
+axes[1].axhline(baseline_results["majority_class"], color="#22c55e", linestyle="--",
+                label=f"Majority ({baseline_results['majority_class']:.3f})")
+axes[1].set_xlabel("Epoch")
+axes[1].set_ylabel("Validation accuracy")
+axes[1].set_title("LSTM validation accuracy vs baselines")
+axes[1].legend()
+
+plt.tight_layout()
+plt.show()'''))
+
+cells.append(md("""## Interim results (end of notebook 02, commit 2 of 3)
+
+All four baselines are now trained. The next commit adds a clean comparison table and exports results to `results/baselines_comparison.csv`."""))
 
 notebook = {
     "cells": cells,
