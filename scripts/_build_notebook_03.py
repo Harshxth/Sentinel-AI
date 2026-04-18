@@ -178,9 +178,146 @@ print(f"Model: {model.config.model_type}")
 print(f"Total parameters:     {n_params:>12,}")
 print(f"Trainable parameters: {n_trainable:>12,}")'''))
 
-cells.append(md("""## Progress: setup complete
+cells.append(md("""## 5. Training configuration
 
-Everything is ready for training — tokenizer, datasets, and model are initialized. The training loop and Kaggle submission come in the next commits."""))
+**Hyperparameters** (chosen to match standard DeBERTa fine-tuning recipes for small text datasets):
+
+| Hyper | Value | Rationale |
+|---|---|---|
+| Learning rate | 2e-5 | Standard for DeBERTa-v3-base |
+| Batch size | 16 | Fits on a 16 GB GPU; reduce if OOM |
+| Epochs | 3 | Small dataset (~1.6k train); avoids overfitting |
+| Weight decay | 0.01 | Mild regularization |
+| Warmup ratio | 0.1 | First 10% of steps linearly warm up LR |
+| Max seq length | 256 | p95 token length is well below this |
+| Mixed precision | fp16 (if CUDA) | ~2x speedup on modern GPUs |"""))
+
+cells.append(code('''from transformers import (
+    DataCollatorWithPadding,
+    Trainer,
+    TrainingArguments,
+)
+
+CHECKPOINT_DIR = MODELS_DIR / "deberta_finetuned"
+
+training_args = TrainingArguments(
+    output_dir=str(CHECKPOINT_DIR),
+    overwrite_output_dir=True,
+    num_train_epochs=3,
+    per_device_train_batch_size=16,
+    per_device_eval_batch_size=32,
+    learning_rate=2e-5,
+    weight_decay=0.01,
+    warmup_ratio=0.1,
+    eval_strategy="epoch",
+    save_strategy="epoch",
+    save_total_limit=2,
+    load_best_model_at_end=True,
+    metric_for_best_model="accuracy",
+    greater_is_better=True,
+    logging_strategy="steps",
+    logging_steps=25,
+    fp16=(device == "cuda"),
+    report_to="none",
+    seed=SEED,
+)
+
+data_collator = DataCollatorWithPadding(tokenizer=tokenizer)
+
+trainer = Trainer(
+    model=model,
+    args=training_args,
+    train_dataset=train_ds,
+    eval_dataset=val_ds,
+    tokenizer=tokenizer,
+    data_collator=data_collator,
+    compute_metrics=compute_accuracy,
+)
+
+print(f"Checkpoint dir: {CHECKPOINT_DIR}")
+print(f"Total training steps: ~{(len(train_ds) // 16) * 3}")'''))
+
+cells.append(md("""## 6. Fine-tune
+
+Training runs for 3 epochs with per-epoch evaluation. The best checkpoint (by validation accuracy) is automatically reloaded at the end thanks to `load_best_model_at_end=True`."""))
+
+cells.append(code('''train_result = trainer.train()
+
+# Persist metrics
+metrics = train_result.metrics
+print("\\nTraining metrics:")
+for k, v in metrics.items():
+    print(f"  {k}: {v:.4f}" if isinstance(v, float) else f"  {k}: {v}")
+
+# Save the tokenizer alongside the best model
+trainer.save_model(str(CHECKPOINT_DIR))
+tokenizer.save_pretrained(str(CHECKPOINT_DIR))
+print(f"\\nBest model saved to {CHECKPOINT_DIR}")'''))
+
+cells.append(md("""## 7. Evaluate on validation set"""))
+
+cells.append(code('''eval_metrics = trainer.evaluate()
+print("Validation metrics:")
+for k, v in eval_metrics.items():
+    print(f"  {k}: {v:.4f}" if isinstance(v, float) else f"  {k}: {v}")
+
+deberta_val_acc = eval_metrics["eval_accuracy"]
+print(f"\\nDeBERTa validation accuracy: {deberta_val_acc:.4f}")'''))
+
+cells.append(md("""### Confusion matrix + classification report"""))
+
+cells.append(code('''from sklearn.metrics import classification_report, confusion_matrix
+
+val_predictions = trainer.predict(val_ds)
+val_preds = np.argmax(val_predictions.predictions, axis=-1)
+val_labels = np.array(val_ds["label"])
+
+cm = confusion_matrix(val_labels, val_preds)
+fig, ax = plt.subplots(figsize=(5, 4))
+sns.heatmap(cm, annot=True, fmt="d", cmap="Blues",
+            xticklabels=["Not stressed", "Stressed"],
+            yticklabels=["Not stressed", "Stressed"], ax=ax)
+ax.set_xlabel("Predicted")
+ax.set_ylabel("True")
+ax.set_title("DeBERTa-v3 fine-tuned — confusion matrix")
+plt.tight_layout()
+plt.show()
+
+print("\\nClassification report on validation set:")
+print(classification_report(val_labels, val_preds, target_names=["not stressed", "stressed"]))'''))
+
+cells.append(md("""### Loss curves from the training log"""))
+
+cells.append(code('''log_history = trainer.state.log_history
+
+train_logs = [entry for entry in log_history if "loss" in entry and "eval_loss" not in entry]
+eval_logs = [entry for entry in log_history if "eval_loss" in entry]
+
+fig, axes = plt.subplots(1, 2, figsize=(12, 4))
+
+# Training loss
+steps = [e["step"] for e in train_logs]
+losses = [e["loss"] for e in train_logs]
+axes[0].plot(steps, losses, "o-", markersize=3, alpha=0.6)
+axes[0].set_xlabel("Training step")
+axes[0].set_ylabel("Training loss")
+axes[0].set_title("Training loss over steps")
+
+# Validation metrics per epoch
+eval_steps = [e["step"] for e in eval_logs]
+eval_losses = [e["eval_loss"] for e in eval_logs]
+eval_accs = [e["eval_accuracy"] for e in eval_logs]
+
+ax_twin = axes[1].twinx()
+axes[1].plot(eval_steps, eval_losses, "o-", color="#ef4444", label="val loss")
+ax_twin.plot(eval_steps, eval_accs, "s-", color="#6366f1", label="val accuracy")
+axes[1].set_xlabel("Training step")
+axes[1].set_ylabel("Validation loss", color="#ef4444")
+ax_twin.set_ylabel("Validation accuracy", color="#6366f1")
+axes[1].set_title("Validation loss and accuracy per epoch")
+
+plt.tight_layout()
+plt.show()'''))
 
 notebook = {
     "cells": cells,
