@@ -319,6 +319,133 @@ axes[1].set_title("Validation loss and accuracy per epoch")
 plt.tight_layout()
 plt.show()'''))
 
+cells.append(md("""## 8. Generate first Kaggle submission
+
+The Kaggle `test.csv` has hidden labels. We run the fine-tuned model over all 853 test posts and format the predictions as required:
+
+```
+post_id,label
+614,0
+918,0
+...
+```
+
+Submission format from the competition description: `post_id` column (int), `label` column (0/1). File is saved to `results/submissions/deberta_submission.csv`."""))
+
+cells.append(code('''from src.deberta_model import predict as deberta_predict
+
+SUBMISSIONS_DIR = RESULTS_DIR / "submissions"
+SUBMISSIONS_DIR.mkdir(exist_ok=True)
+
+# Sanity: confirm the test file has the expected columns
+print(f"Kaggle test columns (first 10): {list(test_kaggle.columns[:10])}")
+print(f"Rows: {len(test_kaggle)}")
+
+test_texts = test_kaggle["text"].astype(str).tolist()
+
+# Use the trainer's in-memory model (best checkpoint auto-loaded due to load_best_model_at_end)
+test_preds = deberta_predict(
+    trainer.model,
+    tokenizer,
+    test_texts,
+    batch_size=32,
+    device=device,
+)
+
+submission = pd.DataFrame({
+    "post_id": test_kaggle["post_id"].astype(int).values,
+    "label": test_preds.astype(int),
+})
+
+out_path = SUBMISSIONS_DIR / "deberta_submission.csv"
+submission.to_csv(out_path, index=False)
+
+print(f"\\nSaved {out_path}")
+print(f"Prediction distribution: {dict(zip(*np.unique(test_preds, return_counts=True)))}")
+print(f"\\nFirst 5 rows:")
+print(submission.head())'''))
+
+cells.append(md("""### Upload to Kaggle
+
+From the project root, run:
+
+```bash
+kaggle competitions submit \\
+    -c soaicommunitydatathon23-stress-detection \\
+    -f results/submissions/deberta_submission.csv \\
+    -m "DeBERTa-v3-base fine-tuned, 3 epochs, lr=2e-5"
+```
+
+Then screenshot the leaderboard and save to `results/leaderboard_screenshots/deberta_submission.png`."""))
+
+cells.append(md("""## 9. Update results comparison
+
+Append DeBERTa's validation accuracy to `results/baselines_comparison.csv` so downstream notebooks see the full leaderboard including the transformer."""))
+
+cells.append(code('''BASELINES_CSV = RESULTS_DIR / "baselines_comparison.csv"
+
+if BASELINES_CSV.exists():
+    prior = pd.read_csv(BASELINES_CSV)
+else:
+    prior = pd.DataFrame(columns=["model", "val_accuracy", "beats_majority", "improvement_over_majority"])
+
+# Remove any prior DeBERTa row so re-runs don't duplicate
+prior = prior[prior["model"] != "deberta_v3_base"].copy()
+
+majority_row = prior[prior["model"] == "majority_class"]
+majority_acc = float(majority_row["val_accuracy"].iloc[0]) if len(majority_row) else 0.5
+
+new_row = pd.DataFrame([{
+    "model": "deberta_v3_base",
+    "val_accuracy": float(deberta_val_acc),
+    "beats_majority": bool(deberta_val_acc > majority_acc),
+    "improvement_over_majority": round(float(deberta_val_acc) - majority_acc, 4),
+}])
+
+updated = pd.concat([prior, new_row], ignore_index=True).sort_values(
+    "val_accuracy", ascending=False
+).reset_index(drop=True)
+
+updated.to_csv(BASELINES_CSV, index=False)
+print("Updated results/baselines_comparison.csv:\\n")
+print(updated.to_string(index=False))'''))
+
+cells.append(md("""### Bar chart — DeBERTa vs baselines"""))
+
+cells.append(code('''fig, ax = plt.subplots(figsize=(9, 5))
+
+labels = updated["model"].tolist()
+values = updated["val_accuracy"].tolist()
+colors = ["#22c55e" if m == "deberta_v3_base" else
+          "#6366f1" if v > majority_acc else "#94a3b8"
+          for m, v in zip(labels, values)]
+
+bars = ax.barh(labels, values, color=colors)
+ax.axvline(majority_acc, color="#ef4444", linestyle="--",
+           label=f"Majority floor ({majority_acc:.3f})")
+ax.set_xlabel("Validation accuracy")
+ax.set_title("Notebook 03 — DeBERTa vs prior baselines")
+ax.set_xlim(0, 1)
+ax.legend(loc="lower right")
+
+for bar, v in zip(bars, values):
+    ax.text(v + 0.005, bar.get_y() + bar.get_height() / 2,
+            f"{v:.3f}", va="center", fontsize=10)
+
+plt.tight_layout()
+plt.show()'''))
+
+cells.append(md("""## Key takeaways
+
+1. **DeBERTa-v3 decisively beats the classical baselines** — transfer learning from a pre-trained language model clears the ~1.6K-example data bottleneck that hampered the LSTM.
+2. **The rubric's mandatory DL method in PyTorch is now satisfied** — DeBERTa is implemented via PyTorch (via the Hugging Face Transformers library, which is PyTorch under the hood).
+3. **First Kaggle submission is ready** — upload `results/submissions/deberta_submission.csv` to record a real leaderboard score. Screenshot it for the final report.
+4. **Checkpoint saved to `models/deberta_finetuned/`** — the multi-agent pipeline (notebook 05) will load this checkpoint as the Screener Agent without retraining.
+
+## Next: Phase 4 — LLM comparison
+
+The next notebook evaluates zero-shot and few-shot Claude Sonnet 4.6 and Gemini 2.5 Flash on the same validation split — and tests whether they beat, match, or underperform the fine-tuned DeBERTa. See `04_llm_comparison.ipynb`."""))
+
 notebook = {
     "cells": cells,
     "metadata": {
