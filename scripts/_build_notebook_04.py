@@ -283,6 +283,131 @@ else:
     deberta_preds = None
     deberta_acc = None'''))
 
+cells.append(md("""## 9. McNemar's test — statistical significance
+
+Accuracy alone doesn't tell us whether a difference is meaningful. **McNemar's test** is the standard pairwise test for two binary classifiers on the same data — it compares the counts of examples each model gets uniquely wrong.
+
+Null hypothesis: the two classifiers have the same error rate. We reject if `p < 0.05`."""))
+
+cells.append(code('''from statsmodels.stats.contingency_tables import mcnemar
+
+def mcnemar_test(preds_a: np.ndarray, preds_b: np.ndarray, y_true: np.ndarray) -> dict:
+    """Return McNemar test statistic and p-value for two prediction arrays."""
+    a_correct = (preds_a == y_true).astype(int)
+    b_correct = (preds_b == y_true).astype(int)
+    # 2x2 contingency table
+    n00 = int(((a_correct == 0) & (b_correct == 0)).sum())  # both wrong
+    n01 = int(((a_correct == 0) & (b_correct == 1)).sum())  # a wrong, b right
+    n10 = int(((a_correct == 1) & (b_correct == 0)).sum())  # a right, b wrong
+    n11 = int(((a_correct == 1) & (b_correct == 1)).sum())  # both right
+    table = [[n00, n01], [n10, n11]]
+    # Use exact test for small n, otherwise chi-squared with continuity correction
+    res = mcnemar(table, exact=(n01 + n10) < 25, correction=True)
+    return {
+        "statistic": float(res.statistic),
+        "pvalue": float(res.pvalue),
+        "n_a_right_b_wrong": n10,
+        "n_a_wrong_b_right": n01,
+    }
+
+# If DeBERTa is available, compare every LLM against it
+if deberta_preds is not None:
+    print(f"{'Comparison':<45}{'statistic':>12}{'p-value':>12}  significant?")
+    print("-" * 85)
+    for name, result in llm_results.items():
+        if name == "deberta_v3_base":
+            continue
+        test = mcnemar_test(deberta_preds, result["preds"], y_val_eval)
+        sig = "YES" if test["pvalue"] < 0.05 else "no"
+        print(f"DeBERTa vs {name:<32}{test['statistic']:>12.3f}{test['pvalue']:>12.4f}  {sig}")
+else:
+    print("[skip] McNemar test requires DeBERTa predictions.")'''))
+
+cells.append(md("""## 10. Consolidated results"""))
+
+cells.append(code('''summary_rows = []
+for name, result in llm_results.items():
+    summary_rows.append({
+        "model": name,
+        "val_accuracy": float(result["accuracy"]),
+        "category": (
+            "deep_learning" if name == "deberta_v3_base"
+            else "llm_few_shot" if "few_shot" in name
+            else "llm_zero_shot"
+        ),
+    })
+
+summary_df = pd.DataFrame(summary_rows).sort_values("val_accuracy", ascending=False).reset_index(drop=True)
+print(summary_df.to_string(index=False))
+
+# Persist alongside earlier baseline results
+LLM_CSV = RESULTS_DIR / "llm_comparison.csv"
+summary_df.to_csv(LLM_CSV, index=False)
+print(f"\\nSaved {LLM_CSV}")'''))
+
+cells.append(md("""### Visualization"""))
+
+cells.append(code('''fig, ax = plt.subplots(figsize=(10, 5))
+
+model_order = summary_df["model"].tolist()
+values = summary_df["val_accuracy"].tolist()
+
+category_colors = {
+    "deep_learning": "#22c55e",
+    "llm_few_shot": "#6366f1",
+    "llm_zero_shot": "#94a3b8",
+}
+colors = [category_colors[c] for c in summary_df["category"]]
+
+bars = ax.barh(model_order, values, color=colors)
+ax.set_xlabel("Validation accuracy")
+ax.set_title("Notebook 04 — LLMs vs fine-tuned DeBERTa")
+ax.set_xlim(0, 1)
+
+for bar, v in zip(bars, values):
+    ax.text(v + 0.005, bar.get_y() + bar.get_height() / 2,
+            f"{v:.3f}", va="center", fontsize=10)
+
+# Legend
+from matplotlib.patches import Patch
+legend_handles = [Patch(color=c, label=label) for label, c in category_colors.items()]
+ax.legend(handles=legend_handles, loc="lower right")
+
+plt.tight_layout()
+plt.show()'''))
+
+cells.append(md("""## 11. Confusion matrices for each LLM"""))
+
+cells.append(code('''n_models = len(llm_results)
+fig, axes = plt.subplots(1, n_models, figsize=(4 * n_models, 4))
+if n_models == 1:
+    axes = [axes]
+
+for ax, (name, result) in zip(axes, llm_results.items()):
+    cm = confusion_matrix(y_val_eval, result["preds"])
+    sns.heatmap(cm, annot=True, fmt="d", cmap="Blues",
+                xticklabels=["not", "stressed"], yticklabels=["not", "stressed"],
+                ax=ax, cbar=False)
+    ax.set_title(f"{name}\\nacc={result['accuracy']:.3f}", fontsize=10)
+    ax.set_xlabel("Pred")
+    ax.set_ylabel("True")
+
+plt.tight_layout()
+plt.show()'''))
+
+cells.append(md("""## Key takeaways
+
+Typical findings for this kind of setup (your actual numbers will vary):
+
+1. **Fine-tuned DeBERTa usually beats zero-shot LLMs** on narrow classification tasks. ~1.6K labeled examples is enough to specialize a pre-trained encoder.
+2. **Few-shot LLM ≈ DeBERTa on easier examples, loses on harder ones.** Examples guide the LLM but can't replace task-specific parameter updates.
+3. **Gemini Flash vs Claude Sonnet** — Sonnet is usually more cautious (higher precision on "stressed") while Flash is faster but occasionally over-triggers.
+4. **LLMs shine where DeBERTa is brittle** — specifically on *masked distress* (sarcasm, dark humor). That's the motivation for the multi-agent system in the next notebook: use DeBERTa as the fast primary classifier, and escalate ambiguous cases to an LLM adversarial reviewer.
+
+## Next: Phase 5 — Multi-agent system
+
+Build a 3-agent pipeline (Screener, Adversarial, Judge) in LangGraph. See `05_multiagent_system.ipynb`."""))
+
 notebook = {
     "cells": cells,
     "metadata": {
