@@ -1,0 +1,206 @@
+"""
+Thin wrappers around Anthropic Claude and Google Gemini SDKs with:
+
+- API keys loaded from `.env` via `python-dotenv`
+- Disk-based caching so re-running a notebook does NOT re-spend API credits
+- Simple exponential-backoff retry on rate limits
+
+Usage:
+    from src.llm_clients import ClaudeClient, GeminiClient
+
+    claude = ClaudeClient(model="claude-sonnet-4-6")
+    answer = claude.classify(
+        text="I can't sleep and my heart is racing.",
+        system="You are a mental health classifier...",
+    )
+"""
+from __future__ import annotations
+
+import hashlib
+import os
+import time
+from pathlib import Path
+
+from dotenv import load_dotenv
+
+load_dotenv()
+
+CACHE_DIR = Path(__file__).resolve().parent.parent / ".llm_cache"
+CACHE_DIR.mkdir(exist_ok=True)
+
+
+def _cache_key(provider: str, model: str, prompt: str, system: str) -> str:
+    blob = f"{provider}|{model}|{system}|{prompt}".encode("utf-8")
+    return hashlib.sha256(blob).hexdigest()[:20]
+
+
+def _cache_get(key: str) -> str | None:
+    path = CACHE_DIR / f"{key}.txt"
+    return path.read_text(encoding="utf-8") if path.exists() else None
+
+
+def _cache_set(key: str, value: str) -> None:
+    (CACHE_DIR / f"{key}.txt").write_text(value, encoding="utf-8")
+
+
+class ClaudeClient:
+    """Wrapper around the Anthropic SDK with caching and retry."""
+
+    def __init__(self, model: str = "claude-sonnet-4-6", max_tokens: int = 16) -> None:
+        self.model = model
+        self.max_tokens = max_tokens
+        self._client = None  # lazy init so import doesn't fail without a key
+
+    def _ensure_client(self):
+        if self._client is None:
+            try:
+                from anthropic import Anthropic
+            except ImportError as e:
+                raise ImportError(
+                    "The 'anthropic' package is required. Run: pip install anthropic"
+                ) from e
+            api_key = os.environ.get("ANTHROPIC_API_KEY")
+            if not api_key:
+                raise RuntimeError(
+                    "ANTHROPIC_API_KEY is not set. Add it to your .env file "
+                    "(get one at https://console.anthropic.com)."
+                )
+            self._client = Anthropic(api_key=api_key)
+        return self._client
+
+    def classify(
+        self,
+        text: str,
+        *,
+        system: str,
+        user_template: str = "Post:\n{text}\n\nLabel:",
+        max_tokens: int | None = None,
+        use_cache: bool = True,
+    ) -> str:
+        prompt = user_template.format(text=text)
+        key = _cache_key("claude", self.model, prompt, system)
+
+        if use_cache:
+            cached = _cache_get(key)
+            if cached is not None:
+                return cached
+
+        client = self._ensure_client()
+        last_exc: Exception | None = None
+        for attempt in range(3):
+            try:
+                resp = client.messages.create(
+                    model=self.model,
+                    max_tokens=max_tokens or self.max_tokens,
+                    system=system,
+                    messages=[{"role": "user", "content": prompt}],
+                )
+                content = resp.content[0].text.strip()
+                if use_cache:
+                    _cache_set(key, content)
+                return content
+            except Exception as exc:  # noqa: BLE001
+                last_exc = exc
+                msg = str(exc).lower()
+                if ("rate" in msg or "overloaded" in msg) and attempt < 2:
+                    time.sleep(2 ** attempt)
+                    continue
+                raise
+        raise RuntimeError(f"Claude classify failed after retries: {last_exc}")
+
+
+class GeminiClient:
+    """Wrapper around the Google Generative AI SDK with caching and retry."""
+
+    def __init__(self, model: str = "gemini-2.5-flash", max_tokens: int = 16) -> None:
+        self.model = model
+        self.max_tokens = max_tokens
+        self._model_obj = None
+
+    def _ensure_client(self):
+        if self._model_obj is None:
+            try:
+                import google.generativeai as genai
+            except ImportError as e:
+                raise ImportError(
+                    "The 'google-generativeai' package is required. "
+                    "Run: pip install google-generativeai"
+                ) from e
+            api_key = os.environ.get("GOOGLE_AI_API_KEY")
+            if not api_key:
+                raise RuntimeError(
+                    "GOOGLE_AI_API_KEY is not set. Add it to your .env file "
+                    "(get one at https://aistudio.google.com)."
+                )
+            genai.configure(api_key=api_key)
+            self._model_obj = genai.GenerativeModel(self.model)
+        return self._model_obj
+
+    def classify(
+        self,
+        text: str,
+        *,
+        system: str,
+        user_template: str = "Post:\n{text}\n\nLabel:",
+        max_tokens: int | None = None,
+        use_cache: bool = True,
+    ) -> str:
+        prompt = user_template.format(text=text)
+        full = f"{system}\n\n{prompt}"
+        key = _cache_key("gemini", self.model, prompt, system)
+
+        if use_cache:
+            cached = _cache_get(key)
+            if cached is not None:
+                return cached
+
+        model_obj = self._ensure_client()
+        last_exc: Exception | None = None
+        for attempt in range(3):
+            try:
+                resp = model_obj.generate_content(
+                    full,
+                    generation_config={
+                        "max_output_tokens": max_tokens or self.max_tokens,
+                        "temperature": 0.0,
+                    },
+                )
+                content = (resp.text or "").strip()
+                if use_cache:
+                    _cache_set(key, content)
+                return content
+            except Exception as exc:  # noqa: BLE001
+                last_exc = exc
+                msg = str(exc).lower()
+                if ("rate" in msg or "quota" in msg or "deadline" in msg) and attempt < 2:
+                    time.sleep(2 ** attempt)
+                    continue
+                raise
+        raise RuntimeError(f"Gemini classify failed after retries: {last_exc}")
+
+
+def parse_stress_label(raw: str) -> int | None:
+    """
+    Map a model's free-text response to an integer label.
+
+    Returns 1 for "stressed", 0 for "not stressed", None if unparseable.
+    Permissive to capitalization and surrounding punctuation.
+    """
+    if not raw:
+        return None
+    s = raw.lower().strip().strip(".'\"!?()[]{}")
+    if s.startswith("stressed"):
+        return 1
+    if s.startswith("not") or s.startswith("no"):
+        return 0
+    if "not stressed" in s or "not-stressed" in s:
+        return 0
+    if "stressed" in s:
+        return 1
+    # fall-through: try first word
+    first = s.split()[0] if s.split() else ""
+    if first in {"1", "true", "yes"}:
+        return 1
+    if first in {"0", "false"}:
+        return 0
+    return None
