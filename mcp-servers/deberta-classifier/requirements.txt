@@ -1,0 +1,10 @@
+# Minimum dependencies to run the MCP server.
+# If you've already installed the project's top-level requirements.txt
+# (via `pip install -r requirements.txt`), you do NOT need to install these
+# separately — they are a subset.
+
+mcp>=1.0
+torch>=2.1
+transformers>=4.40
+anthropic>=0.40
+python-dotenv>=1.0
