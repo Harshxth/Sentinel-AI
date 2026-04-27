@@ -810,93 +810,30 @@ function slideTitle(s, title, sub) {
 }
 
 // ============================================================================
-// Slide 12 — Conclusion + Thank you (forest bg)
+// Slide 12 — Thank you (minimal, forest bg)
 // ============================================================================
 {
   const s = pres.addSlide();
   s.background = { color: C.forest };
 
-  // Top label
-  s.addText("11  ·  CONCLUSION", {
-    x: 0.7, y: 0.6, w: 6.0, h: 0.3,
-    fontSize: 11, color: C.warmLt, fontFace: F.body, bold: true, charSpacing: 6,
-  });
-
-  // Main thank you
+  // Centered "Thank you"
   s.addText("Thank you.", {
-    x: 0.7, y: 1.2, w: 12, h: 1.4,
-    fontSize: 92, color: C.cream, fontFace: F.display, bold: true,
-  });
-  s.addText("Three rubric requirements + one novel contribution.", {
-    x: 0.7, y: 2.6, w: 12, h: 0.5,
-    fontSize: 18, color: C.warmLt, fontFace: F.body, italic: true,
+    x: 0.5, y: 2.6, w: 12.3, h: 1.6,
+    fontSize: 130, color: C.cream, fontFace: F.display, bold: true,
+    align: "center",
   });
 
-  // Two-column summary
-  // Left: rubric satisfied
-  s.addShape("rect", {
-    x: 0.7, y: 3.4, w: 5.7, h: 0.4,
-    fill: { color: C.warmLt }, line: { color: C.warmLt },
-  });
-  s.addText("✓  Rubric satisfied", {
-    x: 0.85, y: 3.4, w: 5.5, h: 0.4,
-    fontSize: 13, color: C.forestDk, fontFace: F.body, bold: true, valign: "middle",
-  });
-  const reqs = [
-    "Beat baselines · RoBERTa +33pp over majority",
-    "PyTorch DL method · RoBERTa fine-tune",
-    "LLM vs DL comparison + McNemar test",
-    "Ablation across 7 configurations",
-    "Ethical considerations + audit trail",
-  ];
-  reqs.forEach((r, i) => {
-    s.addText("•  " + r, {
-      x: 0.9, y: 3.95 + i * 0.4, w: 5.5, h: 0.35,
-      fontSize: 12, color: C.cream, fontFace: F.body,
-    });
-  });
-
-  // Right: novel contribution
-  s.addShape("rect", {
-    x: 6.9, y: 3.4, w: 5.9, h: 0.4,
-    fill: { color: C.warm }, line: { color: C.warm },
-  });
-  s.addText("★  Novel contribution", {
-    x: 7.05, y: 3.4, w: 5.7, h: 0.4,
-    fontSize: 13, color: C.cream, fontFace: F.body, bold: true, valign: "middle",
-  });
-  s.addText("Confidence-gated multi-agent routing", {
-    x: 7.05, y: 3.95, w: 5.7, h: 0.4,
-    fontSize: 14, color: C.cream, fontFace: F.body, bold: true,
-  });
-  const novel = [
-    "$0.73 / 1k posts · 14× cheaper than naive ensemble",
-    "+1.17 pp over DeBERTa-only on Kaggle test set",
-    "Tied #2 of 19 teams — top 11% all-time",
-    "55+ commits · 7 reproducible notebooks",
-    "MCP server + 2 Streamlit demos open-sourced",
-  ];
-  novel.forEach((n, i) => {
-    const isMetric = n.startsWith("$") || n.includes("+1.17") || n.includes("#2");
-    s.addText("•  " + n, {
-      x: 7.05, y: 4.45 + i * 0.4, w: 5.7, h: 0.35,
-      fontSize: 12, color: isMetric ? C.warmLt : C.cream,
-      fontFace: F.body, bold: isMetric,
-    });
-  });
-
-  // Bottom strip
+  // Accent rule
   s.addShape("line", {
-    x: 0.7, y: 6.6, w: 12, h: 0,
-    line: { color: C.warmLt, width: 1 },
+    x: 6.16, y: 4.3, w: 1.0, h: 0,
+    line: { color: C.warm, width: 3 },
   });
-  s.addText("github.com/Harshxth/Sentinel-AI", {
-    x: 0.7, y: 6.75, w: 8, h: 0.3,
-    fontSize: 11, color: C.warmLt, fontFace: F.body, italic: true,
-  });
+
+  // Single line below
   s.addText("Questions?", {
-    x: 9.0, y: 6.75, w: 4, h: 0.3,
-    fontSize: 14, color: C.cream, fontFace: F.body, bold: true, align: "right",
+    x: 0.5, y: 4.5, w: 12.3, h: 0.6,
+    fontSize: 28, color: C.warmLt, fontFace: F.body, italic: true,
+    align: "center",
   });
 }
 
