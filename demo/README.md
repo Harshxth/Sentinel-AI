@@ -1,11 +1,27 @@
-# Sentinel AI — Streamlit Demo
+# Sentinel AI — Streamlit Demos
 
-Interactive UI for the multi-agent stress detection pipeline.
+Two interactive UIs are available:
 
-## Run
+## 1. Community Watcher (recommended) ⭐
+
+A live moderator dashboard that **watches a stream of incoming social-media posts**, classifies each one through the multi-agent pipeline, and routes flagged posts into a moderator queue for human review. **This is the actual product.**
 
 ```bash
-# From project root
+streamlit run demo/community_watcher.py
+```
+
+Features:
+- Real-time stats: posts screened, escalated to LLM, flagged for review
+- Live feed showing each post being analyzed (color-coded: green = OK, orange = LLM-reviewed, red = flagged)
+- Moderator queue (right panel) with only the flagged posts
+- Adjustable escalation threshold and stream speed
+- 30 pre-loaded simulated subreddit posts (`demo/sample_feed.py`) covering casual, crisis, masked-distress, and ambiguous cases
+
+## 2. Single-post Analyzer
+
+Paste-and-classify mode — useful for testing one post at a time and seeing the full audit trail.
+
+```bash
 streamlit run demo/app.py
 ```
 
