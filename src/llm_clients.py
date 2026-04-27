@@ -114,7 +114,10 @@ class ClaudeClient:
 class GeminiClient:
     """Wrapper around the Google Generative AI SDK with caching and retry."""
 
-    def __init__(self, model: str = "gemini-2.5-flash", max_tokens: int = 16) -> None:
+    def __init__(self, model: str = "gemini-2.5-flash", max_tokens: int = 256) -> None:
+        # Gemini 2.5 models reason internally before answering, so a small
+        # max_tokens budget gets eaten by reasoning. 256 leaves headroom; the
+        # actual answer (`stressed` / `not stressed`) is only ~3 tokens.
         self.model = model
         self.max_tokens = max_tokens
         self._model_obj = None
@@ -167,7 +170,20 @@ class GeminiClient:
                         "temperature": 0.0,
                     },
                 )
-                content = (resp.text or "").strip()
+                content = ""
+                # Gemini sometimes finishes with MAX_TOKENS or SAFETY and
+                # `resp.text` raises; harvest whatever text we can without crashing.
+                try:
+                    content = (resp.text or "").strip()
+                except Exception:
+                    if getattr(resp, "candidates", None):
+                        try:
+                            parts = resp.candidates[0].content.parts
+                            content = "".join(
+                                getattr(p, "text", "") for p in parts
+                            ).strip()
+                        except Exception:
+                            content = ""
                 if use_cache:
                     _cache_set(key, content)
                 return content
