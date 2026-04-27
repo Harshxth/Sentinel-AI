@@ -116,8 +116,8 @@ for df in (train_full, test_kaggle):
     if "post_id.1" in df.columns:
         df.drop(columns=["post_id.1"], inplace=True)
 
-X = train_full["text"].values
-y = train_full["label"].values
+X = train_full["text"].astype(str).to_numpy(dtype=object)
+y = train_full["label"].to_numpy(dtype=int)
 X_train, X_val, y_train, y_val = train_test_split(
     X, y, test_size=0.2, stratify=y, random_state=SEED
 )
