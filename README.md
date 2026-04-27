@@ -141,16 +141,16 @@ Validation set: 20% stratified split of `train.csv` (398 posts), seed 42.
 
 | Approach | Val accuracy | Method | Notebook | Status |
 |---|---|---|---|---|
-| Majority class | ~0.527 | Heuristic floor | 02 | known |
-| Random (biased) | ~0.500 | Heuristic floor | 02 | known |
-| TF-IDF + Logistic Regression | TBD | Classical ML | 02 | run locally |
-| PyTorch BiLSTM | TBD | Deep learning | 02 | run locally |
-| **RoBERTa-base fine-tuned** | **0.8618** | **Rubric's required DL method (PyTorch)** | **03** | ✅ **complete** |
-| Claude Sonnet 4.6 zero-shot | TBD | LLM | 04 | needs API key |
-| Claude Sonnet 4.6 few-shot | TBD | LLM | 04 | needs API key |
-| Gemini 2.5 Flash zero-shot | TBD | LLM | 04 | needs API key |
-| Gemini 2.5 Flash few-shot | TBD | LLM | 04 | needs API key |
-| **Sentinel multi-agent pipeline** | **TBD** | **Novel contribution** | **05** | needs above |
+| Random (biased) | 0.4925 | Heuristic floor | 02 | ✅ |
+| Majority class | 0.5276 | Heuristic floor | 02 | ✅ |
+| PyTorch BiLSTM | 0.7136 | Deep learning baseline | 02 | ✅ |
+| TF-IDF + Logistic Regression | 0.7965 | Classical ML | 02 | ✅ |
+| **RoBERTa-base fine-tuned** | **0.8618** | **Rubric's required DL method (PyTorch)** | **03** | ✅ |
+| Claude Sonnet 4.6 zero-shot | TBD | LLM | 04 | running |
+| Claude Sonnet 4.6 few-shot | TBD | LLM | 04 | running |
+| Gemini 2.5 Flash zero-shot | TBD | LLM | 04 | running |
+| Gemini 2.5 Flash few-shot | TBD | LLM | 04 | running |
+| **Sentinel multi-agent pipeline** | **TBD** | **Novel contribution** | **05** | pending |
 
 ### Note on the deep-learning model
 
