@@ -114,13 +114,23 @@ class ClaudeClient:
 class GeminiClient:
     """Wrapper around the Google Generative AI SDK with caching and retry."""
 
-    def __init__(self, model: str = "gemini-2.5-flash", max_tokens: int = 256) -> None:
+    def __init__(
+        self,
+        model: str = "gemini-2.5-flash-lite",
+        max_tokens: int = 256,
+        min_seconds_between_calls: float = 4.5,
+    ) -> None:
         # Gemini 2.5 models reason internally before answering, so a small
         # max_tokens budget gets eaten by reasoning. 256 leaves headroom; the
         # actual answer (`stressed` / `not stressed`) is only ~3 tokens.
+        # `gemini-2.5-flash-lite` has higher free-tier RPM than 2.5-flash.
+        # `min_seconds_between_calls` enforces a client-side rate limit to
+        # avoid 429s on the free tier (15 RPM ~ one call every 4 seconds).
         self.model = model
         self.max_tokens = max_tokens
+        self.min_seconds_between_calls = min_seconds_between_calls
         self._model_obj = None
+        self._last_call_time = 0.0
 
     def _ensure_client(self):
         if self._model_obj is None:
@@ -161,7 +171,11 @@ class GeminiClient:
 
         model_obj = self._ensure_client()
         last_exc: Exception | None = None
-        for attempt in range(3):
+        for attempt in range(6):
+            # Client-side rate-limit pacing
+            elapsed = time.time() - self._last_call_time
+            if elapsed < self.min_seconds_between_calls:
+                time.sleep(self.min_seconds_between_calls - elapsed)
             try:
                 resp = model_obj.generate_content(
                     full,
@@ -170,6 +184,7 @@ class GeminiClient:
                         "temperature": 0.0,
                     },
                 )
+                self._last_call_time = time.time()
                 content = ""
                 # Gemini sometimes finishes with MAX_TOKENS or SAFETY and
                 # `resp.text` raises; harvest whatever text we can without crashing.
@@ -189,9 +204,13 @@ class GeminiClient:
                 return content
             except Exception as exc:  # noqa: BLE001
                 last_exc = exc
+                self._last_call_time = time.time()
                 msg = str(exc).lower()
-                if ("rate" in msg or "quota" in msg or "deadline" in msg) and attempt < 2:
-                    time.sleep(2 ** attempt)
+                if ("rate" in msg or "quota" in msg or "429" in msg or
+                        "exhausted" in msg or "deadline" in msg) and attempt < 5:
+                    # Wait the full 60s rate-limit window on quota errors
+                    backoff = 60 if "quota" in msg or "exhausted" in msg else (2 ** attempt)
+                    time.sleep(backoff)
                     continue
                 raise
         raise RuntimeError(f"Gemini classify failed after retries: {last_exc}")
