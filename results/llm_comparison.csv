@@ -1,0 +1,4 @@
+model,val_accuracy,category
+deberta_v3_base,0.8666666666666667,deep_learning
+claude_sonnet_46_few_shot,0.8066666666666666,llm_few_shot
+claude_sonnet_46_zero_shot,0.78,llm_zero_shot
