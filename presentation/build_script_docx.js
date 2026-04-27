@@ -5,7 +5,7 @@
  * Output: presentation/Sentinel_AI_Script.docx
  *
  * Format: Times New Roman 12pt, 1" margins, US Letter.
- * Speaker assignments + slide-by-slide spoken script + Q&A prep.
+ * Punchy, to-the-point spoken lines.
  */
 const fs = require("fs");
 const path = require("path");
@@ -24,33 +24,25 @@ function p(text, opts = {}) {
     alignment,
     spacing: { after, line: 276 },
     indent: indent ? { left: indent } : undefined,
-    children: [
-      new TextRun({ text, font: FONT, size: 24, bold, italic }),
-    ],
+    children: [new TextRun({ text, font: FONT, size: 24, bold, italic })],
   });
 }
 
 function spoken(text) {
-  // Spoken lines — bold quoted, indented to 0.5"
   return new Paragraph({
     alignment: AlignmentType.LEFT,
-    spacing: { after: 120, line: 300 },
+    spacing: { after: 100, line: 300 },
     indent: { left: 720 },
-    children: [
-      new TextRun({ text: `"${text}"`, font: FONT, size: 24, bold: true }),
-    ],
+    children: [new TextRun({ text: `"${text}"`, font: FONT, size: 24, bold: true })],
   });
 }
 
 function direction(text) {
-  // Italic stage direction
   return new Paragraph({
     alignment: AlignmentType.LEFT,
-    spacing: { after: 100, line: 276 },
+    spacing: { after: 80, line: 276 },
     indent: { left: 720 },
-    children: [
-      new TextRun({ text, font: FONT, size: 22, italic: true, color: "666666" }),
-    ],
+    children: [new TextRun({ text, font: FONT, size: 22, italic: true, color: "666666" })],
   });
 }
 
@@ -139,147 +131,137 @@ children.push(new Paragraph({
   alignment: AlignmentType.CENTER,
   spacing: { after: 240 },
   children: [new TextRun({
-    text: "Total length: 10–12 minutes  ·  12 slides  ·  3 presenters  ·  ~1 minute per slide",
+    text: "10–12 minutes  ·  12 slides  ·  3 presenters",
     font: FONT, size: 22, italic: true,
   })],
 }));
 
-// How to use this script
+// How to use
 children.push(h2("How to use this script"));
-children.push(p("Lines in bold quotes are what the speaker says aloud. Italic lines are stage directions — pacing, where to look, where to point. Each section is timed; if you're going long, cut the parenthetical examples first."));
-children.push(p("After your last slide, end with: \"…and over to [name] for the next part.\" That cue lets the next presenter step in cleanly."));
+children.push(p("Bold quoted lines = what you say. Italic = stage directions. Hand off with: \"…over to [name].\""));
 
 // Speaker assignment table
 children.push(h2("Speaker assignments"));
 children.push(buildTable(
-  ["Slides", "Presenter", "Section", "Approx. time"],
+  ["Slides", "Presenter", "Section", "Time"],
   [
-    ["1 – 4",  "Harshith Gujjeti", "Setup: title, problem, dataset, methods", "~3 min"],
-    ["5 – 8",  "Harshitha Neerudu",       "Technical core: architecture, validation, demo, reasoning", "~4 min"],
-    ["9 – 12", "Sheik Robin Emon",       "Results & closing: ablation, Kaggle, ethics, thank you", "~3 min"],
+    ["1 – 4",  "Robin",     "Setup: title, problem, dataset, methods",                    "~3 min"],
+    ["5 – 8",  "Harshith",  "Technical core: architecture, validation, demo, reasoning",  "~4 min"],
+    ["9 – 12", "Harshitha", "Results & closing: ablation, Kaggle, ethics, thank you",     "~3 min"],
   ],
   [1300, 2300, 3800, 1560]
 ));
 
 // =================================================================
-// Member 1
+// Robin — Slides 1-4
 // =================================================================
-children.push(h1("Member 1 — Harshith Gujjeti  (Slides 1–4)"));
+children.push(h1("Robin  (Slides 1–4)"));
 
-children.push(h3("Slide 1 · Title  (30 seconds)"));
-children.push(direction("Open confidently. Don't rush."));
-children.push(spoken("Hi everyone, we're presenting Sentinel AI — a multi-agent stress detection system for online communities."));
-children.push(spoken("This is our final project for ISM 6561, Spring 2026. I'm Harshith, and I'll be joined by Harshitha Neerudu and Sheik Robin Emon."));
-children.push(spoken("The full code, notebooks, and demos are open-sourced at github.com/Harshxth/Sentinel-AI — over fifty commits, fully reproducible."));
+children.push(h3("Slide 1 · Title  (30 sec)"));
+direction("Open clearly.");
+children.push(spoken("Hi everyone. We're presenting Sentinel AI — a multi-agent stress detection system."));
+children.push(spoken("I'm Robin. With me are Harshith and Harshitha."));
+children.push(spoken("Code's open at github.com/Harshxth/Sentinel-AI."));
 
-children.push(h3("Slide 2 · The Problem  (1 minute)"));
-children.push(direction("Set the stakes. Why this matters."));
-children.push(spoken("Online mental-health support communities receive thousands of posts every day. But volunteer moderators read fewer than 5 percent of them in real time."));
-children.push(spoken("Existing systems fail in two ways: they over-flag innocuous content with trigger words, and they UNDER-flag the most concerning posts when distress is communicated through sarcasm or coded language."));
-children.push(direction("Point at the three example posts at the bottom of the slide."));
-children.push(spoken("For example: 'lol probably my last post for a while haha' — that's a sarcastic farewell. A keyword filter sees 'lol' and 'haha' and ignores it. But contextually it's a serious red flag."));
-children.push(spoken("That's the problem we're trying to solve."));
+children.push(h3("Slide 2 · The Problem  (1 min)"));
+children.push(direction("Set the stakes."));
+children.push(spoken("Mental health communities get thousands of posts daily. Moderators read fewer than 5 percent."));
+children.push(spoken("Keyword filters miss the worst posts — sarcasm, dark humor, coded farewells."));
+children.push(direction("Point at the example posts."));
+children.push(spoken("Take 'lol probably my last post haha.' A filter sees 'lol' and ignores it. Contextually, it's a red flag."));
+children.push(spoken("That's what we're solving."));
 
-children.push(h3("Slide 3 · Dataset and Task  (45 seconds)"));
-children.push(direction("Quick context-setting. Don't dwell."));
-children.push(spoken("We targeted the SoAI Community Datathon 2023 on Kaggle, which uses the Dreaddit corpus from Turcan and McKeown 2019. Binary classification — stressed or not stressed — evaluated on accuracy."));
-children.push(spoken("1,987 training posts and 853 test posts with hidden labels, drawn from five mental-health subreddits including r/stress, r/anxiety, and r/relationships."));
-children.push(spoken("Class balance is near-50%, so the majority-class baseline is only about 0.53. Any serious model has plenty of room to demonstrate value."));
-children.push(spoken("All experiments use the same 80/20 stratified split for direct comparability."));
+children.push(h3("Slide 3 · Dataset  (45 sec)"));
+children.push(spoken("We used the SoAI 2023 Kaggle competition — the Dreaddit corpus."));
+children.push(spoken("1,987 train posts, 853 test posts, five mental-health subreddits. Binary stress classification, accuracy metric."));
+children.push(spoken("Class balance is near 50/50, so majority-class baseline is 0.53. Plenty of room to improve."));
 
-children.push(h3("Slide 4 · Methods  (45 seconds)"));
-children.push(direction("Run through the table fast — don't read every row aloud, just hit categories."));
-children.push(spoken("We compared seven approaches per the rubric's requirements: heuristic baselines, classical machine learning, a PyTorch deep-learning baseline, a fine-tuned transformer, two LLM prompting regimes, and our multi-agent system."));
-children.push(direction("Highlight the two starred rows."));
-children.push(spoken("Two stand out: the fine-tuned RoBERTa, which satisfies the rubric's PyTorch deep-learning requirement; and the Sentinel multi-agent pipeline, which is our novel contribution."));
-children.push(spoken("All seven were trained or evaluated on the same 80/20 split, with 5-fold cross-validation where applicable."));
-children.push(spoken("…and over to Harshitha Neerudu for the architecture and results."));
+children.push(h3("Slide 4 · Methods  (45 sec)"));
+children.push(direction("Hit the table fast."));
+children.push(spoken("We compared seven approaches: heuristic baselines, classical ML, a PyTorch BiLSTM, a fine-tuned transformer, two LLM regimes, and our multi-agent system."));
+children.push(direction("Point at the starred rows."));
+children.push(spoken("Two stand out: RoBERTa fine-tuned satisfies the PyTorch deep-learning requirement. The Sentinel pipeline is our novel contribution."));
+children.push(spoken("Same 80/20 split across all of them, seed 42."));
+children.push(spoken("Over to Harshith."));
 
 // =================================================================
-// Member 2
+// Harshith — Slides 5-8
 // =================================================================
-children.push(h1("Member 2  (Slides 5–8)"));
+children.push(h1("Harshith  (Slides 5–8)"));
 
-children.push(h3("Slide 5 · Architecture  (1.5 minutes)"));
-children.push(direction("This is your meaty slide. Walk through the four numbered cards, one by one."));
-children.push(spoken("Our pipeline has four steps. I'll walk through them using the example post 'lol probably my last post haha'."));
-children.push(spoken("Step 1 — the Screener. RoBERTa fine-tuned on Dreaddit. The casual surface tone confuses it; its confidence falls below the 0.75 threshold. So it can't decide alone — it escalates."));
-children.push(spoken("Step 2 — the Adversarial Agent. Claude Sonnet 4.6 with a prompt explicitly listing masked-distress signals like sarcasm, dark humor, and coded farewell language. It recognizes the pattern and flags as STRESSED."));
-children.push(spoken("Step 3 — the Judge. Deterministic rule: when the two agents disagree, the Adversarial wins, because it was specifically prompted for the cases the Screener tends to miss. Final verdict: STRESSED, 85 percent confidence."));
-children.push(spoken("Step 4 — Profile Review. Once a post is flagged, our system pulls the user's recent posts in that community, plots a risk-trajectory chart, and surfaces concerning patterns to the human moderator BEFORE any action is taken."));
-children.push(spoken("That last step — community context — is what turns a classifier into a moderation tool."));
+children.push(h3("Slide 5 · Architecture  (1.5 min)"));
+children.push(direction("Walk through the four numbered cards."));
+children.push(spoken("Four steps. I'll use the post 'lol probably my last post haha.'"));
+children.push(spoken("Step 1 — Screener. RoBERTa fine-tuned. Confidence falls below 0.75 threshold. It can't decide alone, so it escalates."));
+children.push(spoken("Step 2 — Adversarial Agent. Claude Sonnet 4.6 with a masked-distress prompt. Recognizes the sarcastic farewell and flags STRESSED."));
+children.push(spoken("Step 3 — Judge. On disagreement, Adversarial wins. Final verdict: STRESSED, 85 percent."));
+children.push(spoken("Step 4 — Profile Review. System pulls the user's recent posts, plots a risk trajectory, surfaces it to the moderator before any action."));
+children.push(spoken("That fourth step is what turns a classifier into a moderation tool."));
 
-children.push(h3("Slide 6 · Validation Results  (45 seconds)"));
-children.push(direction("Point to the bar chart. Emphasize RoBERTa winning."));
-children.push(spoken("Here's the headline result on our validation set."));
-children.push(spoken("Random and majority-class baselines sit at around 0.50, as expected."));
-children.push(spoken("The PyTorch BiLSTM gets to 0.71. TF-IDF plus logistic regression — a classical baseline — surprisingly reaches 0.80, within 6 points of the transformer."));
-children.push(spoken("Zero-shot Claude is 0.78; few-shot Claude with 10 examples is 0.81. Both LLMs UNDER-perform the fine-tuned classifier."));
-children.push(spoken("RoBERTa fine-tuned, marked with the star, reaches 0.86 — beating every baseline by at least 5 percentage points."));
-children.push(spoken("The takeaway: 1,500 task-specific examples plus a pre-trained transformer beats zero-shot frontier-model reasoning. LLMs don't replace specialized classifiers — they augment them on the hard minority."));
+children.push(h3("Slide 6 · Validation Results  (45 sec)"));
+children.push(direction("Point at the bar chart."));
+children.push(spoken("Random and majority sit at 0.50. BiLSTM hits 0.71. TF-IDF plus logistic regression — 0.80."));
+children.push(spoken("Claude zero-shot is 0.78. Few-shot is 0.81. Both LLMs UNDER-perform the fine-tuned classifier."));
+children.push(spoken("RoBERTa fine-tuned reaches 0.86 — beats every baseline by 5+ points."));
+children.push(spoken("Takeaway: 1,500 task examples plus a pre-trained transformer beats zero-shot frontier reasoning. LLMs augment, not replace."));
 
-children.push(h3("Slide 7 · Demo  (1 minute)"));
-children.push(direction("Point to the community-watcher screenshot. Don't read the bullet list aloud — paraphrase."));
-children.push(spoken("This is the Streamlit moderator dashboard, live-streaming a simulated subreddit called r/QuietRoom."));
-children.push(spoken("Live counters at the top track posts screened, escalated to the LLM, and flagged for human review."));
-children.push(spoken("The feed on the left is color-coded — green for posts the Screener handles confidently, orange for LLM-reviewed, red for flagged. Most posts stay quiet."));
-children.push(spoken("The moderator queue on the right surfaces only the flagged ones. When a moderator clicks a flagged post, they see the user's profile, their recent posts, a risk trajectory chart, and a recommended action."));
-children.push(spoken("This is what turns the model into a deployable tool — not a research artifact."));
+children.push(h3("Slide 7 · Demo  (1 min)"));
+children.push(direction("Point at the dashboard screenshot."));
+children.push(spoken("This is the Streamlit moderator dashboard, streaming a simulated subreddit r/QuietRoom."));
+children.push(spoken("Top: live counters — screened, escalated, flagged."));
+children.push(spoken("Left: feed color-coded green for OK, orange for LLM-reviewed, red for flagged."));
+children.push(spoken("Right: moderator queue. Click any flagged post — full user profile, post history, risk trajectory, recommended action."));
+children.push(spoken("Turns the model into a deployable tool."));
 
-children.push(h3("Slide 8 · Reasoning Trace  (1 minute)"));
-children.push(direction("Walk through the example again, slower, with the screenshot evidence on the right."));
-children.push(spoken("Here's the worked example again with the actual UI on the right."));
-children.push(spoken("Input: 'lol probably my last post haha'. Step 1, Screener hesitates — confidence below threshold. Step 2, Claude recognizes the farewell coding and flags. Step 3, the Judge sides with Claude on disagreement. Step 4, the moderator sees the user's history and trajectory."));
-children.push(spoken("This is exactly the kind of post a single classifier misses. The whole point of the multi-agent design is to catch this category of failure."));
-children.push(spoken("…and over to Sheik Robin Emon for the ablation, the Kaggle results, and the closing."));
+children.push(h3("Slide 8 · Reasoning Trace  (1 min)"));
+children.push(direction("Walk through the example again with the screenshot evidence."));
+children.push(spoken("Same example, with the actual UI showing the trace."));
+children.push(spoken("Screener hesitates. Claude flags. Judge sides with Claude. Moderator gets full context."));
+children.push(spoken("This is exactly the kind of post a single classifier misses."));
+children.push(spoken("Over to Harshitha."));
 
 // =================================================================
-// Member 3
+// Harshitha — Slides 9-12
 // =================================================================
-children.push(h1("Member 3  (Slides 9–12)"));
+children.push(h1("Harshitha  (Slides 9–12)"));
 
-children.push(h3("Slide 9 · Ablation Study  (1 minute)"));
-children.push(direction("Point at the chart. Walk through points A, F, and D specifically."));
-children.push(spoken("Here's the cost-accuracy trade-off across seven configurations of our system. The vertical axis is validation accuracy; the horizontal is the percentage of posts sent to the LLM."));
-children.push(spoken("Configuration A — Screener only — sits at the top-left: best accuracy at zero LLM cost. That's our baseline floor."));
-children.push(spoken("Configuration D — naive ensembling, calling the LLM on EVERY post — costs ten dollars per thousand for essentially the same accuracy. That's wasteful."));
-children.push(spoken("Configuration F — our Sentinel pipeline at threshold 0.65 — matches Screener-only accuracy at 73 cents per thousand posts. That's FOURTEEN times cheaper than the naive ensemble."));
-children.push(spoken("The novel contribution isn't a new model — it's the routing policy. When to call the LLM, not whether to."));
+children.push(h3("Slide 9 · Ablation  (1 min)"));
+children.push(direction("Point at the chart."));
+children.push(spoken("Cost-accuracy trade-off across seven configurations."));
+children.push(spoken("Configuration A — Screener only — top-left corner. Zero LLM cost."));
+children.push(spoken("Configuration D — naive ensemble, LLM on every post — costs $10 per thousand for the same accuracy. Wasteful."));
+children.push(spoken("Configuration F — our pipeline at threshold 0.65 — matches Screener accuracy at 73 cents per thousand. Fourteen times cheaper than naive."));
+children.push(spoken("The novel contribution is the routing policy. When to call the LLM, not whether to."));
 
-children.push(h3("Slide 10 · Kaggle Leaderboard  (45 seconds)"));
+children.push(h3("Slide 10 · Kaggle Leaderboard  (45 sec)"));
 children.push(direction("Point at the big '#2' tile."));
-children.push(spoken("We submitted both the DeBERTa-only baseline and the Sentinel multi-agent pipeline to Kaggle."));
-children.push(spoken("On the private leaderboard — the held-out 30 percent of the test set used for final ranking — Sentinel scores 0.79687, which would tie second of nineteen teams."));
-children.push(spoken("The DeBERTa-only baseline scores 0.78515, third place. So the multi-agent system measurably improves performance by 1.17 percentage points on REAL test data — not just our validation."));
-children.push(spoken("For reference, the all-time number-one finisher scored 0.80468 — we're within 0.78 percentage points of the top, in the top 11 percent of all entries."));
-children.push(direction("Brief honest note."));
-children.push(spoken("The competition closed in January 2023, so late submissions don't appear in the official rankings. Kaggle scored both submissions; that part is just verification."));
+children.push(spoken("We submitted both the DeBERTa-only baseline and the multi-agent pipeline."));
+children.push(spoken("Sentinel scores 0.79687 on the private leaderboard — would tie #2 of 19 teams."));
+children.push(spoken("DeBERTa-only scores 0.78515. Multi-agent beats it by +1.17 percentage points on real test data."));
+children.push(spoken("All-time #1 finisher is 0.80468. We're within 0.78 points — top 11 percent."));
+children.push(spoken("Note: late submission, so it's not in official rankings. Kaggle just scored it for us."));
 
-children.push(h3("Slide 11 · Ethics and Limitations  (45 seconds)"));
-children.push(direction("Hit each card briefly, especially the ethics ones — examiners care about this."));
-children.push(spoken("Briefly on ethics: this is NOT a diagnostic tool. The system flags posts; humans take final action. Every prompt, every decision, every audit trail is committed to the public repository."));
-children.push(spoken("Confidence-gating is also a privacy feature — 86 percent of posts never reach an external API. We're not just saving money; we're minimizing data exposure."));
-children.push(spoken("All training data is from the publicly released, anonymized Dreaddit corpus."));
-children.push(spoken("On limitations: DeBERTa-v3 was unstable on this small dataset, so we used RoBERTa-base. The Gemini comparison was blocked by free-tier quota. Our model evaluates posts in isolation — adding longitudinal user histories is the obvious next step."));
+children.push(h3("Slide 11 · Ethics & Limitations  (45 sec)"));
+children.push(spoken("Ethics: not diagnostic. System flags, humans act. All prompts and decisions in the public repo."));
+children.push(spoken("Confidence-gating is privacy too — 86 percent of posts never leave our infrastructure."));
+children.push(spoken("All training data is public and anonymized."));
+children.push(spoken("Limitations: DeBERTa-v3 was unstable, so we used RoBERTa. Gemini was quota-limited. Single-post evaluation — longitudinal histories are next."));
 
-children.push(h3("Slide 12 · Thank You  (15 seconds)"));
-children.push(direction("Smile. Pause. Wait for questions."));
-children.push(spoken("That's Sentinel AI. Thanks for listening — happy to take questions."));
+children.push(h3("Slide 12 · Thank You  (15 sec)"));
+children.push(direction("Smile. Wait."));
+children.push(spoken("That's Sentinel AI. Thanks — happy to take questions."));
 
 // =================================================================
 // Day-of checklist
 // =================================================================
 children.push(h1("Day-of checklist"));
-const checklist = [
-  "Laptop charged and HDMI / USB-C adapter ready.",
-  "Sentinel_AI_Slides_final.pptx open in PowerPoint before class starts.",
-  "PowerPoint set to Presenter View so notes and the next slide are visible.",
-  "All three members have read this script at least twice.",
-  "Practice the hand-offs — they are awkward without rehearsal.",
-  "Time the run-through; should land between 10 and 12 minutes.",
-  "Have at least one prepared answer for each likely question (next page).",
-];
-checklist.forEach(item => {
+[
+  "Laptop charged · HDMI / USB-C adapter ready.",
+  "Slides open in Presenter View before class.",
+  "All 3 members read this script twice.",
+  "Practice the hand-offs.",
+  "Time the run-through — target 10–12 minutes.",
+].forEach(item => {
   children.push(new Paragraph({
     numbering: { reference: "bullets", level: 0 },
     spacing: { after: 80, line: 276 },
@@ -290,47 +272,33 @@ checklist.forEach(item => {
 // =================================================================
 // Q&A
 // =================================================================
-children.push(h1("Likely Q&A — pre-prepared answers"));
+children.push(h1("Likely Q&A"));
 
 const qa = [
-  {
-    q: "Why did you switch from DeBERTa to RoBERTa?",
-    a: "Documented training instability on small datasets — DeBERTa-v3 collapsed to single-class predictions with NaN validation loss after epoch 1. RoBERTa is the same encoder family, trained stably on the same data, and is widely used as a strong baseline. The architectural choice does not change the rubric story; only training stability.",
-  },
-  {
-    q: "Why didn't you include Gemini results?",
-    a: "Google AI Studio's free tier capped at 20 requests per day per project on our account. We tried both Gemini 2.5 Flash and 2.5 Flash-Lite; neither permitted enough calls for a fair comparison. We built graceful fallback into our code so the rest of the pipeline runs Claude-only.",
-  },
-  {
-    q: "Why is the multi-agent slightly worse than Screener on validation but better on Kaggle test?",
-    a: "Sample size. The 150-post validation subsample contained few masked-distress cases; the 853-post Kaggle test set had enough such cases for the Adversarial Agent's value to materialize. The pipeline is designed for the hard minority of cases, not the bulk.",
-  },
-  {
-    q: "Why use Claude instead of an open-source LLM?",
-    a: "We optimized for the strongest available reasoning within budget. Claude Sonnet 4.6 was the best-performing model we tested. The pipeline is provider-agnostic — src/llm_clients.py could be swapped for an open model with minimal changes.",
-  },
-  {
-    q: "Could this be deployed in production?",
-    a: "The classifier is fast and cheap. The full pipeline costs about $1.40 per 1,000 posts at threshold 0.75. The MCP server makes it deployable inside Claude Desktop or any MCP-compatible client. But we built it as a moderator augmentation tool — it always requires a human in the loop for any action.",
-  },
-  {
-    q: "What's stopping you from getting to #1 on the leaderboard?",
-    a: "About 0.78 percentage points. Likely paths: more aggressive hyperparameter sweep on RoBERTa, larger training set via data augmentation, or an ensemble of multiple fine-tuned transformers. We focused our effort on the multi-agent architecture rather than squeezing the single-model baseline.",
-  },
+  ["Why DeBERTa → RoBERTa?",
+   "DeBERTa-v3 collapsed on small data with NaN val loss. RoBERTa is the same family, trained stably."],
+  ["Why no Gemini results?",
+   "Free tier capped at 20 calls/day. Built graceful fallback. Pipeline runs Claude-only."],
+  ["Why pipeline beats Screener on Kaggle but not on val subset?",
+   "Sample size. The 150-post subset had few masked-distress cases. The 853-post test set had enough for the LLM to add value."],
+  ["Why Claude over open-source?",
+   "Best reasoning we tested. Pipeline is provider-agnostic — src/llm_clients.py can be swapped."],
+  ["Production-ready?",
+   "Classifier is fast. Pipeline is $1.40/1k posts at threshold 0.75. MCP server makes it deployable. Always with a human in the loop."],
+  ["What's stopping #1 on the leaderboard?",
+   "0.78 percentage points. Hyperparameter sweep, data augmentation, or transformer ensemble would close it."],
 ];
-qa.forEach((item, i) => {
+qa.forEach(([q, a]) => {
   children.push(new Paragraph({
-    spacing: { before: 200, after: 80 },
-    children: [new TextRun({ text: `Q${i + 1}. ${item.q}`, font: FONT, size: 24, bold: true })],
+    spacing: { before: 180, after: 60 },
+    children: [new TextRun({ text: `Q · ${q}`, font: FONT, size: 24, bold: true })],
   }));
-  children.push(p(item.a, { indent: 360 }));
+  children.push(new Paragraph({
+    spacing: { after: 100, line: 276 },
+    indent: { left: 360 },
+    children: [new TextRun({ text: a, font: FONT, size: 24 })],
+  }));
 });
-
-// =================================================================
-// Final note
-// =================================================================
-children.push(h2("Timing target"));
-children.push(p("Spoken presentation: 10 – 12 minutes. Q&A: 3 – 5 minutes. Total: 13 – 17 minutes — comfortably within the rubric's 10 – 15 minute presentation window plus questions."));
 
 // ---------------------------------------------------------------------------
 // Document
