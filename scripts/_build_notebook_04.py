@@ -41,8 +41,8 @@ Per the course rubric: *"If using LLMs, you must compare LLM-based approaches wi
 |---|---|---|
 | Zero-shot | `claude-sonnet-4-6` | Task description only |
 | Few-shot | `claude-sonnet-4-6` | 5 examples per class |
-| Zero-shot | `gemini-2.5-flash` | Task description only |
-| Few-shot | `gemini-2.5-flash` | 5 examples per class |
+| Zero-shot | `gemini-2.5-flash-lite` | Task description only |
+| Few-shot | `gemini-2.5-flash-lite` | 5 examples per class |
 
 All compared head-to-head against the **fine-tuned DeBERTa-v3** from notebook 03.
 
@@ -233,7 +233,7 @@ print(f"Claude Sonnet 4.6 few-shot accuracy: {claude_fs_acc:.4f}")'''))
 
 cells.append(md("""## 6. Zero-shot Gemini 2.5 Flash"""))
 
-cells.append(code('''gemini_zs = GeminiClient(model="gemini-2.5-flash", max_tokens=16)
+cells.append(code('''gemini_zs = GeminiClient(model="gemini-2.5-flash-lite", max_tokens=256)
 
 gemini_zs_preds = run_classifier(
     gemini_zs, list(X_val_eval), SYSTEM_PROMPT, "Gemini 2.5 Flash zero-shot",
