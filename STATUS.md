@@ -1,6 +1,19 @@
-# Morning Handoff — Sentinel AI
+# Project Status — Sentinel AI
 
-**You went to sleep around 23:30 EDT. Woke up to a finished project.** 🛡️
+**Project is COMPLETE.** 🛡️ Both submissions uploaded to Kaggle, scores verified.
+
+---
+
+## 🏆 Kaggle leaderboard results
+
+| Submission | Public score | **Private score** | Would-have-ranked |
+|---|---|---|---|
+| DeBERTa-only | 0.81711 | 0.78515 | #3 of 19 (tied) |
+| **Sentinel multi-agent** | **0.83053** | **0.79687** | **#2 of 19 (tied)** |
+
+**Multi-agent beats DeBERTa-only by +1.17 pp** on the held-out private test set. Real, independently-verified evidence of the pipeline's value.
+
+(Note: late submissions don't appear in the official locked leaderboard — but the scores are real and Kaggle confirms them. Your professor's rubric explicitly anticipated this.)
 
 ---
 
