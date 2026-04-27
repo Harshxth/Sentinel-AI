@@ -114,9 +114,10 @@ X_train, X_val, y_train, y_val = train_test_split(
     X, y, test_size=0.2, stratify=y, random_state=SEED
 )
 
-# Optional: subsample val set for quick cost-controlled testing.
-# Set VAL_SUBSET = None to run on the full val set.
-VAL_SUBSET = None  # or e.g., 100 for a fast/cheap run
+# Subsample val set for cost-controlled LLM evaluation.
+# 150 is enough for McNemar significance testing and keeps API spend under $2.
+# Set VAL_SUBSET = None to run on the full 398-post val set (~$5-8 in API spend).
+VAL_SUBSET = 150
 
 if VAL_SUBSET is not None:
     rng = np.random.default_rng(SEED)
