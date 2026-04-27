@@ -145,28 +145,27 @@ def build_langgraph_app(pipeline: SentinelPipeline):
             "Install with: pip install langgraph"
         ) from e
 
-    # Use module-level types so LangGraph can resolve TypedDict forward refs.
-    State = _SentinelState
-
-    def screener_node(state: State) -> State:
+    # Untyped inner functions — LangGraph chokes on forward references with
+    # `from __future__ import annotations`. Behavior is identical.
+    def screener_node(state):
         result = pipeline.screener.screen(state["text"])
         return {"screener": result}
 
-    def adversarial_node(state: State) -> State:
+    def adversarial_node(state):
         result = pipeline.adversarial.reanalyze(
             state["text"], screener_label=state["screener"].label,
         )
         return {"adversarial": result, "escalated": True}
 
-    def judge_node(state: State) -> State:
+    def judge_node(state):
         adv = state.get("adversarial")
         final = pipeline.judge.decide(state["screener"], adv)
         return {"final": final, "escalated": state.get("escalated", False)}
 
-    def route_after_screener(state: State) -> str:
+    def route_after_screener(state):
         return "adversarial" if pipeline.screener.should_escalate(state["screener"]) else "judge"
 
-    graph = StateGraph(State)
+    graph = StateGraph(_SentinelState)
     graph.add_node("screener", screener_node)
     graph.add_node("adversarial", adversarial_node)
     graph.add_node("judge", judge_node)
