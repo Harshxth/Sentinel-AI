@@ -102,7 +102,7 @@ deberta_only_preds = np.array([r.label for r in screener_results], dtype=int)
 deberta_only_confs = np.array([r.confidence for r in screener_results], dtype=float)
 
 submission_deberta = pd.DataFrame({
-    "post_id": test_kaggle["post_id"].astype(int).values,
+    "post_id": test_kaggle["post_id"].astype(int).to_numpy(dtype=int),
     "label": deberta_only_preds,
 })
 
@@ -127,7 +127,7 @@ sentinel_preds = np.array([t.final.label for t in traces], dtype=int)
 escalated_mask = np.array([t.escalated for t in traces], dtype=bool)
 
 submission_sentinel = pd.DataFrame({
-    "post_id": test_kaggle["post_id"].astype(int).values,
+    "post_id": test_kaggle["post_id"].astype(int).to_numpy(dtype=int),
     "label": sentinel_preds,
 })
 
@@ -143,9 +143,11 @@ print(f"  Posts where pipeline disagreed with DeBERTa-only: "
 cells.append(md("""## 4. Quick analysis — where did Sentinel differ from DeBERTa-only?"""))
 
 cells.append(code('''diff_mask = sentinel_preds != deberta_only_preds
+post_ids = test_kaggle["post_id"].to_numpy()
+texts = test_kaggle["text"].astype(str).to_numpy(dtype=object)
 diff_df = pd.DataFrame({
-    "post_id": test_kaggle["post_id"].values[diff_mask],
-    "text": test_kaggle["text"].values[diff_mask],
+    "post_id": post_ids[diff_mask],
+    "text": texts[diff_mask],
     "deberta_only": deberta_only_preds[diff_mask],
     "deberta_confidence": deberta_only_confs[diff_mask],
     "sentinel": sentinel_preds[diff_mask],
