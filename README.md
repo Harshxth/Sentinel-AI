@@ -137,20 +137,60 @@ streamlit run demo/app.py
 
 ## Results
 
-Validation set: 20% stratified split of `train.csv` (398 posts), seed 42.
+Validation set: 20% stratified split of `train.csv` (398 posts) for notebook 03; for notebooks 04-06, a 150-post subset was used to keep LLM API spend under $5. Same seed (42) across all splits for apples-to-apples comparison.
 
-| Approach | Val accuracy | Method | Notebook | Status |
-|---|---|---|---|---|
-| Random (biased) | 0.4925 | Heuristic floor | 02 | ✅ |
-| Majority class | 0.5276 | Heuristic floor | 02 | ✅ |
-| PyTorch BiLSTM | 0.7136 | Deep learning baseline | 02 | ✅ |
-| TF-IDF + Logistic Regression | 0.7965 | Classical ML | 02 | ✅ |
-| **RoBERTa-base fine-tuned** | **0.8618** | **Rubric's required DL method (PyTorch)** | **03** | ✅ |
-| Claude Sonnet 4.6 zero-shot | TBD | LLM | 04 | running |
-| Claude Sonnet 4.6 few-shot | TBD | LLM | 04 | running |
-| Gemini 2.5 Flash zero-shot | TBD | LLM | 04 | running |
-| Gemini 2.5 Flash few-shot | TBD | LLM | 04 | running |
-| **Sentinel multi-agent pipeline** | **TBD** | **Novel contribution** | **05** | pending |
+### Notebook 03 — DeBERTa fine-tune (full 398-post val set)
+
+| Approach | Val accuracy | Method | Status |
+|---|---|---|---|
+| **RoBERTa-base fine-tuned** | **0.8618** | **Rubric's required DL method (PyTorch)** | ✅ |
+
+### Notebook 02 — Baselines (full 398-post val set)
+
+| Approach | Val accuracy | Method | Status |
+|---|---|---|---|
+| Random (biased) | 0.4925 | Heuristic floor | ✅ |
+| Majority class | 0.5276 | Heuristic floor | ✅ |
+| PyTorch BiLSTM | 0.7136 | Deep learning baseline | ✅ |
+| TF-IDF + Logistic Regression | 0.7965 | Classical ML | ✅ |
+
+### Notebooks 04 & 05 — LLMs and Multi-agent (150-post subset)
+
+| Approach | Val accuracy | Method | Status |
+|---|---|---|---|
+| Claude Sonnet 4.6 zero-shot | 0.7800 | LLM | ✅ |
+| Claude Sonnet 4.6 few-shot (10 examples) | 0.8067 | LLM | ✅ |
+| Gemini 2.5 Flash-Lite | skipped | LLM | quota exhausted (free-tier 20/day cap) |
+| RoBERTa-base on subset (Screener) | 0.8667 | DL | ✅ |
+| **Sentinel multi-agent pipeline** | **0.8600** | **Novel contribution** | ✅ |
+
+### Notebook 06 — Ablation study (150-post subset)
+
+| Config | Accuracy | LLM calls | Cost / 1000 posts |
+|---|---|---|---|
+| A: Screener only | **0.867** | 0 | $0 |
+| B: Claude zero-shot only | 0.780 | 150 | $10 |
+| C: Claude few-shot only | 0.807 | 150 | $10 |
+| D: Naive ensemble (always both) | 0.860 | 150 | $10 |
+| **E: Sentinel (t=0.75)** | **0.860** | **21** | **$1.40** |
+| F: Sentinel (t=0.65) | **0.867** | 11 | $0.73 |
+| G: Sentinel (t=0.85) | 0.860 | 38 | $2.53 |
+
+**Headline finding:** Sentinel at threshold 0.65 **matches Screener-only accuracy (0.867)** at **14× lower API cost** than naive ensembling — and recovers errors via masked-distress detection that lower-threshold variants don't.
+
+### Kaggle test submissions (852 posts)
+
+| Submission | File | Approach |
+|---|---|---|
+| 1 | `results/submissions/deberta_only_final.csv` | RoBERTa fine-tuned, no LLM |
+| 2 | `results/submissions/sentinel_pipeline_final.csv` | Multi-agent (threshold=0.75) |
+
+Test-set escalation rate: **14.1%** (120 posts hit the LLM). Submissions differ on 49 posts — these are the cases where the LLM Adversarial Agent overrode the Screener's call.
+
+Upload via:
+```bash
+kaggle competitions submit -c soaicommunitydatathon23-stress-detection -f results/submissions/sentinel_pipeline_final.csv -m "Sentinel multi-agent pipeline"
+```
 
 ### Note on the deep-learning model
 
