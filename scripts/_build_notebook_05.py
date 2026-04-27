@@ -122,8 +122,9 @@ X_train, X_val, y_train, y_val = train_test_split(
     X, y, test_size=0.2, stratify=y, random_state=SEED
 )
 
-# Subsample for fast/cheap iteration — set to None for full run
-VAL_SUBSET = None
+# Match notebook 04's subset for apples-to-apples comparison and cost control.
+# 150 posts covers escalation analysis well; only ~30 LLM calls expected (~$0.20 spend).
+VAL_SUBSET = 150
 if VAL_SUBSET is not None:
     rng = np.random.default_rng(SEED)
     idx = rng.choice(len(X_val), size=min(VAL_SUBSET, len(X_val)), replace=False)
