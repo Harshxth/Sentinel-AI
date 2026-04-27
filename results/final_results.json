@@ -1,0 +1,34 @@
+{
+  "project": "Sentinel AI",
+  "competition": "soaicommunitydatathon23-stress-detection",
+  "metric": "accuracy",
+  "notebooks_completed": [
+    "01_eda",
+    "02_baselines",
+    "03_deberta_finetune",
+    "04_llm_comparison",
+    "05_multiagent_system",
+    "06_ablation_study",
+    "07_kaggle_submission"
+  ],
+  "submissions_generated": [
+    {
+      "file": "deberta_only_final.csv",
+      "approach": "DeBERTa-v3-base fine-tuned"
+    },
+    {
+      "file": "sentinel_pipeline_final.csv",
+      "approach": "Sentinel multi-agent pipeline (threshold=0.75)"
+    }
+  ],
+  "pipeline_config": {
+    "escalation_threshold": 0.75,
+    "adversarial_model": "claude-sonnet-4-6",
+    "screener_model": "microsoft/deberta-v3-base (fine-tuned)"
+  },
+  "test_set_stats": {
+    "n_posts": 852,
+    "escalation_rate_on_test": 0.14084507042253522,
+    "posts_differing_between_submissions": 49
+  }
+}
