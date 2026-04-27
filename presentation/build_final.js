@@ -122,7 +122,7 @@ function slideTitle(s, title, sub) {
     x: 0.7, y: 5.4, w: 12, h: 0.4,
     fontSize: 14, color: C.cream, fontFace: F.body, bold: true,
   });
-  s.addText("Harshith Gujjeti  ·  [Member 2]  ·  [Member 3]", {
+  s.addText("Harshith Gujjeti  ·  Harshitha Neerudu  ·  Sheik Robin Emon", {
     x: 0.7, y: 5.85, w: 12, h: 0.4,
     fontSize: 13, color: C.cream, fontFace: F.body,
   });

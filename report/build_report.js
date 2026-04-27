@@ -155,7 +155,7 @@ children.push(new Paragraph({
   alignment: AlignmentType.CENTER,
   spacing: { after: 80 },
   children: [new TextRun({
-    text: "Harshith Gujjeti · [Member 2] · [Member 3]",
+    text: "Harshith Gujjeti · Harshitha Neerudu · Sheik Robin Emon",
     font: FONT, size: 22,
   })],
 }));

@@ -155,8 +155,8 @@ children.push(buildTable(
   ["Slides", "Presenter", "Section", "Approx. time"],
   [
     ["1 – 4",  "Harshith Gujjeti", "Setup: title, problem, dataset, methods", "~3 min"],
-    ["5 – 8",  "[Member 2]",       "Technical core: architecture, validation, demo, reasoning", "~4 min"],
-    ["9 – 12", "[Member 3]",       "Results & closing: ablation, Kaggle, ethics, thank you", "~3 min"],
+    ["5 – 8",  "Harshitha Neerudu",       "Technical core: architecture, validation, demo, reasoning", "~4 min"],
+    ["9 – 12", "Sheik Robin Emon",       "Results & closing: ablation, Kaggle, ethics, thank you", "~3 min"],
   ],
   [1300, 2300, 3800, 1560]
 ));
@@ -169,7 +169,7 @@ children.push(h1("Member 1 — Harshith Gujjeti  (Slides 1–4)"));
 children.push(h3("Slide 1 · Title  (30 seconds)"));
 children.push(direction("Open confidently. Don't rush."));
 children.push(spoken("Hi everyone, we're presenting Sentinel AI — a multi-agent stress detection system for online communities."));
-children.push(spoken("This is our final project for ISM 6561, Spring 2026. I'm Harshith, and I'll be joined by [Member 2] and [Member 3]."));
+children.push(spoken("This is our final project for ISM 6561, Spring 2026. I'm Harshith, and I'll be joined by Harshitha Neerudu and Sheik Robin Emon."));
 children.push(spoken("The full code, notebooks, and demos are open-sourced at github.com/Harshxth/Sentinel-AI — over fifty commits, fully reproducible."));
 
 children.push(h3("Slide 2 · The Problem  (1 minute)"));
@@ -193,7 +193,7 @@ children.push(spoken("We compared seven approaches per the rubric's requirements
 children.push(direction("Highlight the two starred rows."));
 children.push(spoken("Two stand out: the fine-tuned RoBERTa, which satisfies the rubric's PyTorch deep-learning requirement; and the Sentinel multi-agent pipeline, which is our novel contribution."));
 children.push(spoken("All seven were trained or evaluated on the same 80/20 split, with 5-fold cross-validation where applicable."));
-children.push(spoken("…and over to [Member 2] for the architecture and results."));
+children.push(spoken("…and over to Harshitha Neerudu for the architecture and results."));
 
 // =================================================================
 // Member 2
@@ -231,7 +231,7 @@ children.push(direction("Walk through the example again, slower, with the screen
 children.push(spoken("Here's the worked example again with the actual UI on the right."));
 children.push(spoken("Input: 'lol probably my last post haha'. Step 1, Screener hesitates — confidence below threshold. Step 2, Claude recognizes the farewell coding and flags. Step 3, the Judge sides with Claude on disagreement. Step 4, the moderator sees the user's history and trajectory."));
 children.push(spoken("This is exactly the kind of post a single classifier misses. The whole point of the multi-agent design is to catch this category of failure."));
-children.push(spoken("…and over to [Member 3] for the ablation, the Kaggle results, and the closing."));
+children.push(spoken("…and over to Sheik Robin Emon for the ablation, the Kaggle results, and the closing."));
 
 // =================================================================
 // Member 3
