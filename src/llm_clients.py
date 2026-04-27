@@ -23,7 +23,9 @@ from pathlib import Path
 
 from dotenv import load_dotenv
 
-load_dotenv()
+# Find project root so .env loads even when notebooks are executed from /notebooks
+_PROJECT_ROOT = Path(__file__).resolve().parent.parent
+load_dotenv(_PROJECT_ROOT / ".env", override=True)
 
 CACHE_DIR = Path(__file__).resolve().parent.parent / ".llm_cache"
 CACHE_DIR.mkdir(exist_ok=True)
