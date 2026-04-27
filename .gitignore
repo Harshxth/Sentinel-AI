@@ -60,10 +60,9 @@ wandb/
 logs/
 
 # ------------------------------------------------------------------------------
-# Outputs — ignore generated submissions but keep screenshots
+# Outputs — keep comparison/result CSVs; ignore raw Kaggle submission predictions
 # ------------------------------------------------------------------------------
 results/submissions/
-results/*.csv
 
 # ------------------------------------------------------------------------------
 # IDE / OS

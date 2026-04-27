@@ -1,0 +1,5 @@
+model,val_accuracy,beats_majority,improvement_over_majority
+tfidf_logreg,0.7964824120603015,True,0.2688
+pytorch_bilstm,0.7135678391959799,True,0.1859
+majority_class,0.5276381909547738,False,0.0
+random,0.49246231155778897,False,-0.0352
