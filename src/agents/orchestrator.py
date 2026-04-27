@@ -16,7 +16,7 @@ from __future__ import annotations
 
 from dataclasses import asdict, dataclass, field
 from pathlib import Path
-from typing import Any
+from typing import Any, Optional, TypedDict
 
 from src.agents.adversarial_agent import AdversarialAgent, AdversarialResult
 from src.agents.judge_agent import JudgeAgent, JudgeDecision
@@ -121,6 +121,15 @@ class SentinelPipeline:
 # LangGraph wrapper (optional — only constructed if the import succeeds)
 # ---------------------------------------------------------------------------
 
+# Defined at module scope so LangGraph's get_type_hints can resolve forward
+# references without needing locals from build_langgraph_app().
+class _SentinelState(TypedDict, total=False):
+    text: str
+    screener: Any
+    adversarial: Any  # Optional[AdversarialResult] but Any avoids forward-ref hassle
+    final: Any
+    escalated: bool
+
 def build_langgraph_app(pipeline: SentinelPipeline):
     """
     Express the same pipeline as a LangGraph StateGraph.
@@ -136,14 +145,8 @@ def build_langgraph_app(pipeline: SentinelPipeline):
             "Install with: pip install langgraph"
         ) from e
 
-    from typing import TypedDict, Optional
-
-    class State(TypedDict, total=False):
-        text: str
-        screener: ScreenerResult
-        adversarial: Optional[AdversarialResult]
-        final: JudgeDecision
-        escalated: bool
+    # Use module-level types so LangGraph can resolve TypedDict forward refs.
+    State = _SentinelState
 
     def screener_node(state: State) -> State:
         result = pipeline.screener.screen(state["text"])
