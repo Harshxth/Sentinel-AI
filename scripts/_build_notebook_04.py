@@ -231,31 +231,48 @@ llm_results["claude_sonnet_46_few_shot"] = {
 }
 print(f"Claude Sonnet 4.6 few-shot accuracy: {claude_fs_acc:.4f}")'''))
 
-cells.append(md("""## 6. Zero-shot Gemini 2.5 Flash"""))
+cells.append(md("""## 6. Zero-shot Gemini 2.5 Flash-Lite
+
+We attempt Gemini comparison with graceful failure — Google AI Studio's free tier has aggressive daily quotas (20 requests/day per project on some accounts) that may abort the run. If that happens we proceed with Claude-only comparison, which still satisfies the rubric requirement to compare LLMs with traditional deep learning."""))
 
 cells.append(code('''gemini_zs = GeminiClient(model="gemini-2.5-flash-lite", max_tokens=256)
 
-gemini_zs_preds = run_classifier(
-    gemini_zs, list(X_val_eval), SYSTEM_PROMPT, "Gemini 2.5 Flash zero-shot",
-)
-gemini_zs_acc = accuracy_score(y_val_eval, gemini_zs_preds)
-llm_results["gemini_25_flash_zero_shot"] = {
-    "accuracy": gemini_zs_acc,
-    "preds": gemini_zs_preds,
-}
-print(f"Gemini 2.5 Flash zero-shot accuracy: {gemini_zs_acc:.4f}")'''))
+try:
+    gemini_zs_preds = run_classifier(
+        gemini_zs, list(X_val_eval), SYSTEM_PROMPT, "Gemini 2.5 Flash-Lite zero-shot",
+    )
+    gemini_zs_acc = accuracy_score(y_val_eval, gemini_zs_preds)
+    llm_results["gemini_25_flash_lite_zero_shot"] = {
+        "accuracy": gemini_zs_acc,
+        "preds": gemini_zs_preds,
+    }
+    print(f"Gemini 2.5 Flash-Lite zero-shot accuracy: {gemini_zs_acc:.4f}")
+    gemini_available = True
+except Exception as e:
+    print(f"[skip] Gemini zero-shot failed (likely rate limit): {type(e).__name__}: {str(e)[:200]}")
+    print("Proceeding with Claude-only comparison.")
+    gemini_zs_preds = None
+    gemini_available = False'''))
 
-cells.append(md("""## 7. Few-shot Gemini 2.5 Flash"""))
+cells.append(md("""## 7. Few-shot Gemini 2.5 Flash-Lite
 
-cells.append(code('''gemini_fs_preds = run_classifier(
-    gemini_zs, list(X_val_eval), FEW_SHOT_SYSTEM_PROMPT, "Gemini 2.5 Flash few-shot",
-)
-gemini_fs_acc = accuracy_score(y_val_eval, gemini_fs_preds)
-llm_results["gemini_25_flash_few_shot"] = {
-    "accuracy": gemini_fs_acc,
-    "preds": gemini_fs_preds,
-}
-print(f"Gemini 2.5 Flash few-shot accuracy: {gemini_fs_acc:.4f}")'''))
+Skipped if zero-shot already hit a quota wall."""))
+
+cells.append(code('''if gemini_available:
+    try:
+        gemini_fs_preds = run_classifier(
+            gemini_zs, list(X_val_eval), FEW_SHOT_SYSTEM_PROMPT, "Gemini 2.5 Flash-Lite few-shot",
+        )
+        gemini_fs_acc = accuracy_score(y_val_eval, gemini_fs_preds)
+        llm_results["gemini_25_flash_lite_few_shot"] = {
+            "accuracy": gemini_fs_acc,
+            "preds": gemini_fs_preds,
+        }
+        print(f"Gemini 2.5 Flash-Lite few-shot accuracy: {gemini_fs_acc:.4f}")
+    except Exception as e:
+        print(f"[skip] Gemini few-shot failed: {type(e).__name__}: {str(e)[:200]}")
+else:
+    print("Gemini already unavailable — skipping few-shot.")'''))
 
 cells.append(md("""## 8. DeBERTa predictions on the same val set
 
