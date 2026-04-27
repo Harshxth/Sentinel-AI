@@ -1,0 +1,51 @@
+{
+  "notebook": "03_deberta_finetune.ipynb",
+  "model_architecture": "RobertaForSequenceClassification",
+  "base_checkpoint": "roberta-base",
+  "note": "Originally attempted microsoft/deberta-v3-base but encountered training collapse (nan val loss, single-class prediction) on small dataset. Swapped to roberta-base for stability.",
+  "training_args": {
+    "num_train_epochs": 3,
+    "per_device_train_batch_size": 16,
+    "per_device_eval_batch_size": 32,
+    "learning_rate": 2e-05,
+    "weight_decay": 0.01,
+    "warmup_ratio": 0.1,
+    "max_seq_length": 256,
+    "fp16": false,
+    "seed": 42
+  },
+  "data_split": {
+    "train_n": 1589,
+    "val_n": 398,
+    "stratified_by": "label",
+    "split_seed": 42
+  },
+  "per_epoch": [
+    {
+      "epoch": 1,
+      "training_loss": 0.4539,
+      "validation_loss": 0.3459,
+      "validation_accuracy": 0.8618
+    },
+    {
+      "epoch": 2,
+      "training_loss": 0.3384,
+      "validation_loss": 0.3841,
+      "validation_accuracy": 0.8317
+    },
+    {
+      "epoch": 3,
+      "training_loss": 0.2536,
+      "validation_loss": 0.4839,
+      "validation_accuracy": 0.8417
+    }
+  ],
+  "best_epoch": 1,
+  "best_val_accuracy": 0.8618,
+  "best_val_loss": 0.3459,
+  "final_train_runtime_seconds": 168.8,
+  "majority_class_baseline_accuracy": 0.527,
+  "improvement_over_baseline_points": 33.5,
+  "hardware": "NVIDIA T4 (Kaggle free tier)",
+  "trained_on": "2026-04-26"
+}

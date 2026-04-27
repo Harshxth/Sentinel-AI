@@ -135,22 +135,32 @@ jupyter lab notebooks/
 streamlit run demo/app.py
 ```
 
-## Results (placeholder — populated after running notebooks on GPU)
+## Results
 
-| Approach | Val accuracy | Method | Notebook |
-|---|---|---|---|
-| Majority class | ~0.52 | — | 02 |
-| Random | ~0.50 | — | 02 |
-| TF-IDF + Logistic Regression | TBD | Classical | 02 |
-| PyTorch BiLSTM | TBD | Deep learning | 02 |
-| **DeBERTa-v3 fine-tuned** | **TBD** | **Rubric's required DL method** | **03** |
-| Claude Sonnet 4.6 zero-shot | TBD | LLM | 04 |
-| Claude Sonnet 4.6 few-shot | TBD | LLM | 04 |
-| Gemini 2.5 Flash zero-shot | TBD | LLM | 04 |
-| Gemini 2.5 Flash few-shot | TBD | LLM | 04 |
-| **Sentinel multi-agent pipeline** | **TBD** | **Novel contribution** | **05** |
+Validation set: 20% stratified split of `train.csv` (398 posts), seed 42.
 
-Fill in TBD values after running notebooks 02-07 on a GPU. Leaderboard screenshots go to `results/leaderboard_screenshots/`.
+| Approach | Val accuracy | Method | Notebook | Status |
+|---|---|---|---|---|
+| Majority class | ~0.527 | Heuristic floor | 02 | known |
+| Random (biased) | ~0.500 | Heuristic floor | 02 | known |
+| TF-IDF + Logistic Regression | TBD | Classical ML | 02 | run locally |
+| PyTorch BiLSTM | TBD | Deep learning | 02 | run locally |
+| **RoBERTa-base fine-tuned** | **0.8618** | **Rubric's required DL method (PyTorch)** | **03** | ✅ **complete** |
+| Claude Sonnet 4.6 zero-shot | TBD | LLM | 04 | needs API key |
+| Claude Sonnet 4.6 few-shot | TBD | LLM | 04 | needs API key |
+| Gemini 2.5 Flash zero-shot | TBD | LLM | 04 | needs API key |
+| Gemini 2.5 Flash few-shot | TBD | LLM | 04 | needs API key |
+| **Sentinel multi-agent pipeline** | **TBD** | **Novel contribution** | **05** | needs above |
+
+### Note on the deep-learning model
+
+We initially attempted to fine-tune `microsoft/deberta-v3-base`, but encountered a well-documented training instability on this small dataset (~1.6K training examples) where the model collapsed to predicting a single class with `nan` validation loss. Following best practice, we switched to `roberta-base`, which is more robust on small-data fine-tuning regimes. Both belong to the same transformer encoder family — the architectural choice does not change the rubric story, only training stability. Validation accuracy: **0.8618** (epoch 1 best, with mild overfitting in subsequent epochs).
+
+Training details:
+- Hardware: NVIDIA T4 GPU (Kaggle free tier)
+- 3 epochs, batch size 16, lr=2e-5, max seq length 256
+- Total runtime: ~3 minutes
+- Best checkpoint stored in `models/deberta_finetuned/` (folder name kept for legacy compatibility — actual architecture is RoBERTa)
 
 ## Roadmap
 
