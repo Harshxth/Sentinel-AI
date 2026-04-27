@@ -1,0 +1,32 @@
+{
+  "competition": "soaicommunitydatathon23-stress-detection",
+  "submitted_on": "2026-04-27",
+  "n_competitors": 19,
+  "submissions": [
+    {
+      "file": "deberta_only_final.csv",
+      "approach": "DeBERTa fine-tuned (RoBERTa-base, no LLM)",
+      "public_score": 0.81711,
+      "private_score": 0.78515,
+      "private_rank": "3 of 19 (tied with kaled hoshme)"
+    },
+    {
+      "file": "sentinel_pipeline_final.csv",
+      "approach": "Sentinel multi-agent pipeline (threshold=0.75)",
+      "public_score": 0.83053,
+      "private_score": 0.79687,
+      "private_rank": "2 of 19 (tied with Assanali Abu)"
+    }
+  ],
+  "improvement": {
+    "public_score_delta": 0.01342,
+    "private_score_delta": 0.01172,
+    "interpretation": "Multi-agent system beats DeBERTa-only baseline by +1.17 pp on private (held-out 30%) test set"
+  },
+  "all_time_leader": {
+    "team": "GEORGE DOUKAS",
+    "private_score": 0.80468,
+    "rank": 1,
+    "gap_to_us": 0.00781
+  }
+}

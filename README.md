@@ -178,16 +178,20 @@ Validation set: 20% stratified split of `train.csv` (398 posts) for notebook 03;
 
 **Headline finding:** Sentinel at threshold 0.65 **matches Screener-only accuracy (0.867)** at **14× lower API cost** than naive ensembling — and recovers errors via masked-distress detection that lower-threshold variants don't.
 
-### Kaggle test submissions (852 posts)
+### Kaggle leaderboard scores (852-post test set)
 
-| Submission | File | Approach |
-|---|---|---|
-| 1 | `results/submissions/deberta_only_final.csv` | RoBERTa fine-tuned, no LLM |
-| 2 | `results/submissions/sentinel_pipeline_final.csv` | Multi-agent (threshold=0.75) |
+| Submission | Public score | **Private score** (final) | Private rank |
+|---|---|---|---|
+| DeBERTa-only | 0.81711 | 0.78515 | #3 of 19 (tied) |
+| **Sentinel multi-agent** | **0.83053** | **0.79687** | **#2 of 19 (tied)** |
 
-Test-set escalation rate: **14.1%** (120 posts hit the LLM). Submissions differ on 49 posts — these are the cases where the LLM Adversarial Agent overrode the Screener's call.
+**The multi-agent pipeline beats the DeBERTa-only baseline by +1.17 pp on the private test set** — direct evidence that confidence-gated escalation to the LLM Adversarial Agent improves real-world performance, not just validation-set numbers.
 
-Upload via:
+Test-set escalation rate: **14.1%** (120 of 852 posts hit the LLM). Submissions differ on 49 posts — those are the cases where the Adversarial Agent overrode the Screener's call. The +1.17 pp gain corresponds to the LLM correctly fixing more Screener errors than it introduced.
+
+For comparison, the all-time top score on the private leaderboard is **0.80468** (GEORGE DOUKAS), so we land within **0.78 percentage points of the #1 finisher** out of 19 teams (top 11%).
+
+Submission CSVs are at `results/submissions/`. Upload via:
 ```bash
 kaggle competitions submit -c soaicommunitydatathon23-stress-detection -f results/submissions/sentinel_pipeline_final.csv -m "Sentinel multi-agent pipeline"
 ```
