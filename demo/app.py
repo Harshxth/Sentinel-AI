@@ -40,19 +40,20 @@ st.markdown(
     <style>
       .main > div { max-width: 1100px; }
       .agent-card {
-          background: #1a1d27;
-          border: 1px solid #2d3142;
+          background: #f8fafc;
+          border: 1px solid #e2e8f0;
           border-radius: 10px;
           padding: 18px 22px;
           margin-bottom: 14px;
+          color: #1e293b;
       }
       .agent-title {
-          color: #94a3b8; font-size: 0.85rem; text-transform: uppercase;
+          color: #64748b; font-size: 0.85rem; text-transform: uppercase;
           letter-spacing: 0.08em; margin-bottom: 6px;
       }
-      .risk-low    { color: #22c55e; font-weight: 700; }
-      .risk-mid    { color: #f97316; font-weight: 700; }
-      .risk-high   { color: #ef4444; font-weight: 700; }
+      .risk-low    { color: #16a34a; font-weight: 700; }
+      .risk-mid    { color: #ea580c; font-weight: 700; }
+      .risk-high   { color: #dc2626; font-weight: 700; }
       .big-label   { font-size: 2rem; font-weight: 800; }
     </style>
     """,

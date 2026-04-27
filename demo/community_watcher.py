@@ -56,56 +56,57 @@ st.markdown(
       .main > div { max-width: 1500px; }
 
       .stat-card {
-          background: #1a1d27;
-          border: 1px solid #2d3142;
+          background: #f8fafc;
+          border: 1px solid #e2e8f0;
           border-radius: 10px;
           padding: 14px 18px;
           text-align: center;
       }
-      .stat-value { font-size: 2rem; font-weight: 800; color: #e2e8f0; }
-      .stat-label { color: #94a3b8; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.06em; }
+      .stat-value { font-size: 2rem; font-weight: 800; color: #1e293b; }
+      .stat-label { color: #64748b; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.06em; }
 
       .post-card {
-          background: #1a1d27;
-          border: 1px solid #2d3142;
+          background: #ffffff;
+          border: 1px solid #e2e8f0;
           border-radius: 8px;
           padding: 12px 16px;
           margin-bottom: 10px;
+          box-shadow: 0 1px 2px rgba(0,0,0,0.04);
       }
       .post-card.ok      { border-left: 4px solid #22c55e; }
       .post-card.review  { border-left: 4px solid #f97316; }
-      .post-card.flagged { border-left: 4px solid #ef4444; }
+      .post-card.flagged { border-left: 4px solid #ef4444; background: #fef2f2; }
 
-      .post-meta { color: #94a3b8; font-size: 0.78rem; margin-bottom: 4px; }
-      .post-text { color: #e2e8f0; font-size: 0.94rem; }
+      .post-meta { color: #64748b; font-size: 0.78rem; margin-bottom: 4px; }
+      .post-text { color: #1e293b; font-size: 0.94rem; line-height: 1.45; }
 
       .verdict-pill {
           display: inline-block; padding: 2px 10px; border-radius: 999px;
           font-size: 0.78rem; font-weight: 700; margin-left: 6px;
       }
-      .verdict-ok      { background: #166534; color: #bbf7d0; }
-      .verdict-review  { background: #9a3412; color: #fed7aa; }
-      .verdict-flagged { background: #991b1b; color: #fecaca; }
+      .verdict-ok      { background: #dcfce7; color: #166534; }
+      .verdict-review  { background: #ffedd5; color: #9a3412; }
+      .verdict-flagged { background: #fee2e2; color: #991b1b; }
 
       .escalated-badge {
           display: inline-block; padding: 1px 7px; border-radius: 4px;
-          background: #3730a3; color: #c7d2fe; font-size: 0.7rem;
+          background: #e0e7ff; color: #3730a3; font-size: 0.7rem;
           margin-left: 6px;
       }
 
       .profile-header {
           display: flex; justify-content: space-between; align-items: center;
-          padding: 8px 0; border-bottom: 1px solid #2d3142; margin-bottom: 12px;
+          padding: 8px 0; border-bottom: 1px solid #e2e8f0; margin-bottom: 12px;
       }
-      .profile-name { font-size: 1.1rem; font-weight: 700; color: #e2e8f0; }
-      .profile-meta { color: #94a3b8; font-size: 0.85rem; }
+      .profile-name { font-size: 1.1rem; font-weight: 700; color: #1e293b; }
+      .profile-meta { color: #64748b; font-size: 0.85rem; }
 
       .recommend-card {
-          background: #2d1810; border: 1px solid #ef4444; border-radius: 8px;
-          padding: 12px 16px; margin: 12px 0; color: #fecaca;
+          background: #fef2f2; border: 1px solid #ef4444; border-radius: 8px;
+          padding: 12px 16px; margin: 12px 0; color: #7f1d1d;
       }
       .recommend-card .label {
-          color: #fca5a5; font-size: 0.78rem; text-transform: uppercase;
+          color: #b91c1c; font-size: 0.78rem; text-transform: uppercase;
           letter-spacing: 0.06em; margin-bottom: 4px;
       }
     </style>
