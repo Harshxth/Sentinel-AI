@@ -1,123 +1,167 @@
 /**
- * Sentinel AI — Slide deck generator (12 slides, light theme).
+ * Sentinel AI — Slide deck (12 slides, Canva-template-matched style).
  * Run: node presentation/build_slides.js
+ *
+ * Color palette extracted from user's Canva template:
+ *   Background cream  FFF4DA
+ *   Forest green dark 376D50
+ *   Near-black text   151515
+ * Plus a warm accent terracotta B85042 (for highlights).
+ *
+ * Fonts: Bricolage Grotesque Ultra-Bold (headings) + Aileron (body),
+ * both with safe fallbacks to Calibri / Arial Black.
  */
 const pptxgen = require("pptxgenjs");
 const path = require("path");
+const fs = require("fs");
 
 const pres = new pptxgen();
-pres.layout = "LAYOUT_WIDE"; // 13.33 x 7.5 inches
+pres.layout = "LAYOUT_WIDE"; // 13.33 x 7.5 in
 pres.author = "Harshith Gujjeti";
 pres.title = "Sentinel AI: Multi-Agent Stress Detection";
+pres.theme = { headFontFace: "Calibri", bodyFontFace: "Calibri" };
 
 // ----------------------------------------------------------------------------
-// Color palette — Slate Trust (calm, professional, mental-health appropriate)
+// Color & font tokens
 // ----------------------------------------------------------------------------
 const C = {
-  navy:      "1E2761",
-  slate:     "2C5282",
-  teal:      "4A90A4",
-  sage:      "84B59F",
-  warm:      "F4A261",
-  red:       "DC2626",
-  green:     "16A34A",
-  amber:     "F59E0B",
-  bg:        "FFFFFF",
-  bgLight:   "F8FAFC",
-  bgCard:    "F1F5F9",
-  border:    "E2E8F0",
-  text:      "1E293B",
-  textMuted: "64748B",
-  white:     "FFFFFF",
+  cream:    "FFF4DA",
+  forest:   "376D50",
+  forestLt: "5D8E76",
+  forestDk: "1F4530",
+  black:    "151515",
+  charcoal: "3A3A3A",
+  warm:     "B85042",  // terracotta accent
+  warmLt:   "E07857",
+  gold:     "D4A017",
+  green:    "5B8A4A",
+  amber:    "C2700A",
+  red:      "A8332E",
+  border:   "D9C9A0",
+  white:    "FFFFFF",
+};
+const F = {
+  // Bricolage Grotesque Ultra-Bold for big titles, with safe fallback
+  display: "Bricolage Grotesque",
+  // Aileron for body, fallback to Calibri
+  body: "Aileron",
+  bodyLt: "Aileron Light",
 };
 
-const FONT_HEAD = "Calibri";
-const FONT_BODY = "Calibri";
-
-// Reusable slide title
-function addTitle(slide, title, subtitle) {
-  slide.addText(title, {
-    x: 0.5, y: 0.35, w: 12.3, h: 0.7,
-    fontSize: 32, bold: true, color: C.navy, fontFace: FONT_HEAD,
-  });
-  if (subtitle) {
-    slide.addText(subtitle, {
-      x: 0.5, y: 1.0, w: 12.3, h: 0.4,
-      fontSize: 14, italic: true, color: C.textMuted, fontFace: FONT_BODY,
-    });
-  }
-  // Subtle horizontal divider (not under-title accent line)
-  slide.addShape("line", {
-    x: 0.5, y: subtitle ? 1.45 : 1.15, w: 1.2, h: 0,
-    line: { color: C.warm, width: 3 },
-  });
+const SCREENSHOT_DIR = path.resolve(__dirname, "screenshots");
+function img(name) {
+  const p = path.join(SCREENSHOT_DIR, name);
+  return fs.existsSync(p) ? p : null;
 }
 
-function addFooter(slide, slideNum) {
-  slide.addText("Sentinel AI · ISM 6561 Spring 2026", {
-    x: 0.5, y: 7.05, w: 8, h: 0.3,
-    fontSize: 9, color: C.textMuted, fontFace: FONT_BODY,
-  });
-  slide.addText(String(slideNum), {
-    x: 12.5, y: 7.05, w: 0.4, h: 0.3,
-    fontSize: 9, color: C.textMuted, fontFace: FONT_BODY,
+// ----------------------------------------------------------------------------
+// Reusable helpers
+// ----------------------------------------------------------------------------
+function bgCream(s) {
+  s.background = { color: C.cream };
+}
+function bgForest(s) {
+  s.background = { color: C.forest };
+}
+function pageNum(s, n, total) {
+  s.addText(`${String(n).padStart(2, "0")} / ${String(total).padStart(2, "0")}`, {
+    x: 12.0, y: 7.05, w: 1.0, h: 0.3,
+    fontSize: 9, color: C.charcoal, fontFace: F.body,
     align: "right",
   });
+  s.addText("SENTINEL AI", {
+    x: 0.5, y: 7.05, w: 4.0, h: 0.3,
+    fontSize: 9, color: C.charcoal, fontFace: F.body, bold: true,
+    charSpacing: 4,
+  });
+}
+function sectionLabel(s, label, num) {
+  // Small uppercase chip + number on the top-left
+  s.addText(num, {
+    x: 0.5, y: 0.4, w: 1.0, h: 0.4,
+    fontSize: 12, color: C.warm, fontFace: F.display, bold: true,
+  });
+  s.addText(label, {
+    x: 0.85, y: 0.42, w: 6.0, h: 0.4,
+    fontSize: 11, color: C.forest, fontFace: F.body, bold: true,
+    charSpacing: 6,
+  });
+}
+function pageTitle(s, title) {
+  s.addText(title, {
+    x: 0.5, y: 0.95, w: 12.3, h: 1.1,
+    fontSize: 42, color: C.black, fontFace: F.display, bold: true,
+  });
+}
+// Decorative cream "envelope" lines used on every content slide
+function decor(s) {
+  // top-right small decorative dot
+  s.addShape("ellipse", {
+    x: 12.7, y: 0.5, w: 0.18, h: 0.18,
+    fill: { color: C.warm }, line: { color: C.warm },
+  });
+  // bottom-left forest underline accent
+  s.addShape("line", {
+    x: 0.5, y: 6.95, w: 0.6, h: 0,
+    line: { color: C.forest, width: 2 },
+  });
 }
 
+const TOTAL = 12;
+
 // ============================================================================
-// Slide 1 — Title (dark)
+// Slide 1 — Title (forest bg)
 // ============================================================================
 {
   const s = pres.addSlide();
-  s.background = { color: C.navy };
+  bgForest(s);
 
-  // Big shield icon (geometric)
-  s.addShape("rect", {
-    x: 0.0, y: 0.0, w: 13.33, h: 7.5,
-    fill: { color: C.navy }, line: { color: C.navy },
-  });
-
-  // Decorative side block
+  // Decorative side band
   s.addShape("rect", {
     x: 11.0, y: 0.0, w: 2.33, h: 7.5,
-    fill: { color: C.slate }, line: { color: C.slate },
+    fill: { color: C.forestDk }, line: { color: C.forestDk },
+  });
+  // Brand row top
+  s.addText("SENTINEL AI", {
+    x: 0.7, y: 0.6, w: 6.0, h: 0.4,
+    fontSize: 12, color: C.cream, fontFace: F.body, bold: true,
+    charSpacing: 8,
+  });
+  s.addText("@HARSHXTH/SENTINEL-AI", {
+    x: 0.7, y: 1.0, w: 6.0, h: 0.3,
+    fontSize: 10, color: C.warmLt, fontFace: F.body, italic: true,
   });
 
-  // Logo mark
-  s.addText("🛡️", {
-    x: 0.7, y: 0.6, w: 1.2, h: 1.2,
-    fontSize: 60, color: C.warm, align: "left",
-  });
-
-  // Title
+  // Title block
   s.addText("Sentinel AI", {
-    x: 0.7, y: 2.0, w: 10, h: 1.2,
-    fontSize: 60, bold: true, color: C.white, fontFace: FONT_HEAD,
+    x: 0.7, y: 2.4, w: 10, h: 1.4,
+    fontSize: 90, color: C.cream, fontFace: F.display, bold: true,
+  });
+  s.addText("Final Project Presentation", {
+    x: 0.7, y: 3.7, w: 10, h: 0.5,
+    fontSize: 22, color: C.warmLt, fontFace: F.body, italic: true,
   });
   s.addText("Multi-Agent Stress Detection in Social Media", {
-    x: 0.7, y: 3.2, w: 10, h: 0.6,
-    fontSize: 24, color: C.warm, italic: true, fontFace: FONT_BODY,
+    x: 0.7, y: 4.4, w: 10, h: 0.5,
+    fontSize: 18, color: C.cream, fontFace: F.body,
   });
 
-  // Subtitle
-  s.addText("Confidence-Gated LLM Escalation for Cost-Aware Mental Health Classification", {
-    x: 0.7, y: 4.0, w: 10, h: 0.5,
-    fontSize: 16, color: C.bgLight, fontFace: FONT_BODY,
+  // Course strip
+  s.addShape("line", {
+    x: 0.7, y: 5.6, w: 1.6, h: 0,
+    line: { color: C.warm, width: 3 },
   });
-
-  // Course + team
   s.addText("ISM 6561 — Deep Learning, Spring 2026", {
-    x: 0.7, y: 5.3, w: 10, h: 0.4,
-    fontSize: 14, color: C.bgLight, bold: true, fontFace: FONT_BODY,
+    x: 0.7, y: 5.8, w: 10, h: 0.4,
+    fontSize: 14, color: C.cream, fontFace: F.body, bold: true,
   });
-  s.addText("Team: Harshith Gujjeti · [Member 2] · [Member 3]", {
-    x: 0.7, y: 5.7, w: 10, h: 0.4,
-    fontSize: 13, color: C.bgLight, fontFace: FONT_BODY,
+  s.addText("Presented by  Harshith Gujjeti  ·  [Member 2]  ·  [Member 3]", {
+    x: 0.7, y: 6.25, w: 10, h: 0.4,
+    fontSize: 13, color: C.cream, fontFace: F.body,
   });
   s.addText("github.com/Harshxth/Sentinel-AI", {
-    x: 0.7, y: 6.1, w: 10, h: 0.4,
-    fontSize: 12, color: C.warm, italic: true, fontFace: FONT_BODY,
+    x: 0.7, y: 6.7, w: 10, h: 0.3,
+    fontSize: 11, color: C.warmLt, fontFace: F.body, italic: true,
   });
 }
 
@@ -126,57 +170,59 @@ function addFooter(slide, slideNum) {
 // ============================================================================
 {
   const s = pres.addSlide();
-  s.background = { color: C.bg };
-  addTitle(s, "Why mental-health detection is hard online",
-    "The volume problem, the subtlety problem, and the over-confidence problem");
+  bgCream(s);
+  sectionLabel(s, "THE PROBLEM", "01");
+  pageTitle(s, "Mental health moderation\ndoesn't scale.");
 
   // Three big stats
-  const statY = 2.0;
   const stats = [
-    { num: "5%", label: "Of posts are seen by\nhuman moderators", color: C.slate },
-    { num: "20×", label: "Volume per moderator\nvs. attention budget", color: C.teal },
-    { num: "?",   label: "Posts with masked\ndistress slip past filters", color: C.red },
+    { num: "5%",  label: "of posts get human review", color: C.warm },
+    { num: "20×", label: "volume vs. moderator capacity", color: C.forest },
+    { num: "?",   label: "masked-distress posts slip past filters", color: C.gold },
   ];
   stats.forEach((stat, i) => {
     const x = 0.5 + i * 4.3;
+    const y = 3.2;
     s.addShape("roundRect", {
-      x, y: statY, w: 4.0, h: 2.0,
-      fill: { color: C.bgCard }, line: { color: C.border, width: 1 },
+      x, y, w: 4.0, h: 1.9,
+      fill: { color: C.cream }, line: { color: stat.color, width: 3 },
       rectRadius: 0.15,
     });
     s.addText(stat.num, {
-      x, y: statY + 0.15, w: 4.0, h: 0.9,
-      fontSize: 64, bold: true, color: stat.color, fontFace: FONT_HEAD, align: "center",
+      x, y: y + 0.05, w: 4.0, h: 1.0,
+      fontSize: 80, color: stat.color, fontFace: F.display, bold: true,
+      align: "center",
     });
     s.addText(stat.label, {
-      x: x + 0.2, y: statY + 1.15, w: 3.6, h: 0.7,
-      fontSize: 12, color: C.textMuted, fontFace: FONT_BODY, align: "center",
+      x: x + 0.2, y: y + 1.15, w: 3.6, h: 0.7,
+      fontSize: 12, color: C.charcoal, fontFace: F.body, align: "center",
     });
   });
 
-  // What slips past
-  s.addText("Examples that defeat keyword filters:", {
-    x: 0.5, y: 4.5, w: 12, h: 0.4,
-    fontSize: 16, bold: true, color: C.text, fontFace: FONT_BODY,
+  // What slips through (examples row)
+  s.addText("What keyword filters miss:", {
+    x: 0.5, y: 5.4, w: 12, h: 0.4,
+    fontSize: 14, color: C.forest, fontFace: F.body, bold: true,
   });
-  const examples = [
-    ["lol probably my last post for a while haha", "Sarcastic farewell"],
-    ["thanks for everything yall, take care", "Coded goodbye language"],
-    ["my therapist asked what I do for fun. We both knew the answer.", "Dark humor"],
+  const exs = [
+    { q: "“lol probably my last post for a while haha”",          tag: "Sarcastic farewell" },
+    { q: "“thanks for everything yall, take care of yourselves”", tag: "Coded goodbye" },
+    { q: "“my therapist asked what I do for fun. We both knew.”", tag: "Dark humor" },
   ];
-  examples.forEach((ex, i) => {
-    const y = 5.0 + i * 0.5;
-    s.addText(`"${ex[0]}"`, {
-      x: 0.7, y, w: 8.5, h: 0.4,
-      fontSize: 13, color: C.text, italic: true, fontFace: FONT_BODY,
+  exs.forEach((ex, i) => {
+    const y = 5.85 + i * 0.32;
+    s.addText(ex.q, {
+      x: 0.7, y, w: 8.8, h: 0.3,
+      fontSize: 11, color: C.black, fontFace: F.bodyLt, italic: true,
     });
-    s.addText(ex[1], {
-      x: 9.3, y, w: 3.5, h: 0.4,
-      fontSize: 11, color: C.warm, bold: true, fontFace: FONT_BODY,
+    s.addText(ex.tag, {
+      x: 9.7, y, w: 3.2, h: 0.3,
+      fontSize: 10, color: C.warm, fontFace: F.body, bold: true,
     });
   });
 
-  addFooter(s, 2);
+  decor(s);
+  pageNum(s, 2, TOTAL);
 }
 
 // ============================================================================
@@ -184,241 +230,248 @@ function addFooter(slide, slideNum) {
 // ============================================================================
 {
   const s = pres.addSlide();
-  s.background = { color: C.bg };
-  addTitle(s, "Dataset & Task",
-    "SoAI Community Datathon 2023 (Kaggle) · Dreaddit corpus");
+  bgCream(s);
+  sectionLabel(s, "DATASET", "02");
+  pageTitle(s, "SoAI Datathon 2023\non Kaggle.");
 
-  // Left: task summary
+  // Left: text description
   s.addText("Task", {
-    x: 0.5, y: 1.7, w: 6, h: 0.4,
-    fontSize: 14, bold: true, color: C.slate, fontFace: FONT_BODY,
+    x: 0.5, y: 2.3, w: 6.5, h: 0.4,
+    fontSize: 14, color: C.forest, fontFace: F.body, bold: true,
   });
-  s.addText([
-    { text: "Binary classification ", options: { bold: true } },
-    { text: "of Reddit posts: stressed (1) or not stressed (0). " },
-    { text: "Metric: ", options: { bold: true } },
-    { text: "accuracy." },
-  ], {
-    x: 0.5, y: 2.1, w: 6, h: 0.7,
-    fontSize: 13, color: C.text, fontFace: FONT_BODY,
+  s.addText("Binary classification of Reddit posts: stressed (1) or not (0). Evaluation metric: classification accuracy.", {
+    x: 0.5, y: 2.7, w: 6.5, h: 0.7,
+    fontSize: 13, color: C.black, fontFace: F.body,
   });
 
   s.addText("Source", {
-    x: 0.5, y: 3.0, w: 6, h: 0.4,
-    fontSize: 14, bold: true, color: C.slate, fontFace: FONT_BODY,
+    x: 0.5, y: 3.7, w: 6.5, h: 0.4,
+    fontSize: 14, color: C.forest, fontFace: F.body, bold: true,
   });
-  s.addText("Dreaddit corpus (Turcan & McKeown, 2019) — anonymized posts from r/stress, r/homeless, r/anxiety, r/relationships, r/assistance, etc. ~120 columns including text, LIWC psycholinguistic features, social signals.", {
-    x: 0.5, y: 3.4, w: 6, h: 1.5,
-    fontSize: 12, color: C.text, fontFace: FONT_BODY,
+  s.addText("Dreaddit corpus (Turcan & McKeown, 2019) — anonymized posts from r/stress, r/homeless, r/anxiety, r/relationships, r/assistance. ~120 columns including text, LIWC psycholinguistic features, social signals.", {
+    x: 0.5, y: 4.1, w: 6.5, h: 1.5,
+    fontSize: 12, color: C.black, fontFace: F.body,
   });
 
-  // Right: stats
-  const cardX = 7.2;
+  s.addText("Splits", {
+    x: 0.5, y: 5.7, w: 6.5, h: 0.4,
+    fontSize: 14, color: C.forest, fontFace: F.body, bold: true,
+  });
+  s.addText("80 / 20 stratified train-val split with seed 42, reused across every notebook for apples-to-apples comparison.", {
+    x: 0.5, y: 6.1, w: 6.5, h: 0.7,
+    fontSize: 12, color: C.black, fontFace: F.body,
+  });
+
+  // Right: stat cards
+  const cardX = 7.5;
   const cards = [
-    { num: "1,987", label: "training posts", color: C.slate },
-    { num: "853",   label: "test posts (labels hidden)", color: C.teal },
-    { num: "52%",   label: "stressed (near-balanced)", color: C.warm },
-    { num: "5",     label: "subreddits represented",   color: C.sage },
+    { num: "1,987", label: "training posts",            color: C.forest },
+    { num: "853",   label: "test posts (labels hidden)", color: C.warm },
+    { num: "52%",   label: "stressed (near-balanced)",  color: C.gold },
+    { num: "5",     label: "subreddits represented",    color: C.forestLt },
   ];
   cards.forEach((c, i) => {
-    const y = 1.7 + i * 1.3;
+    const y = 2.3 + i * 1.15;
     s.addShape("roundRect", {
-      x: cardX, y, w: 5.6, h: 1.1,
-      fill: { color: C.bgCard }, line: { color: C.border, width: 1 },
+      x: cardX, y, w: 5.3, h: 1.0,
+      fill: { color: C.white }, line: { color: c.color, width: 2 },
       rectRadius: 0.1,
     });
     s.addText(c.num, {
-      x: cardX + 0.3, y: y + 0.1, w: 1.8, h: 0.9,
-      fontSize: 36, bold: true, color: c.color, fontFace: FONT_HEAD,
+      x: cardX + 0.2, y: y + 0.1, w: 1.8, h: 0.8,
+      fontSize: 36, color: c.color, fontFace: F.display, bold: true,
+      valign: "middle",
     });
     s.addText(c.label, {
-      x: cardX + 2.2, y: y + 0.3, w: 3.2, h: 0.5,
-      fontSize: 13, color: C.text, fontFace: FONT_BODY,
+      x: cardX + 2.1, y: y + 0.25, w: 3.0, h: 0.5,
+      fontSize: 13, color: C.black, fontFace: F.body, valign: "middle",
     });
   });
 
-  addFooter(s, 3);
+  decor(s);
+  pageNum(s, 3, TOTAL);
 }
 
 // ============================================================================
-// Slide 4 — Methods compared
+// Slide 4 — Methods Compared
 // ============================================================================
 {
   const s = pres.addSlide();
-  s.background = { color: C.bg };
-  addTitle(s, "Methods we compared",
-    "Per rubric: multiple methods · at least one PyTorch DL · LLM vs. DL comparison");
+  bgCream(s);
+  sectionLabel(s, "METHODS", "03");
+  pageTitle(s, "Seven approaches we compared.");
 
-  // Table
-  const tblX = 0.5, tblY = 1.8, rowH = 0.42;
+  s.addText("Per rubric: multiple methods, at least one PyTorch deep-learning baseline, and an LLM vs. traditional comparison.",
+    {
+      x: 0.5, y: 2.0, w: 12.3, h: 0.5,
+      fontSize: 13, color: C.charcoal, fontFace: F.body, italic: true,
+    });
+
   const headers = ["Category", "Method", "Notebook", "Type"];
   const rows = [
-    ["Heuristic", "Random / Majority class", "02", "Baseline"],
-    ["Classical ML", "TF-IDF + Logistic Regression", "02", "Baseline"],
-    ["Deep learning", "PyTorch BiLSTM", "02", "Baseline"],
-    ["Transformer", "RoBERTa-base fine-tuned", "03", "★ Required DL method"],
-    ["LLM zero-shot", "Claude Sonnet 4.6", "04", "LLM"],
-    ["LLM few-shot", "Claude Sonnet 4.6 (10 examples)", "04", "LLM"],
-    ["Multi-agent", "Sentinel pipeline", "05", "★ Novel contribution"],
+    ["Heuristic",      "Random / Majority class",                     "02", "Baseline"],
+    ["Classical ML",   "TF-IDF + Logistic Regression",                "02", "Baseline"],
+    ["Deep learning",  "PyTorch Bidirectional LSTM",                  "02", "Baseline"],
+    ["Transformer",    "RoBERTa-base fine-tuned",                     "03", "★ Required DL method"],
+    ["LLM zero-shot",  "Claude Sonnet 4.6",                           "04", "LLM"],
+    ["LLM few-shot",   "Claude Sonnet 4.6 (10 examples)",             "04", "LLM"],
+    ["Multi-agent",    "Sentinel pipeline (Screener + Adv + Judge)",  "05", "★ Novel contribution"],
   ];
+  const colW = [2.4, 5.3, 1.5, 3.3];
+  const tblX = 0.5, tblY = 2.7, rowH = 0.42;
 
-  // Header row
-  const colWidths = [2.5, 5.0, 1.5, 3.5];
-  let xCursor = tblX;
+  // Header
+  let xc = tblX;
   headers.forEach((h, i) => {
     s.addShape("rect", {
-      x: xCursor, y: tblY, w: colWidths[i], h: rowH,
-      fill: { color: C.slate }, line: { color: C.slate },
+      x: xc, y: tblY, w: colW[i], h: rowH,
+      fill: { color: C.forest }, line: { color: C.forest },
     });
     s.addText(h, {
-      x: xCursor + 0.1, y: tblY, w: colWidths[i] - 0.2, h: rowH,
-      fontSize: 12, bold: true, color: C.white, fontFace: FONT_BODY,
+      x: xc + 0.15, y: tblY, w: colW[i] - 0.3, h: rowH,
+      fontSize: 12, color: C.cream, fontFace: F.body, bold: true,
       valign: "middle",
     });
-    xCursor += colWidths[i];
+    xc += colW[i];
   });
 
-  // Data rows
   rows.forEach((row, rIdx) => {
     const y = tblY + (rIdx + 1) * rowH;
-    const isHighlight = row[3].includes("★");
-    xCursor = tblX;
+    const isStar = row[3].includes("★");
+    xc = tblX;
     row.forEach((cell, cIdx) => {
       s.addShape("rect", {
-        x: xCursor, y, w: colWidths[cIdx], h: rowH,
-        fill: { color: isHighlight ? "FEF3C7" : (rIdx % 2 ? C.bgCard : C.bg) },
+        x: xc, y, w: colW[cIdx], h: rowH,
+        fill: { color: isStar ? "FFE9CB" : (rIdx % 2 ? C.cream : C.white) },
         line: { color: C.border, width: 1 },
       });
       s.addText(cell, {
-        x: xCursor + 0.1, y, w: colWidths[cIdx] - 0.2, h: rowH,
-        fontSize: 11, color: C.text, fontFace: FONT_BODY,
-        bold: isHighlight, valign: "middle",
+        x: xc + 0.15, y, w: colW[cIdx] - 0.3, h: rowH,
+        fontSize: 11, color: isStar ? C.warm : C.black, fontFace: F.body,
+        bold: isStar, valign: "middle",
       });
-      xCursor += colWidths[cIdx];
+      xc += colW[cIdx];
     });
   });
 
-  // Note
-  s.addText("All methods evaluated on the same 80/20 stratified train/val split (seed 42).",
-    {
-      x: 0.5, y: 6.4, w: 12.3, h: 0.3,
-      fontSize: 11, italic: true, color: C.textMuted, fontFace: FONT_BODY,
-    });
-
-  addFooter(s, 4);
+  decor(s);
+  pageNum(s, 4, TOTAL);
 }
 
 // ============================================================================
-// Slide 5 — Architecture (multi-agent diagram)
+// Slide 5 — Architecture
 // ============================================================================
 {
   const s = pres.addSlide();
-  s.background = { color: C.bg };
-  addTitle(s, "Architecture: Sentinel multi-agent pipeline",
-    "Confidence-gated routing to keep LLM costs low while catching masked distress");
+  bgCream(s);
+  sectionLabel(s, "ARCHITECTURE", "04");
+  pageTitle(s, "Sentinel multi-agent pipeline.");
 
-  // Left side: diagram
-  const dx = 0.5, dy = 1.8;
+  // Diagram boxes — left side
+  const dx = 0.5, dy = 2.3;
 
   // Input
   s.addShape("roundRect", {
-    x: dx, y: dy, w: 2.4, h: 0.8,
-    fill: { color: C.bgCard }, line: { color: C.slate, width: 2 },
-    rectRadius: 0.1,
+    x: dx, y: dy, w: 2.2, h: 0.7,
+    fill: { color: C.white }, line: { color: C.forest, width: 2 },
+    rectRadius: 0.08,
   });
-  s.addText("📨 Incoming post", {
-    x: dx, y: dy, w: 2.4, h: 0.8,
-    fontSize: 14, bold: true, color: C.text, fontFace: FONT_BODY,
+  s.addText("Incoming post", {
+    x: dx, y: dy, w: 2.2, h: 0.7,
+    fontSize: 13, color: C.black, fontFace: F.body, bold: true,
     align: "center", valign: "middle",
-  });
-
-  // Arrow
-  s.addShape("rightTriangle", {
-    x: dx + 2.5, y: dy + 0.3, w: 0.3, h: 0.2,
-    fill: { color: C.slate }, line: { color: C.slate },
-    flipH: false, rotate: 0,
   });
 
   // Screener
   s.addShape("roundRect", {
-    x: dx + 3.0, y: dy, w: 2.6, h: 0.8,
-    fill: { color: C.slate }, line: { color: C.navy, width: 2 },
-    rectRadius: 0.1,
+    x: dx + 2.6, y: dy, w: 2.5, h: 0.7,
+    fill: { color: C.forest }, line: { color: C.forest, width: 2 },
+    rectRadius: 0.08,
   });
-  s.addText("1. Screener Agent\nRoBERTa fine-tuned", {
-    x: dx + 3.0, y: dy, w: 2.6, h: 0.8,
-    fontSize: 12, bold: true, color: C.white, fontFace: FONT_BODY,
+  s.addText("1. Screener\nRoBERTa fine-tuned", {
+    x: dx + 2.6, y: dy, w: 2.5, h: 0.7,
+    fontSize: 11, color: C.cream, fontFace: F.body, bold: true,
     align: "center", valign: "middle",
   });
 
-  // Decision diamond (text)
-  s.addText("Confidence ≥ 0.75?", {
-    x: dx + 5.7, y: dy + 1.0, w: 2.4, h: 0.5,
-    fontSize: 12, bold: true, color: C.warm, fontFace: FONT_BODY,
+  // Decision
+  s.addText("Confidence ≥ 0.75 ?", {
+    x: dx + 5.4, y: dy + 0.8, w: 2.4, h: 0.4,
+    fontSize: 12, color: C.warm, fontFace: F.body, bold: true,
     align: "center",
   });
 
-  // Branch: high conf → Judge directly
+  // High-conf branch
   s.addShape("roundRect", {
-    x: dx + 6.0, y: dy + 1.7, w: 2.4, h: 0.7,
+    x: dx + 5.5, y: dy + 1.3, w: 2.4, h: 0.6,
     fill: { color: C.green }, line: { color: C.green, width: 2 },
-    rectRadius: 0.1,
+    rectRadius: 0.08,
   });
-  s.addText("YES → 86% of posts\nUse Screener verdict", {
-    x: dx + 6.0, y: dy + 1.7, w: 2.4, h: 0.7,
-    fontSize: 11, bold: true, color: C.white, fontFace: FONT_BODY,
+  s.addText("YES — 86 % of posts\nUse Screener verdict", {
+    x: dx + 5.5, y: dy + 1.3, w: 2.4, h: 0.6,
+    fontSize: 10, color: C.cream, fontFace: F.body, bold: true,
     align: "center", valign: "middle",
   });
 
-  // Branch: low conf → Adversarial
+  // Adversarial
   s.addShape("roundRect", {
-    x: dx + 3.0, y: dy + 2.7, w: 3.2, h: 0.9,
+    x: dx + 2.6, y: dy + 2.1, w: 3.0, h: 0.85,
     fill: { color: C.warm }, line: { color: C.amber, width: 2 },
-    rectRadius: 0.1,
+    rectRadius: 0.08,
   });
   s.addText("2. Adversarial Agent\nClaude Sonnet 4.6\n(masked-distress prompt)", {
-    x: dx + 3.0, y: dy + 2.7, w: 3.2, h: 0.9,
-    fontSize: 11, bold: true, color: C.white, fontFace: FONT_BODY,
+    x: dx + 2.6, y: dy + 2.1, w: 3.0, h: 0.85,
+    fontSize: 10, color: C.cream, fontFace: F.body, bold: true,
     align: "center", valign: "middle",
   });
-  s.addText("NO (14%) →", {
-    x: dx + 1.6, y: dy + 3.0, w: 1.4, h: 0.4,
-    fontSize: 11, bold: true, color: C.warm, fontFace: FONT_BODY,
-    align: "center", valign: "middle",
+  s.addText("NO  — 14 % →", {
+    x: dx + 1.0, y: dy + 2.4, w: 1.5, h: 0.3,
+    fontSize: 10, color: C.warm, fontFace: F.body, bold: true,
+    align: "center",
   });
 
   // Judge
   s.addShape("roundRect", {
-    x: dx + 0.0, y: dy + 4.0, w: 8.4, h: 0.8,
-    fill: { color: C.navy }, line: { color: C.navy, width: 2 },
-    rectRadius: 0.1,
+    x: dx, y: dy + 3.2, w: 7.9, h: 0.7,
+    fill: { color: C.forestDk }, line: { color: C.forestDk, width: 2 },
+    rectRadius: 0.08,
   });
   s.addText("3. Judge — deterministic combiner (consensus → Screener; disagreement → Adversarial)", {
-    x: dx + 0.0, y: dy + 4.0, w: 8.4, h: 0.8,
-    fontSize: 12, bold: true, color: C.white, fontFace: FONT_BODY,
+    x: dx, y: dy + 3.2, w: 7.9, h: 0.7,
+    fontSize: 11, color: C.cream, fontFace: F.body, bold: true,
     align: "center", valign: "middle",
   });
 
   // Right side: design rationale
-  const ry = 1.8, rx = 9.5;
-  s.addText("Why this design", {
-    x: rx, y: ry, w: 3.5, h: 0.4,
-    fontSize: 16, bold: true, color: C.slate, fontFace: FONT_BODY,
+  const rx = 9.0;
+  s.addText("Design rationale", {
+    x: rx, y: 2.3, w: 4.0, h: 0.4,
+    fontSize: 16, color: C.forest, fontFace: F.body, bold: true,
   });
-  const rationale = [
-    "🚀 Screener handles the obvious cases — fast, free, runs locally.",
-    "🔍 LLM only sees ambiguous posts where a fine-tuned classifier hesitates.",
-    "⚖️ Judge keeps decisions auditable: every escalation is logged with reasoning.",
-    "💰 ~14% escalation rate keeps API costs at $1.40 per 1,000 posts.",
+  const points = [
+    { icon: "⚡", t: "Speed", b: "Screener handles 86 % locally — no API call." },
+    { icon: "🎯", t: "Specialization", b: "LLM only sees ambiguous posts where DeBERTa hesitates." },
+    { icon: "📋", t: "Auditability", b: "Every escalation is logged with full provenance." },
+    { icon: "💰", t: "Cost", b: "~$1.40 per 1,000 posts at threshold 0.75." },
   ];
-  rationale.forEach((r, i) => {
-    s.addText(r, {
-      x: rx, y: ry + 0.6 + i * 0.85, w: 3.6, h: 0.8,
-      fontSize: 11, color: C.text, fontFace: FONT_BODY,
+  points.forEach((p, i) => {
+    const y = 2.85 + i * 0.95;
+    s.addText(p.icon, {
+      x: rx, y, w: 0.5, h: 0.4,
+      fontSize: 22, color: C.warm, fontFace: F.body,
+    });
+    s.addText(p.t, {
+      x: rx + 0.55, y, w: 3.4, h: 0.3,
+      fontSize: 13, color: C.forest, fontFace: F.body, bold: true,
+    });
+    s.addText(p.b, {
+      x: rx + 0.55, y: y + 0.32, w: 3.7, h: 0.55,
+      fontSize: 11, color: C.black, fontFace: F.body,
     });
   });
 
-  addFooter(s, 5);
+  decor(s);
+  pageNum(s, 5, TOTAL);
 }
 
 // ============================================================================
@@ -426,572 +479,590 @@ function addFooter(slide, slideNum) {
 // ============================================================================
 {
   const s = pres.addSlide();
-  s.background = { color: C.bg };
-  addTitle(s, "Validation results",
-    "Fine-tuned RoBERTa decisively beats every baseline including zero-shot LLMs");
+  bgCream(s);
+  sectionLabel(s, "RESULTS / 1", "05");
+  pageTitle(s, "RoBERTa beats every baseline.");
+
+  s.addText("Validation accuracy on 398-post stratified hold-out (full split for non-LLM rows; 150-post subsample for LLM rows due to free-tier quota).",
+    {
+      x: 0.5, y: 2.0, w: 12.3, h: 0.5,
+      fontSize: 12, color: C.charcoal, fontFace: F.body, italic: true,
+    });
 
   const data = [
-    { name: "Random", val: 0.49, color: C.textMuted },
-    { name: "Majority class", val: 0.53, color: C.textMuted },
-    { name: "PyTorch BiLSTM", val: 0.71, color: C.teal },
-    { name: "Claude zero-shot", val: 0.78, color: C.amber },
-    { name: "TF-IDF + LogReg", val: 0.80, color: C.teal },
-    { name: "Claude few-shot", val: 0.81, color: C.amber },
-    { name: "RoBERTa fine-tuned ★", val: 0.86, color: C.green },
+    { name: "Random",                 val: 0.49, color: C.charcoal },
+    { name: "Majority class",         val: 0.53, color: C.charcoal },
+    { name: "PyTorch BiLSTM",         val: 0.71, color: C.forestLt },
+    { name: "Claude zero-shot",       val: 0.78, color: C.amber },
+    { name: "TF-IDF + LogReg",        val: 0.80, color: C.forestLt },
+    { name: "Claude few-shot",        val: 0.81, color: C.amber },
+    { name: "RoBERTa fine-tuned ★",   val: 0.86, color: C.forest },
   ];
-
-  const baseX = 0.5, baseY = 1.8;
-  const labelW = 3.5;
-  const barMaxW = 7.5;
+  const baseX = 0.5, baseY = 2.7;
+  const labelW = 3.5, barMaxW = 7.5;
 
   data.forEach((d, i) => {
-    const y = baseY + i * 0.55;
-
-    // Label
+    const y = baseY + i * 0.45;
     s.addText(d.name, {
-      x: baseX, y, w: labelW, h: 0.5,
-      fontSize: 13, color: C.text, fontFace: FONT_BODY,
+      x: baseX, y, w: labelW, h: 0.4,
+      fontSize: 12, color: C.black, fontFace: F.body,
       bold: d.name.includes("★"), valign: "middle",
     });
-
-    // Bar background
+    // Track
     s.addShape("rect", {
-      x: baseX + labelW, y: y + 0.1, w: barMaxW, h: 0.3,
-      fill: { color: C.bgCard }, line: { color: C.border, width: 1 },
+      x: baseX + labelW, y: y + 0.1, w: barMaxW, h: 0.22,
+      fill: { color: C.white }, line: { color: C.border, width: 1 },
     });
-
-    // Bar fill
+    // Bar
     s.addShape("rect", {
-      x: baseX + labelW, y: y + 0.1, w: barMaxW * d.val, h: 0.3,
+      x: baseX + labelW, y: y + 0.1, w: barMaxW * d.val, h: 0.22,
       fill: { color: d.color }, line: { color: d.color },
     });
-
     // Value
     s.addText(d.val.toFixed(3), {
-      x: baseX + labelW + barMaxW + 0.1, y, w: 0.9, h: 0.5,
-      fontSize: 13, bold: true, color: d.color, fontFace: FONT_BODY,
+      x: baseX + labelW + barMaxW + 0.1, y, w: 0.9, h: 0.4,
+      fontSize: 12, color: d.color, fontFace: F.body, bold: true,
       valign: "middle",
     });
   });
 
   // Callout
   s.addShape("roundRect", {
-    x: 0.5, y: 6.0, w: 12.3, h: 0.8,
-    fill: { color: C.bgCard }, line: { color: C.warm, width: 2 },
+    x: 0.5, y: 6.05, w: 12.3, h: 0.85,
+    fill: { color: C.white }, line: { color: C.warm, width: 2 },
     rectRadius: 0.1,
   });
-  s.addText("Key insight: 1,500 task-specific examples + a pre-trained transformer beats zero-shot reasoning by frontier LLMs on this narrow classification task. LLMs don't replace specialized classifiers — they augment them.", {
-    x: 0.7, y: 6.05, w: 12.0, h: 0.7,
-    fontSize: 12, color: C.text, fontFace: FONT_BODY, valign: "middle",
+  s.addText([
+    { text: "Insight: ", options: { bold: true, color: C.warm } },
+    { text: "1,500 task-specific examples + a pre-trained transformer beats zero-shot reasoning by frontier LLMs on this narrow task. LLMs don't replace specialized classifiers — they augment them.", options: {} },
+  ], {
+    x: 0.7, y: 6.1, w: 12.0, h: 0.75,
+    fontSize: 12, color: C.black, fontFace: F.body, valign: "middle",
   });
 
-  addFooter(s, 6);
+  decor(s);
+  pageNum(s, 6, TOTAL);
 }
 
 // ============================================================================
-// Slide 7 — Ablation study
+// Slide 7 — Live demo (community watcher screenshot)
 // ============================================================================
 {
   const s = pres.addSlide();
-  s.background = { color: C.bg };
-  addTitle(s, "Ablation: when does the LLM actually help?",
-    "Pareto frontier of accuracy vs. LLM API cost across 7 configurations");
+  bgCream(s);
+  sectionLabel(s, "DEMO", "06");
+  pageTitle(s, "Live moderator dashboard.");
 
-  // Table
-  const tblX = 0.5, tblY = 1.7, rowH = 0.4;
-  const headers = ["Config", "Accuracy", "LLM calls", "Cost / 1k posts"];
-  const rows = [
-    ["A: Screener only",          "0.867", "0 / 150",   "$0.00"],
-    ["B: Claude zero-shot",       "0.780", "150 / 150", "$10.00"],
-    ["C: Claude few-shot",        "0.807", "150 / 150", "$10.00"],
-    ["D: Naive ensemble",         "0.860", "150 / 150", "$10.00"],
-    ["E: Sentinel (t=0.75)",      "0.860", "21 / 150",  "$1.40"],
-    ["F: Sentinel (t=0.65) ★",    "0.867", "11 / 150",  "$0.73"],
-    ["G: Sentinel (t=0.85)",      "0.860", "38 / 150",  "$2.53"],
-  ];
-  const colWidths = [4.5, 1.8, 2.0, 2.5];
-
-  // Header
-  let x = tblX;
-  headers.forEach((h, i) => {
-    s.addShape("rect", {
-      x, y: tblY, w: colWidths[i], h: rowH,
-      fill: { color: C.slate }, line: { color: C.slate },
+  // Left side — screenshot or placeholder
+  const shotX = 0.5, shotY = 2.0, shotW = 8.0, shotH = 4.7;
+  const watcherImg = img("community_watcher.png");
+  if (watcherImg) {
+    s.addImage({
+      path: watcherImg,
+      x: shotX, y: shotY, w: shotW, h: shotH,
+      sizing: { type: "contain", w: shotW, h: shotH },
     });
-    s.addText(h, {
-      x: x + 0.1, y: tblY, w: colWidths[i] - 0.2, h: rowH,
-      fontSize: 12, bold: true, color: C.white, fontFace: FONT_BODY,
-      valign: "middle",
-    });
-    x += colWidths[i];
-  });
-
-  rows.forEach((row, rIdx) => {
-    const y = tblY + (rIdx + 1) * rowH;
-    const isWinner = row[0].includes("★");
-    x = tblX;
-    row.forEach((cell, cIdx) => {
-      s.addShape("rect", {
-        x, y, w: colWidths[cIdx], h: rowH,
-        fill: { color: isWinner ? "FEF3C7" : (rIdx % 2 ? C.bgCard : C.bg) },
-        line: { color: C.border, width: 1 },
-      });
-      s.addText(cell, {
-        x: x + 0.1, y, w: colWidths[cIdx] - 0.2, h: rowH,
-        fontSize: 11, color: C.text, fontFace: FONT_BODY,
-        bold: isWinner, valign: "middle",
-      });
-      x += colWidths[cIdx];
-    });
-  });
-
-  // Bottom callouts
-  const insights = [
-    { title: "14× cheaper", body: "Sentinel t=0.65 matches Screener-only accuracy at one-fourteenth the API cost of naive ensembling.", color: C.green },
-    { title: "Targeted",    body: "LLMs are most valuable on the small minority of ambiguous cases — not as primary classifiers.", color: C.teal },
-    { title: "Tunable",     body: "Threshold trades cost vs. recall on masked distress; deployable per-community.", color: C.warm },
-  ];
-  insights.forEach((ins, i) => {
-    const ix = 0.5 + i * 4.3;
-    const iy = 5.7;
+  } else {
     s.addShape("roundRect", {
-      x: ix, y: iy, w: 4.0, h: 1.1,
-      fill: { color: C.bgCard }, line: { color: ins.color, width: 2 },
-      rectRadius: 0.1,
+      x: shotX, y: shotY, w: shotW, h: shotH,
+      fill: { color: C.white }, line: { color: C.border, width: 2, dashType: "dash" },
+      rectRadius: 0.08,
     });
-    s.addText(ins.title, {
-      x: ix + 0.2, y: iy + 0.05, w: 3.6, h: 0.4,
-      fontSize: 14, bold: true, color: ins.color, fontFace: FONT_BODY,
+    s.addText("[ Community watcher screenshot\nsave to presentation/screenshots/community_watcher.png ]", {
+      x: shotX, y: shotY, w: shotW, h: shotH,
+      fontSize: 14, color: C.charcoal, fontFace: F.body, italic: true,
+      align: "center", valign: "middle",
     });
-    s.addText(ins.body, {
-      x: ix + 0.2, y: iy + 0.45, w: 3.6, h: 0.6,
-      fontSize: 10, color: C.text, fontFace: FONT_BODY,
+  }
+
+  // Right side — features list
+  const rx = 8.8, ry = 2.0;
+  s.addText("r/QuietRoom watcher", {
+    x: rx, y: ry, w: 4.4, h: 0.4,
+    fontSize: 16, color: C.forest, fontFace: F.body, bold: true,
+  });
+  s.addText("31 simulated posts · 14 unique authors · 30-day timeline", {
+    x: rx, y: ry + 0.4, w: 4.4, h: 0.4,
+    fontSize: 11, color: C.charcoal, fontFace: F.body, italic: true,
+  });
+
+  const features = [
+    { t: "Live counters",       b: "Posts screened, escalated, flagged update in real time." },
+    { t: "Color-coded feed",    b: "Green = OK; Orange = LLM reviewed; Red = flagged." },
+    { t: "Moderator queue",     b: "Only flagged posts surface for human review." },
+    { t: "Profile drawer",      b: "Click a flagged post → user history + risk trajectory chart." },
+    { t: "Recommended action",  b: "Severity-coded: outreach script + crisis resources." },
+  ];
+  features.forEach((f, i) => {
+    const y = ry + 0.95 + i * 0.7;
+    s.addShape("ellipse", {
+      x: rx, y: y + 0.05, w: 0.18, h: 0.18,
+      fill: { color: C.warm }, line: { color: C.warm },
+    });
+    s.addText(f.t, {
+      x: rx + 0.3, y, w: 4.1, h: 0.3,
+      fontSize: 12, color: C.forest, fontFace: F.body, bold: true,
+    });
+    s.addText(f.b, {
+      x: rx + 0.3, y: y + 0.3, w: 4.1, h: 0.4,
+      fontSize: 10, color: C.black, fontFace: F.body,
     });
   });
 
-  addFooter(s, 7);
+  decor(s);
+  pageNum(s, 7, TOTAL);
 }
 
 // ============================================================================
-// Slide 8 — Kaggle leaderboard
+// Slide 8 — Ablation study (with chart screenshot)
 // ============================================================================
 {
   const s = pres.addSlide();
-  s.background = { color: C.bg };
-  addTitle(s, "Kaggle private leaderboard",
-    "Multi-agent pipeline beats single-classifier baseline on real held-out test data");
+  bgCream(s);
+  sectionLabel(s, "ABLATION", "07");
+  pageTitle(s, "Cost-aware: same accuracy, 14× cheaper.");
 
-  // Big rank callout
+  // Chart area
+  const cx = 0.5, cy = 2.0, cw = 7.8, ch = 4.8;
+  const ablImg = img("ablation_chart.png");
+  if (ablImg) {
+    s.addImage({
+      path: ablImg,
+      x: cx, y: cy, w: cw, h: ch,
+      sizing: { type: "contain", w: cw, h: ch },
+    });
+  } else {
+    s.addShape("roundRect", {
+      x: cx, y: cy, w: cw, h: ch,
+      fill: { color: C.white }, line: { color: C.border, width: 2, dashType: "dash" },
+      rectRadius: 0.08,
+    });
+    s.addText("[ Ablation cost-accuracy chart\nsave to presentation/screenshots/ablation_chart.png ]", {
+      x: cx, y: cy, w: cw, h: ch,
+      fontSize: 14, color: C.charcoal, fontFace: F.body, italic: true,
+      align: "center", valign: "middle",
+    });
+  }
+
+  // Right side: takeaway cards
+  const rx = 8.6;
+  const cards = [
+    { hl: "★ F at threshold 0.65", body: "Matches Screener-only accuracy at $0.73/1k posts.", color: C.forest },
+    { hl: "Naive ensemble (D)",    body: "Calling LLM on every post costs $10/1k for the same accuracy.", color: C.amber },
+    { hl: "LLM-only (B,C)",        body: "Zero/few-shot LLMs alone underperform fine-tuned RoBERTa by 5–9 pp.", color: C.warm },
+    { hl: "Tunable",               body: "Threshold trades cost vs. recall; deployable per community.", color: C.forestLt },
+  ];
+  cards.forEach((c, i) => {
+    const y = 2.0 + i * 1.25;
+    s.addShape("roundRect", {
+      x: rx, y, w: 4.6, h: 1.05,
+      fill: { color: C.white }, line: { color: c.color, width: 2 },
+      rectRadius: 0.08,
+    });
+    s.addText(c.hl, {
+      x: rx + 0.2, y: y + 0.1, w: 4.2, h: 0.4,
+      fontSize: 13, color: c.color, fontFace: F.body, bold: true,
+    });
+    s.addText(c.body, {
+      x: rx + 0.2, y: y + 0.45, w: 4.2, h: 0.55,
+      fontSize: 10, color: C.black, fontFace: F.body,
+    });
+  });
+
+  decor(s);
+  pageNum(s, 8, TOTAL);
+}
+
+// ============================================================================
+// Slide 9 — Kaggle leaderboard
+// ============================================================================
+{
+  const s = pres.addSlide();
+  bgCream(s);
+  sectionLabel(s, "RESULTS / 2", "08");
+  pageTitle(s, "Kaggle private leaderboard.");
+
+  // Big rank tile
   s.addShape("roundRect", {
-    x: 0.5, y: 1.8, w: 4.2, h: 3.5,
-    fill: { color: C.navy }, line: { color: C.navy },
+    x: 0.5, y: 2.0, w: 4.5, h: 4.8,
+    fill: { color: C.forest }, line: { color: C.forest },
     rectRadius: 0.15,
   });
   s.addText("#2", {
-    x: 0.5, y: 2.0, w: 4.2, h: 1.6,
-    fontSize: 130, bold: true, color: C.warm, fontFace: FONT_HEAD,
+    x: 0.5, y: 2.1, w: 4.5, h: 2.0,
+    fontSize: 160, color: C.warmLt, fontFace: F.display, bold: true,
     align: "center",
   });
   s.addText("of 19 teams", {
-    x: 0.5, y: 3.7, w: 4.2, h: 0.5,
-    fontSize: 18, color: C.bgLight, fontFace: FONT_BODY,
+    x: 0.5, y: 4.2, w: 4.5, h: 0.5,
+    fontSize: 18, color: C.cream, fontFace: F.body, italic: true,
     align: "center",
   });
-  s.addText("Sentinel multi-agent\nprivate score: 0.79687", {
-    x: 0.5, y: 4.3, w: 4.2, h: 0.8,
-    fontSize: 14, color: C.bgLight, fontFace: FONT_BODY,
-    align: "center", italic: true,
+  s.addShape("line", {
+    x: 1.7, y: 4.85, w: 2.1, h: 0,
+    line: { color: C.warm, width: 2 },
+  });
+  s.addText("Sentinel multi-agent\nprivate score 0.79687", {
+    x: 0.5, y: 5.0, w: 4.5, h: 0.9,
+    fontSize: 16, color: C.cream, fontFace: F.body, bold: true,
+    align: "center",
+  });
+  s.addText("Top 11% all-time", {
+    x: 0.5, y: 6.1, w: 4.5, h: 0.4,
+    fontSize: 13, color: C.warmLt, fontFace: F.body, italic: true,
+    align: "center",
   });
 
-  // Right: comparison
-  const tblX = 5.2, tblY = 1.8;
+  // Right side: comparison + screenshot
+  const rx = 5.4;
+  // Comparison table
+  const colW = [2.7, 1.4, 1.4, 1.0];
+  const tblY = 2.0;
   const headers = ["Submission", "Public", "Private", "Rank"];
-  const rows = [
-    ["DeBERTa-only",            "0.81711", "0.78515", "#3"],
-    ["Sentinel multi-agent ★",  "0.83053", "0.79687", "#2"],
-  ];
-  const colW = [3.8, 1.4, 1.4, 0.9];
-
-  let x = tblX;
+  let xc = rx;
   headers.forEach((h, i) => {
     s.addShape("rect", {
-      x, y: tblY, w: colW[i], h: 0.4,
-      fill: { color: C.slate }, line: { color: C.slate },
+      x: xc, y: tblY, w: colW[i], h: 0.4,
+      fill: { color: C.forest }, line: { color: C.forest },
     });
     s.addText(h, {
-      x: x + 0.1, y: tblY, w: colW[i] - 0.2, h: 0.4,
-      fontSize: 12, bold: true, color: C.white, fontFace: FONT_BODY,
+      x: xc + 0.1, y: tblY, w: colW[i] - 0.2, h: 0.4,
+      fontSize: 11, color: C.cream, fontFace: F.body, bold: true,
       valign: "middle",
     });
-    x += colW[i];
+    xc += colW[i];
   });
-
+  const rows = [
+    ["DeBERTa-only",          "0.81711", "0.78515", "#3"],
+    ["Sentinel multi-agent ★", "0.83053", "0.79687", "#2"],
+  ];
   rows.forEach((row, rIdx) => {
     const y = tblY + (rIdx + 1) * 0.4;
     const isWin = row[0].includes("★");
-    x = tblX;
+    xc = rx;
     row.forEach((cell, cIdx) => {
       s.addShape("rect", {
-        x, y, w: colW[cIdx], h: 0.4,
-        fill: { color: isWin ? "FEF3C7" : C.bgCard },
+        x: xc, y, w: colW[cIdx], h: 0.4,
+        fill: { color: isWin ? "FFE9CB" : C.white },
         line: { color: C.border, width: 1 },
       });
       s.addText(cell, {
-        x: x + 0.1, y, w: colW[cIdx] - 0.2, h: 0.4,
-        fontSize: 11, color: C.text, fontFace: FONT_BODY,
+        x: xc + 0.1, y, w: colW[cIdx] - 0.2, h: 0.4,
+        fontSize: 10, color: isWin ? C.warm : C.black, fontFace: F.body,
         bold: isWin, valign: "middle",
       });
-      x += colW[cIdx];
+      xc += colW[cIdx];
     });
   });
 
   // +1.17pp callout
   s.addShape("roundRect", {
-    x: tblX, y: 3.2, w: 7.5, h: 1.3,
-    fill: { color: "FEF3C7" }, line: { color: C.warm, width: 2 },
+    x: rx, y: 3.4, w: 7.5, h: 1.5,
+    fill: { color: "FFE9CB" }, line: { color: C.warm, width: 2 },
     rectRadius: 0.1,
   });
-  s.addText("+1.17 percentage points", {
-    x: tblX + 0.2, y: 3.3, w: 7.1, h: 0.5,
-    fontSize: 22, bold: true, color: C.warm, fontFace: FONT_HEAD,
+  s.addText("+1.17 pp", {
+    x: rx + 0.2, y: 3.5, w: 7.1, h: 0.6,
+    fontSize: 30, color: C.warm, fontFace: F.display, bold: true,
   });
-  s.addText("Multi-agent system measurably outperforms DeBERTa-only on the held-out 30% private test set — direct evidence that confidence-gated LLM escalation works on real data, not just validation numbers.", {
-    x: tblX + 0.2, y: 3.8, w: 7.1, h: 0.7,
-    fontSize: 11, color: C.text, fontFace: FONT_BODY,
+  s.addText("Multi-agent pipeline beats DeBERTa-only on the held-out 30 % private test set — direct evidence on real test data, not just validation.", {
+    x: rx + 0.2, y: 4.15, w: 7.1, h: 0.7,
+    fontSize: 11, color: C.black, fontFace: F.body,
   });
 
-  // Note
-  s.addText("Late submission — competition closed Jan 2023. Score is real (Kaggle-computed) but does not appear in official rankings. Per project rubric, late-submission scores are accepted.",
-    {
-      x: tblX, y: 4.7, w: 7.5, h: 0.6,
-      fontSize: 10, color: C.textMuted, italic: true, fontFace: FONT_BODY,
+  // Optional Kaggle screenshot
+  const kaggleImg = img("kaggle_leaderboard.png");
+  if (kaggleImg) {
+    s.addImage({
+      path: kaggleImg,
+      x: rx, y: 5.05, w: 7.5, h: 1.7,
+      sizing: { type: "contain", w: 7.5, h: 1.7 },
     });
-
-  addFooter(s, 8);
-}
-
-// ============================================================================
-// Slide 9 — Demo (community watcher)
-// ============================================================================
-{
-  const s = pres.addSlide();
-  s.background = { color: C.bg };
-  addTitle(s, "How the system behaves on a community feed",
-    "Streamlit moderator dashboard — r/QuietRoom (simulated mental-health support sub)");
-
-  // Mock dashboard
-  const dx = 0.5, dy = 1.8, dw = 7.5, dh = 4.4;
-  s.addShape("roundRect", {
-    x: dx, y: dy, w: dw, h: dh,
-    fill: { color: C.bgLight }, line: { color: C.border, width: 1 },
-    rectRadius: 0.1,
-  });
-
-  // Mock header
-  s.addText("🛡️  r/QuietRoom — Live Moderator Watch", {
-    x: dx + 0.2, y: dy + 0.1, w: dw - 0.4, h: 0.4,
-    fontSize: 14, bold: true, color: C.navy, fontFace: FONT_BODY,
-  });
-
-  // Stat row
-  const statY = dy + 0.6;
-  const statLabels = ["31", "5", "9", "16%"];
-  const statTitles = ["Screened", "Escalated", "Flagged", "Esc. rate"];
-  statLabels.forEach((v, i) => {
-    const sx = dx + 0.2 + i * 1.85;
+  } else {
     s.addShape("roundRect", {
-      x: sx, y: statY, w: 1.7, h: 0.85,
-      fill: { color: C.bg }, line: { color: C.border, width: 1 },
+      x: rx, y: 5.05, w: 7.5, h: 1.5,
+      fill: { color: C.white }, line: { color: C.border, dashType: "dash" },
       rectRadius: 0.08,
     });
-    s.addText(v, {
-      x: sx, y: statY + 0.05, w: 1.7, h: 0.5,
-      fontSize: 22, bold: true, color: C.slate, fontFace: FONT_HEAD,
-      align: "center",
+    s.addText("[ Kaggle leaderboard screenshot — save to screenshots/kaggle_leaderboard.png ]", {
+      x: rx, y: 5.05, w: 7.5, h: 1.5,
+      fontSize: 11, color: C.charcoal, fontFace: F.body, italic: true,
+      align: "center", valign: "middle",
     });
-    s.addText(statTitles[i], {
-      x: sx, y: statY + 0.55, w: 1.7, h: 0.3,
-      fontSize: 9, color: C.textMuted, fontFace: FONT_BODY,
-      align: "center",
+  }
+  s.addText("Note: late submission to a closed competition; rule allows scoring but no official ranking.",
+    {
+      x: rx, y: 6.62, w: 7.5, h: 0.3,
+      fontSize: 9, color: C.charcoal, fontFace: F.body, italic: true,
     });
-  });
 
-  // Mock posts (3 examples showing different verdicts)
-  const postY = dy + 1.7;
-  const mockPosts = [
-    { author: "phoenix_rising", text: "Honestly best week of the year. New job offer came through, parents visiting...", verdict: "OK", color: C.green },
-    { author: "throwaway_blueforest", text: "Three deadlines this week, panic attack in the bathroom, hands still shaking...", verdict: "FLAGGED", color: C.red },
-    { author: "quiet_october", text: "lol another perfect Monday. Probably not posting much for a while haha.", verdict: "FLAGGED (LLM)", color: C.red },
-  ];
-  mockPosts.forEach((p, i) => {
-    const py = postY + i * 0.85;
-    s.addShape("rect", {
-      x: dx + 0.2, y: py, w: dw - 0.4, h: 0.78,
-      fill: { color: C.bg }, line: { color: C.border, width: 1 },
-    });
-    // Left border accent
-    s.addShape("rect", {
-      x: dx + 0.2, y: py, w: 0.08, h: 0.78,
-      fill: { color: p.color }, line: { color: p.color },
-    });
-    // Author
-    s.addText(`u/${p.author}`, {
-      x: dx + 0.4, y: py + 0.05, w: 4, h: 0.3,
-      fontSize: 11, bold: true, color: C.slate, fontFace: FONT_BODY,
-    });
-    // Verdict
-    s.addText(p.verdict, {
-      x: dx + 5.0, y: py + 0.05, w: 2.0, h: 0.3,
-      fontSize: 11, bold: true, color: p.color, fontFace: FONT_BODY,
-      align: "right",
-    });
-    // Text
-    s.addText(p.text, {
-      x: dx + 0.4, y: py + 0.32, w: dw - 0.8, h: 0.4,
-      fontSize: 10, color: C.text, fontFace: FONT_BODY, italic: true,
-    });
-  });
-
-  // Right side: explanation
-  const rx = 8.3;
-  s.addText("What the moderator sees", {
-    x: rx, y: 1.8, w: 4.5, h: 0.4,
-    fontSize: 16, bold: true, color: C.slate, fontFace: FONT_BODY,
-  });
-  const features = [
-    "📊 Live counters update post-by-post.",
-    "🟢 Posts the Screener handles confidently never reach the LLM.",
-    "🔴 Flagged posts pop into a queue with full user profile.",
-    "📈 Click a flagged post → see that user's posting history and risk trajectory.",
-    "🆘 Recommended action by severity: outreach script + crisis resources (988, Crisis Text Line).",
-  ];
-  features.forEach((f, i) => {
-    s.addText(f, {
-      x: rx, y: 2.3 + i * 0.85, w: 4.6, h: 0.8,
-      fontSize: 11, color: C.text, fontFace: FONT_BODY,
-    });
-  });
-
-  addFooter(s, 9);
+  pageNum(s, 9, TOTAL);
 }
 
 // ============================================================================
-// Slide 10 — Ethical considerations
+// Slide 10 — How the system reasons (single-post analyzer screenshot)
 // ============================================================================
 {
   const s = pres.addSlide();
-  s.background = { color: C.bg };
-  addTitle(s, "Ethical considerations",
-    "Built for human oversight — not to replace it");
+  bgCream(s);
+  sectionLabel(s, "REASONING", "09");
+  pageTitle(s, "Catching what humans miss.");
 
-  const items = [
-    { icon: "🩺", title: "Not a diagnostic tool",
-      body: "Augments human moderators only. Final action on any flagged post requires a human in the loop. The system reduces moderator workload; it does not make clinical judgments." },
-    { icon: "⚖️", title: "LLM bias acknowledgment",
-      body: "Foundation models inherit cultural and demographic biases. We document every prompt in the repository and emit full audit trails so stakeholders can review reasoning per decision." },
-    { icon: "🔒", title: "Cost-gating is also privacy-preserving",
-      body: "The 86% of posts the Screener handles never reach an external API. Confidence-gated escalation reduces unnecessary data exposure to third-party LLM providers." },
-    { icon: "📜", title: "Data provenance",
-      body: "Trained on the public, anonymized Dreaddit corpus released for research. No live user scraping, no personally identifiable information collected." },
-    { icon: "🌍", title: "Carbon footprint",
-      body: "RoBERTa fine-tune: ~3 minutes on a single T4 GPU (~0.001 kWh). Per-post inference: <1 second on CPU. Marginal compute cost is negligible at moderation scale." },
-  ];
-
-  items.forEach((item, i) => {
-    const y = 1.8 + i * 1.05;
-    s.addShape("roundRect", {
-      x: 0.5, y, w: 0.9, h: 0.9,
-      fill: { color: C.bgCard }, line: { color: C.warm, width: 2 },
-      rectRadius: 0.45,
-    });
-    s.addText(item.icon, {
-      x: 0.5, y, w: 0.9, h: 0.9,
-      fontSize: 28, fontFace: FONT_BODY, align: "center", valign: "middle",
-    });
-    s.addText(item.title, {
-      x: 1.6, y: y + 0.05, w: 11.2, h: 0.4,
-      fontSize: 14, bold: true, color: C.slate, fontFace: FONT_BODY,
-    });
-    s.addText(item.body, {
-      x: 1.6, y: y + 0.45, w: 11.2, h: 0.55,
-      fontSize: 11, color: C.text, fontFace: FONT_BODY,
-    });
+  // Left half: explanation
+  const lx = 0.5;
+  s.addText("The masked-distress test", {
+    x: lx, y: 2.1, w: 5.2, h: 0.5,
+    fontSize: 18, color: C.forest, fontFace: F.body, bold: true,
   });
-
-  addFooter(s, 10);
-}
-
-// ============================================================================
-// Slide 11 — Limitations & Future work
-// ============================================================================
-{
-  const s = pres.addSlide();
-  s.background = { color: C.bg };
-  addTitle(s, "Limitations & future work",
-    "Three honest constraints, three concrete next steps");
-
-  const limX = 0.5, futX = 6.9;
-  const colW = 6.3;
-
-  // Limitations column
-  s.addShape("rect", {
-    x: limX, y: 1.7, w: colW, h: 0.5,
-    fill: { color: C.red }, line: { color: C.red },
+  s.addText("Input post (sarcastic farewell):", {
+    x: lx, y: 2.7, w: 5.2, h: 0.3,
+    fontSize: 11, color: C.charcoal, fontFace: F.body, italic: true,
   });
-  s.addText("⚠️  Limitations", {
-    x: limX + 0.2, y: 1.7, w: colW - 0.4, h: 0.5,
-    fontSize: 16, bold: true, color: C.white, fontFace: FONT_BODY,
+  s.addShape("roundRect", {
+    x: lx, y: 3.0, w: 5.2, h: 0.7,
+    fill: { color: C.white }, line: { color: C.warm, width: 2 },
+    rectRadius: 0.06,
+  });
+  s.addText("“lol probably my last post haha”", {
+    x: lx + 0.2, y: 3.0, w: 5.0, h: 0.7,
+    fontSize: 13, color: C.black, fontFace: F.body, italic: true,
     valign: "middle",
   });
 
-  const lims = [
-    { t: "DeBERTa-v3 instability", b: "Our first-choice model collapsed on this small dataset (~1.6K examples) with NaN validation loss. Switched to RoBERTa-base — same encoder family, equivalent accuracy, stable training." },
-    { t: "Gemini comparison was limited", b: "Google AI Studio free tier capped at 20 calls/day. Sufficient Gemini results not collected; final comparison is Claude vs. DeBERTa only." },
-    { t: "Single-post evaluation", b: "The Dreaddit dataset has no user histories or timestamps. Our moderator dashboard simulates user trajectories, but the model itself classifies one post in isolation." },
+  s.addText("Pipeline trace", {
+    x: lx, y: 4.0, w: 5.2, h: 0.4,
+    fontSize: 14, color: C.forest, fontFace: F.body, bold: true,
+  });
+  const steps = [
+    { num: "1", t: "Screener", b: "Hesitates — confidence below 0.75 threshold." },
+    { num: "2", t: "Adversarial Agent", b: "Recognizes sarcasm + farewell coding → flags." },
+    { num: "3", t: "Judge", b: "Adversarial overrides Screener → STRESSED 85 %." },
   ];
-  lims.forEach((l, i) => {
-    const y = 2.3 + i * 1.55;
+  steps.forEach((step, i) => {
+    const y = 4.5 + i * 0.7;
+    s.addShape("ellipse", {
+      x: lx, y, w: 0.45, h: 0.45,
+      fill: { color: C.forest }, line: { color: C.forest },
+    });
+    s.addText(step.num, {
+      x: lx, y, w: 0.45, h: 0.45,
+      fontSize: 16, color: C.cream, fontFace: F.body, bold: true,
+      align: "center", valign: "middle",
+    });
+    s.addText(step.t, {
+      x: lx + 0.65, y, w: 4.6, h: 0.25,
+      fontSize: 12, color: C.forest, fontFace: F.body, bold: true,
+    });
+    s.addText(step.b, {
+      x: lx + 0.65, y: y + 0.25, w: 4.6, h: 0.4,
+      fontSize: 11, color: C.black, fontFace: F.body,
+    });
+  });
+
+  // Right: screenshot
+  const rx = 6.0, ry = 2.1;
+  const maskedImg = img("masked_distress_demo.png");
+  if (maskedImg) {
+    s.addImage({
+      path: maskedImg,
+      x: rx, y: ry, w: 6.8, h: 4.7,
+      sizing: { type: "contain", w: 6.8, h: 4.7 },
+    });
+  } else {
     s.addShape("roundRect", {
-      x: limX, y, w: colW, h: 1.4,
-      fill: { color: C.bgCard }, line: { color: C.border, width: 1 },
+      x: rx, y: ry, w: 6.8, h: 4.7,
+      fill: { color: C.white }, line: { color: C.border, width: 2, dashType: "dash" },
       rectRadius: 0.08,
+    });
+    s.addText("[ Masked-distress demo screenshot — save to screenshots/masked_distress_demo.png ]", {
+      x: rx, y: ry, w: 6.8, h: 4.7,
+      fontSize: 12, color: C.charcoal, fontFace: F.body, italic: true,
+      align: "center", valign: "middle",
+    });
+  }
+
+  decor(s);
+  pageNum(s, 10, TOTAL);
+}
+
+// ============================================================================
+// Slide 11 — Ethics + Limitations (combined)
+// ============================================================================
+{
+  const s = pres.addSlide();
+  bgCream(s);
+  sectionLabel(s, "ETHICS & LIMITATIONS", "10");
+  pageTitle(s, "Built for human oversight.");
+
+  // Left: ethical commitments
+  s.addShape("rect", {
+    x: 0.5, y: 2.1, w: 6.2, h: 0.5,
+    fill: { color: C.forest }, line: { color: C.forest },
+  });
+  s.addText("Ethical commitments", {
+    x: 0.7, y: 2.1, w: 6.0, h: 0.5,
+    fontSize: 14, color: C.cream, fontFace: F.body, bold: true,
+    valign: "middle",
+  });
+
+  const ethics = [
+    { t: "Not diagnostic",      b: "System flags posts; humans take final action." },
+    { t: "Bias acknowledged",   b: "All prompts published for audit; ablation isolates contributions." },
+    { t: "Privacy by gating",   b: "86 % of posts never reach an external API." },
+    { t: "Public anonymized data", b: "Trained only on the publicly released Dreaddit corpus." },
+  ];
+  ethics.forEach((e, i) => {
+    const y = 2.75 + i * 0.95;
+    s.addShape("roundRect", {
+      x: 0.5, y, w: 6.2, h: 0.85,
+      fill: { color: C.white }, line: { color: C.border, width: 1 },
+      rectRadius: 0.05,
+    });
+    s.addText(e.t, {
+      x: 0.7, y: y + 0.08, w: 5.8, h: 0.3,
+      fontSize: 12, color: C.warm, fontFace: F.body, bold: true,
+    });
+    s.addText(e.b, {
+      x: 0.7, y: y + 0.38, w: 5.8, h: 0.45,
+      fontSize: 10, color: C.black, fontFace: F.body,
+    });
+  });
+
+  // Right: limitations + future
+  s.addShape("rect", {
+    x: 7.0, y: 2.1, w: 5.8, h: 0.5,
+    fill: { color: C.warm }, line: { color: C.warm },
+  });
+  s.addText("Limitations · Future work", {
+    x: 7.2, y: 2.1, w: 5.6, h: 0.5,
+    fontSize: 14, color: C.cream, fontFace: F.body, bold: true,
+    valign: "middle",
+  });
+
+  const limits = [
+    { t: "DeBERTa-v3 instability",  b: "Switched to RoBERTa-base for stable training on small data." },
+    { t: "Gemini quota limited",    b: "Free tier of 20 calls/day blocked full Gemini comparison." },
+    { t: "Single-post evaluation",  b: "Future: longitudinal user histories (cf. arXiv 2510.14889)." },
+    { t: "Per-community thresholds", b: "Future: auto-tune escalation per subreddit base rate." },
+  ];
+  limits.forEach((l, i) => {
+    const y = 2.75 + i * 0.95;
+    s.addShape("roundRect", {
+      x: 7.0, y, w: 5.8, h: 0.85,
+      fill: { color: C.white }, line: { color: C.border, width: 1 },
+      rectRadius: 0.05,
     });
     s.addText(l.t, {
-      x: limX + 0.2, y: y + 0.1, w: colW - 0.4, h: 0.35,
-      fontSize: 13, bold: true, color: C.red, fontFace: FONT_BODY,
+      x: 7.2, y: y + 0.08, w: 5.4, h: 0.3,
+      fontSize: 12, color: C.warm, fontFace: F.body, bold: true,
     });
     s.addText(l.b, {
-      x: limX + 0.2, y: y + 0.45, w: colW - 0.4, h: 0.95,
-      fontSize: 11, color: C.text, fontFace: FONT_BODY,
+      x: 7.2, y: y + 0.38, w: 5.4, h: 0.45,
+      fontSize: 10, color: C.black, fontFace: F.body,
     });
   });
 
-  // Future work column
-  s.addShape("rect", {
-    x: futX, y: 1.7, w: colW, h: 0.5,
-    fill: { color: C.green }, line: { color: C.green },
-  });
-  s.addText("🚀  Future work", {
-    x: futX + 0.2, y: 1.7, w: colW - 0.4, h: 0.5,
-    fontSize: 16, bold: true, color: C.white, fontFace: FONT_BODY,
-    valign: "middle",
-  });
-
-  const futs = [
-    { t: "Longitudinal post analysis", b: "Apply the pipeline over user post histories (cf. arXiv:2510.14889). Detect escalation patterns over weeks, not just per-post severity." },
-    { t: "Per-community thresholds", b: "Different subreddits have different stress base rates. Auto-tune escalation threshold per community to balance recall and API cost." },
-    { t: "Human-in-the-loop fine-tuning", b: "Each moderator override becomes a training signal. Periodic retraining captures community-specific patterns the off-the-shelf model misses." },
-  ];
-  futs.forEach((f, i) => {
-    const y = 2.3 + i * 1.55;
-    s.addShape("roundRect", {
-      x: futX, y, w: colW, h: 1.4,
-      fill: { color: C.bgCard }, line: { color: C.border, width: 1 },
-      rectRadius: 0.08,
-    });
-    s.addText(f.t, {
-      x: futX + 0.2, y: y + 0.1, w: colW - 0.4, h: 0.35,
-      fontSize: 13, bold: true, color: C.green, fontFace: FONT_BODY,
-    });
-    s.addText(f.b, {
-      x: futX + 0.2, y: y + 0.45, w: colW - 0.4, h: 0.95,
-      fontSize: 11, color: C.text, fontFace: FONT_BODY,
-    });
-  });
-
-  addFooter(s, 11);
+  decor(s);
+  pageNum(s, 11, TOTAL);
 }
 
 // ============================================================================
-// Slide 12 — Conclusion + Bonus pitch
+// Slide 12 — Conclusion + Thank you
 // ============================================================================
 {
   const s = pres.addSlide();
-  s.background = { color: C.navy };
+  bgForest(s);
 
-  // Title
-  s.addText("Conclusion", {
-    x: 0.5, y: 0.5, w: 12.3, h: 0.7,
-    fontSize: 36, bold: true, color: C.white, fontFace: FONT_HEAD,
+  // Side band
+  s.addShape("rect", {
+    x: 0.0, y: 0.0, w: 2.33, h: 7.5,
+    fill: { color: C.forestDk }, line: { color: C.forestDk },
   });
-  s.addText("Three rubric requirements + one novel contribution", {
-    x: 0.5, y: 1.2, w: 12.3, h: 0.4,
-    fontSize: 14, italic: true, color: C.warm, fontFace: FONT_BODY,
+  s.addText("11", {
+    x: 0.4, y: 0.4, w: 1.0, h: 0.4,
+    fontSize: 12, color: C.warmLt, fontFace: F.display, bold: true,
+  });
+  s.addText("CONCLUSION", {
+    x: 0.4, y: 1.0, w: 1.5, h: 0.4,
+    fontSize: 11, color: C.cream, fontFace: F.body, bold: true,
+    charSpacing: 4,
+  });
+
+  // Main title
+  s.addText("Thank you.", {
+    x: 2.8, y: 0.7, w: 10, h: 1.3,
+    fontSize: 90, color: C.cream, fontFace: F.display, bold: true,
+  });
+  s.addText("Three rubric requirements + one novel contribution.", {
+    x: 2.8, y: 2.1, w: 10, h: 0.5,
+    fontSize: 18, color: C.warmLt, fontFace: F.body, italic: true,
   });
 
   // Two columns
-  // Left: rubric satisfied
-  s.addShape("roundRect", {
-    x: 0.5, y: 1.9, w: 6.0, h: 4.5,
-    fill: { color: "0F1842" }, line: { color: C.green, width: 2 },
-    rectRadius: 0.15,
+  // Rubric satisfied
+  s.addShape("rect", {
+    x: 2.8, y: 2.85, w: 4.7, h: 0.4,
+    fill: { color: C.warmLt }, line: { color: C.warmLt },
   });
   s.addText("✓ Rubric satisfied", {
-    x: 0.7, y: 2.0, w: 5.6, h: 0.5,
-    fontSize: 18, bold: true, color: C.green, fontFace: FONT_BODY,
+    x: 2.95, y: 2.85, w: 4.5, h: 0.4,
+    fontSize: 13, color: C.forestDk, fontFace: F.body, bold: true,
+    valign: "middle",
   });
   const reqs = [
-    ["Beat baselines", "RoBERTa +33pp over majority class"],
-    ["PyTorch DL method", "RoBERTa fine-tune via HuggingFace + PyTorch"],
-    ["LLM vs. DL comparison", "Claude (zero/few-shot) vs. RoBERTa with McNemar test"],
-    ["Ablation study", "7 configurations × accuracy × API cost"],
-    ["Ethical considerations", "Documented prompts, audit trails, bias disclosure"],
+    "Beat baselines · RoBERTa +33pp over majority",
+    "PyTorch DL method · RoBERTa fine-tune",
+    "LLM vs DL comparison · with McNemar test",
+    "Ablation · 7 configs × accuracy × cost",
+    "Ethical considerations · documented prompts",
   ];
   reqs.forEach((r, i) => {
-    const y = 2.6 + i * 0.7;
-    s.addText("•  " + r[0], {
-      x: 0.9, y, w: 5.4, h: 0.3,
-      fontSize: 13, bold: true, color: C.bgLight, fontFace: FONT_BODY,
-    });
-    s.addText(r[1], {
-      x: 1.1, y: y + 0.3, w: 5.2, h: 0.35,
-      fontSize: 10, color: "B0B8C8", fontFace: FONT_BODY, italic: true,
+    s.addText("•  " + r, {
+      x: 2.95, y: 3.4 + i * 0.4, w: 4.5, h: 0.35,
+      fontSize: 12, color: C.cream, fontFace: F.body,
     });
   });
 
-  // Right: novel contribution
-  s.addShape("roundRect", {
-    x: 6.8, y: 1.9, w: 6.0, h: 4.5,
-    fill: { color: "0F1842" }, line: { color: C.warm, width: 2 },
-    rectRadius: 0.15,
+  // Novel contribution
+  s.addShape("rect", {
+    x: 7.8, y: 2.85, w: 5.0, h: 0.4,
+    fill: { color: C.warm }, line: { color: C.warm },
   });
   s.addText("★ Novel contribution", {
-    x: 7.0, y: 2.0, w: 5.6, h: 0.5,
-    fontSize: 18, bold: true, color: C.warm, fontFace: FONT_BODY,
+    x: 7.95, y: 2.85, w: 4.8, h: 0.4,
+    fontSize: 13, color: C.cream, fontFace: F.body, bold: true,
+    valign: "middle",
   });
-  s.addText("Confidence-gated multi-agent routing", {
-    x: 7.0, y: 2.6, w: 5.6, h: 0.4,
-    fontSize: 14, bold: true, color: C.bgLight, fontFace: FONT_BODY,
-  });
-
-  const novel = [
-    "Matches single-classifier accuracy at",
-    "$0.73 / 1k posts vs. $10 for naive ensemble.",
-    "",
-    "+1.17 pp over DeBERTa-only on real",
-    "Kaggle held-out test data.",
-    "",
-    "Tied #2 of 19 teams on the SoAI 2023",
-    "private leaderboard — top 11%.",
-    "",
-    "Open source: 48 commits, 7 reproducible",
-    "notebooks, MCP server, Streamlit demo.",
+  const novelLines = [
+    { t: "Confidence-gated multi-agent routing", color: C.cream, bold: true },
+    { t: "", color: C.cream, bold: false },
+    { t: "$0.73 / 1k posts vs. $10 naive ensemble", color: C.warmLt, bold: true },
+    { t: "+1.17 pp over DeBERTa-only on Kaggle test", color: C.warmLt, bold: true },
+    { t: "Tied #2 of 19 teams (top 11 % all-time)", color: C.warmLt, bold: true },
+    { t: "", color: C.cream, bold: false },
+    { t: "51 commits · 7 reproducible notebooks", color: C.cream, bold: false },
+    { t: "MCP server + Streamlit demos", color: C.cream, bold: false },
   ];
-  novel.forEach((line, i) => {
-    s.addText(line, {
-      x: 7.0, y: 3.1 + i * 0.3, w: 5.6, h: 0.3,
-      fontSize: 12, color: line.startsWith("$") || line.includes("+1.17") || line.includes("#2") ?
-        C.warm : C.bgLight,
-      fontFace: FONT_BODY,
-      bold: line.startsWith("$") || line.includes("+1.17") || line.includes("#2"),
+  novelLines.forEach((line, i) => {
+    s.addText(line.t, {
+      x: 7.95, y: 3.4 + i * 0.32, w: 4.8, h: 0.3,
+      fontSize: 11, color: line.color, fontFace: F.body, bold: line.bold,
     });
   });
 
-  // Bottom: thanks
-  s.addText("Thank you. Questions?", {
-    x: 0.5, y: 6.7, w: 12.3, h: 0.5,
-    fontSize: 22, bold: true, color: C.warm, fontFace: FONT_HEAD,
-    align: "center", italic: true,
+  // Bottom strip
+  s.addShape("line", {
+    x: 2.8, y: 6.5, w: 10, h: 0,
+    line: { color: C.warmLt, width: 1 },
+  });
+  s.addText("github.com/Harshxth/Sentinel-AI", {
+    x: 2.8, y: 6.7, w: 6, h: 0.3,
+    fontSize: 11, color: C.warmLt, fontFace: F.body, italic: true,
+  });
+  s.addText("Questions?", {
+    x: 9.0, y: 6.7, w: 4, h: 0.3,
+    fontSize: 14, color: C.cream, fontFace: F.body, bold: true,
+    align: "right",
   });
 }
 

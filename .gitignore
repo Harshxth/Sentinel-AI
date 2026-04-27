@@ -84,3 +84,8 @@ desktop.ini
 # Claude Code local state
 # ------------------------------------------------------------------------------
 .claude/
+
+# Slide build artifacts
+presentation/template_unpacked/
+presentation/template.pptx
+node_modules/
