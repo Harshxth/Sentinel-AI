@@ -1,0 +1,2944 @@
+{
+  "val_subset_size": 150,
+  "val_positive_rate": 0.5333333333333333,
+  "escalation_threshold": 0.75,
+  "adversarial_model": "claude-sonnet-4-6",
+  "traces": [
+    {
+      "text": "First it was chest pain and heart palpitations. Then left arm pain and shoulder pain for awhile. Then back pain and tension headaches now it's a little mix of everything, I get breaks in between where...",
+      "screener": {
+        "label": 1,
+        "confidence": 0.9806038737297058,
+        "probs": [
+          0.019396154209971428,
+          0.9806038737297058
+        ]
+      },
+      "escalated": false,
+      "adversarial": null,
+      "final": {
+        "label": 1,
+        "confidence": 0.9806038737297058,
+        "source": "screener"
+      }
+    },
+    {
+      "text": "If you withhold financial information from this type of abuser, they will get it out of you somehow. Trust me. It isn't pretty. I withheld my credit card numbers for a year, and I paid every day for i...",
+      "screener": {
+        "label": 0,
+        "confidence": 0.5422581434249878,
+        "probs": [
+          0.5422581434249878,
+          0.4577418267726898
+        ]
+      },
+      "escalated": true,
+      "adversarial": {
+        "label": 1,
+        "raw_response": "stressed",
+        "agreed_with_screener": false
+      },
+      "final": {
+        "label": 1,
+        "confidence": 0.85,
+        "source": "adversarial"
+      }
+    },
+    {
+      "text": "But I noticed recently, that my sleeping problems might have a reason. I first thought it\u2018s just something physical, the lack of iron in my blood or something.. never thought it would be something thi...",
+      "screener": {
+        "label": 0,
+        "confidence": 0.9193245768547058,
+        "probs": [
+          0.9193245768547058,
+          0.08067543059587479
+        ]
+      },
+      "escalated": false,
+      "adversarial": null,
+      "final": {
+        "label": 0,
+        "confidence": 0.9193245768547058,
+        "source": "screener"
+      }
+    },
+    {
+      "text": "I just didn't change my listing info when I changed my price from 1 thousand to 6 thousand. I paid $6 thousand for this painting I am wondering if there is a place here on Reddit, I can post it for sa...",
+      "screener": {
+        "label": 0,
+        "confidence": 0.8446888327598572,
+        "probs": [
+          0.8446888327598572,
+          0.15531116724014282
+        ]
+      },
+      "escalated": false,
+      "adversarial": null,
+      "final": {
+        "label": 0,
+        "confidence": 0.8446888327598572,
+        "source": "screener"
+      }
+    },
+    {
+      "text": "\"What is nothing is real? What if everything is a figment of your imagination?\" I panicked, and grabbed the couch, but the voice inside me said \"It doesn't matter if you grab the couch, what is the co...",
+      "screener": {
+        "label": 1,
+        "confidence": 0.9538567066192627,
+        "probs": [
+          0.046143289655447006,
+          0.9538567066192627
+        ]
+      },
+      "escalated": false,
+      "adversarial": null,
+      "final": {
+        "label": 1,
+        "confidence": 0.9538567066192627,
+        "source": "screener"
+      }
+    },
+    {
+      "text": "Long story short: 3 year old American Bully with severe encephalitis (brain swelling) which at this point is believed to be GME (an auto-immune disease). We are fighting for her so even if you don't w...",
+      "screener": {
+        "label": 0,
+        "confidence": 0.8570213317871094,
+        "probs": [
+          0.8570213317871094,
+          0.14297866821289062
+        ]
+      },
+      "escalated": false,
+      "adversarial": null,
+      "final": {
+        "label": 0,
+        "confidence": 0.8570213317871094,
+        "source": "screener"
+      }
+    },
+    {
+      "text": "In case this is the first time you're reading this post... We are looking for people who are willing to complete some online questionnaires about employment and well-being which we hope will help us t...",
+      "screener": {
+        "label": 0,
+        "confidence": 0.9416667819023132,
+        "probs": [
+          0.9416667819023132,
+          0.05833324044942856
+        ]
+      },
+      "escalated": false,
+      "adversarial": null,
+      "final": {
+        "label": 0,
+        "confidence": 0.9416667819023132,
+        "source": "screener"
+      }
+    },
+    {
+      "text": "I'm 26. Tuesday is day one of therapy. Day one of me trying to talk about whatever has been going on in my head for the last decade, last 2 decades. I'm terrified to talk but tired of living like this...",
+      "screener": {
+        "label": 1,
+        "confidence": 0.9837011694908142,
+        "probs": [
+          0.016298869624733925,
+          0.9837011694908142
+        ]
+      },
+      "escalated": false,
+      "adversarial": null,
+      "final": {
+        "label": 1,
+        "confidence": 0.9837011694908142,
+        "source": "screener"
+      }
+    },
+    {
+      "text": "I want to sit down and have a talk with my GF, but I don't want to roll in unprepared. Should I even be attempting to have this talk? If so, are there any books or reading materials I can go over to h...",
+      "screener": {
+        "label": 0,
+        "confidence": 0.7745051383972168,
+        "probs": [
+          0.7745051383972168,
+          0.22549480199813843
+        ]
+      },
+      "escalated": false,
+      "adversarial": null,
+      "final": {
+        "label": 0,
+        "confidence": 0.7745051383972168,
+        "source": "screener"
+      }
+    },
+    {
+      "text": "Those are all the ones I can coherently explain. I've also felt extremely lonely and I've been craving touch more than I did before I was with him. Watching movies, playing games, hanging out with fri...",
+      "screener": {
+        "label": 1,
+        "confidence": 0.9808813333511353,
+        "probs": [
+          0.019118722528219223,
+          0.9808813333511353
+        ]
+      },
+      "escalated": false,
+      "adversarial": null,
+      "final": {
+        "label": 1,
+        "confidence": 0.9808813333511353,
+        "source": "screener"
+      }
+    },
+    {
+      "text": "It wasn't a trap (like, wth?) and I just couldn't hide my emotions effectively. I know he has a lot on his mind lately and he's very anxious, but so do I, and I also feel it's unfair to him to use me ...",
+      "screener": {
+        "label": 1,
+        "confidence": 0.978268027305603,
+        "probs": [
+          0.021731967106461525,
+          0.978268027305603
+        ]
+      },
+      "escalated": false,
+      "adversarial": null,
+      "final": {
+        "label": 1,
+        "confidence": 0.978268027305603,
+        "source": "screener"
+      }
+    },
+    {
+      "text": "Because not really. I would have survived, I always have before, I have gone three and four days without eating a single thing on dozens of occasions in the last fifteen years, and I will be fine. The...",
+      "screener": {
+        "label": 0,
+        "confidence": 0.7468057870864868,
+        "probs": [
+          0.7468057870864868,
+          0.2531941831111908
+        ]
+      },
+      "escalated": true,
+      "adversarial": {
+        "label": 1,
+        "raw_response": "stressed",
+        "agreed_with_screener": false
+      },
+      "final": {
+        "label": 1,
+        "confidence": 0.85,
+        "source": "adversarial"
+      }
+    },
+    {
+      "text": "If you have a survey you would like to share with us, you may do so here, please use the following format. Failure to do so will result in your survey being removed. Surveys not posted in here will re...",
+      "screener": {
+        "label": 0,
+        "confidence": 0.9420207142829895,
+        "probs": [
+          0.9420207142829895,
+          0.05797925591468811
+        ]
+      },
+      "escalated": false,
+      "adversarial": null,
+      "final": {
+        "label": 0,
+        "confidence": 0.9420207142829895,
+        "source": "screener"
+      }
+    },
+    {
+      "text": "I assumed she would answer the question, or she would explore my feelings of inadequacy, or she would interpret the transference. But her response instead was the title \"I am not getting into this wit...",
+      "screener": {
+        "label": 0,
+        "confidence": 0.8831374049186707,
+        "probs": [
+          0.8831374049186707,
+          0.11686254292726517
+        ]
+      },
+      "escalated": false,
+      "adversarial": null,
+      "final": {
+        "label": 0,
+        "confidence": 0.8831374049186707,
+        "source": "screener"
+      }
+    },
+    {
+      "text": "I typically would not care in the slightest about things like that but I feel as if since my good friends basically turned their backs on me that I am at a loss? If my good friends did before does tha...",
+      "screener": {
+        "label": 1,
+        "confidence": 0.957394003868103,
+        "probs": [
+          0.04260602220892906,
+          0.957394003868103
+        ]
+      },
+      "escalated": false,
+      "adversarial": null,
+      "final": {
+        "label": 1,
+        "confidence": 0.957394003868103,
+        "source": "screener"
+      }
+    },
+    {
+      "text": "An app made sense for this, since so many people have a phone. But sometimes a solution can raise more problems! If we had an app that says \"domestic violence escape plan,\" and if the abuser checks th...",
+      "screener": {
+        "label": 0,
+        "confidence": 0.9348909258842468,
+        "probs": [
+          0.9348909258842468,
+          0.065109021961689
+        ]
+      },
+      "escalated": false,
+      "adversarial": null,
+      "final": {
+        "label": 0,
+        "confidence": 0.9348909258842468,
+        "source": "screener"
+      }
+    },
+    {
+      "text": "I was also forced (with threat of prison time) to get asleep apnea test. Fastest response from the VA I\u2019ve ever seen. Within 36 hours I was diagnosed and set up with a CPAP machine. Matches up with my...",
+      "screener": {
+        "label": 1,
+        "confidence": 0.9407802224159241,
+        "probs": [
+          0.05921981483697891,
+          0.9407802224159241
+        ]
+      },
+      "escalated": false,
+      "adversarial": null,
+      "final": {
+        "label": 1,
+        "confidence": 0.9407802224159241,
+        "source": "screener"
+      }
+    },
+    {
+      "text": "Her parents supported her. I told her I thought it was a bad idea, that she should finish what she had left (she's an excellent student, super smart and committed) and then go to study the other caree...",
+      "screener": {
+        "label": 0,
+        "confidence": 0.906419038772583,
+        "probs": [
+          0.906419038772583,
+          0.09358100593090057
+        ]
+      },
+      "escalated": false,
+      "adversarial": null,
+      "final": {
+        "label": 0,
+        "confidence": 0.906419038772583,
+        "source": "screener"
+      }
+    },
+    {
+      "text": "Hello r/assistance. My name is Cameron and recently I was denied my social security payments on the ground of my mental disability improving enough to be considered able to work. My doctor disagrees w...",
+      "screener": {
+        "label": 0,
+        "confidence": 0.817730724811554,
+        "probs": [
+          0.817730724811554,
+          0.18226931989192963
+        ]
+      },
+      "escalated": false,
+      "adversarial": null,
+      "final": {
+        "label": 0,
+        "confidence": 0.817730724811554,
+        "source": "screener"
+      }
+    },
+    {
+      "text": "Sometimes I feel like I\u2019m the third wheel in their relationship. And this doesn\u2019t even include what they may do when I\u2019m not around! Also, whenever roommate will talk about boys or finding a boyfriend...",
+      "screener": {
+        "label": 0,
+        "confidence": 0.7425837516784668,
+        "probs": [
+          0.7425837516784668,
+          0.2574162185192108
+        ]
+      },
+      "escalated": true,
+      "adversarial": {
+        "label": 0,
+        "raw_response": "not stressed",
+        "agreed_with_screener": true
+      },
+      "final": {
+        "label": 0,
+        "confidence": 0.85,
+        "source": "consensus"
+      }
+    },
+    {
+      "text": "He wants me to study abroad in Europe after undergrad, then return and work for the government in economics. I don't mind the Europe part, but I have zero interest in working for the government and am...",
+      "screener": {
+        "label": 1,
+        "confidence": 0.9465391635894775,
+        "probs": [
+          0.05346083641052246,
+          0.9465391635894775
+        ]
+      },
+      "escalated": false,
+      "adversarial": null,
+      "final": {
+        "label": 1,
+        "confidence": 0.9465391635894775,
+        "source": "screener"
+      }
+    },
+    {
+      "text": "I've been trying the online dating thing recently and met a very nice guy. We've been on 3 dates so far and he's great! Funny, nice, understanding. Unfortunately I don't really feel a spark. I thought...",
+      "screener": {
+        "label": 0,
+        "confidence": 0.6047832369804382,
+        "probs": [
+          0.6047832369804382,
+          0.39521676301956177
+        ]
+      },
+      "escalated": true,
+      "adversarial": {
+        "label": 0,
+        "raw_response": "not stressed",
+        "agreed_with_screener": true
+      },
+      "final": {
+        "label": 0,
+        "confidence": 0.85,
+        "source": "consensus"
+      }
+    },
+    {
+      "text": "Extra: Apparently he was jailed before marrying my mom and he never told us until she found out later into the marriage. There's more into the story but I would like to know if I can file a charge on ...",
+      "screener": {
+        "label": 1,
+        "confidence": 0.7074925899505615,
+        "probs": [
+          0.2925073802471161,
+          0.7074925899505615
+        ]
+      },
+      "escalated": true,
+      "adversarial": {
+        "label": 0,
+        "raw_response": "not stressed",
+        "agreed_with_screener": false
+      },
+      "final": {
+        "label": 0,
+        "confidence": 0.85,
+        "source": "adversarial"
+      }
+    },
+    {
+      "text": "I had the back up clothes in case my body exploded. I got an aisle seat in the back. I had it covered. I have been traveling on planes ever since for the last twenty years. Fear defeated.",
+      "screener": {
+        "label": 0,
+        "confidence": 0.6311710476875305,
+        "probs": [
+          0.6311710476875305,
+          0.36882898211479187
+        ]
+      },
+      "escalated": true,
+      "adversarial": {
+        "label": 0,
+        "raw_response": "not stressed",
+        "agreed_with_screener": true
+      },
+      "final": {
+        "label": 0,
+        "confidence": 0.85,
+        "source": "consensus"
+      }
+    },
+    {
+      "text": "The idea of what ISPs can do once the lack rules are truly active have made me feel sick to my stomach. I can't sleep and it is affecting my school life. I can't afford to pay ransom to the Corporate ...",
+      "screener": {
+        "label": 1,
+        "confidence": 0.982948362827301,
+        "probs": [
+          0.01705162227153778,
+          0.982948362827301
+        ]
+      },
+      "escalated": false,
+      "adversarial": null,
+      "final": {
+        "label": 1,
+        "confidence": 0.982948362827301,
+        "source": "screener"
+      }
+    },
+    {
+      "text": "Could we all at least help out by chipping in at least a dollar for this van? Could we please give this family a break by helping and donating for this van!? These boys and her need it so much!! It wo...",
+      "screener": {
+        "label": 0,
+        "confidence": 0.9083001613616943,
+        "probs": [
+          0.9083001613616943,
+          0.09169981628656387
+        ]
+      },
+      "escalated": false,
+      "adversarial": null,
+      "final": {
+        "label": 0,
+        "confidence": 0.9083001613616943,
+        "source": "screener"
+      }
+    },
+    {
+      "text": "This kind of thing just makes me want to stop. Why do people go out of their way to be negative to someone asking a question and trying to get help? It stresses me out.. Anyone else have this issue or...",
+      "screener": {
+        "label": 1,
+        "confidence": 0.9676057696342468,
+        "probs": [
+          0.032394230365753174,
+          0.9676057696342468
+        ]
+      },
+      "escalated": false,
+      "adversarial": null,
+      "final": {
+        "label": 1,
+        "confidence": 0.9676057696342468,
+        "source": "screener"
+      }
+    },
+    {
+      "text": "It's been about a year and a half since the event that set my mental health for a loop. After going to group counseling for months with no improvement, I decided to seek out an individual therapist. I...",
+      "screener": {
+        "label": 0,
+        "confidence": 0.6920996904373169,
+        "probs": [
+          0.6920996904373169,
+          0.3079003095626831
+        ]
+      },
+      "escalated": true,
+      "adversarial": {
+        "label": 0,
+        "raw_response": "not stressed",
+        "agreed_with_screener": true
+      },
+      "final": {
+        "label": 0,
+        "confidence": 0.85,
+        "source": "consensus"
+      }
+    },
+    {
+      "text": "We lived together so I spent the whole day yesterday packing up my things and crying. I\u2019m heartbroken but knowing he\u2019s unfaithful makes it easier for me to move on because it\u2019s his fault. Not mine. I ...",
+      "screener": {
+        "label": 1,
+        "confidence": 0.9833090901374817,
+        "probs": [
+          0.016690844669938087,
+          0.9833090901374817
+        ]
+      },
+      "escalated": false,
+      "adversarial": null,
+      "final": {
+        "label": 1,
+        "confidence": 0.9833090901374817,
+        "source": "screener"
+      }
+    },
+    {
+      "text": "BACKGROUND: I didn't know much about PTSD when we started dating. I had to learn from the bottom up, and definitely sometimes the hard way. It is a struggle having PTSD, as well as loving someone with...",
+      "screener": {
+        "label": 0,
+        "confidence": 0.894096851348877,
+        "probs": [
+          0.894096851348877,
+          0.10590314865112305
+        ]
+      },
+      "escalated": false,
+      "adversarial": null,
+      "final": {
+        "label": 0,
+        "confidence": 0.894096851348877,
+        "source": "screener"
+      }
+    },
+    {
+      "text": "I tried multiple times to get him to join in on the fun but my attempts unintentionally put him on the spot and had the reverse effect. Truthfully, I got distracted after a while trying to get lucky. ...",
+      "screener": {
+        "label": 1,
+        "confidence": 0.9519935250282288,
+        "probs": [
+          0.04800652712583542,
+          0.9519935250282288
+        ]
+      },
+      "escalated": false,
+      "adversarial": null,
+      "final": {
+        "label": 1,
+        "confidence": 0.9519935250282288,
+        "source": "screener"
+      }
+    },
+    {
+      "text": "Life\u2019s kinda sucked all these years but I\u2019ve never given up and my push has always landed me amazing opportunities. Now , I\u2019m just looking for an amazing opportunity but the difference is , I want it ...",
+      "screener": {
+        "label": 0,
+        "confidence": 0.9058130383491516,
+        "probs": [
+          0.9058130383491516,
+          0.09418697655200958
+        ]
+      },
+      "escalated": false,
+      "adversarial": null,
+      "final": {
+        "label": 0,
+        "confidence": 0.9058130383491516,
+        "source": "screener"
+      }
+    },
+    {
+      "text": "This is my first post here, and I wanted to contribute something that has helped me with dealing with my anxiety recently. Maybe it will help you, too. [Success and Failure Don't Change Who You <url> ...",
+      "screener": {
+        "label": 0,
+        "confidence": 0.9341418743133545,
+        "probs": [
+          0.9341418743133545,
+          0.06585816293954849
+        ]
+      },
+      "escalated": false,
+      "adversarial": null,
+      "final": {
+        "label": 0,
+        "confidence": 0.9341418743133545,
+        "source": "screener"
+      }
+    },
+    {
+      "text": "Even if that's true (and I believe her), I hate it. I've tried to explain my point of view and why I hate them still talking but every time it's brought up we always just end up arguing. She says I ha...",
+      "screener": {
+        "label": 1,
+        "confidence": 0.9332885146141052,
+        "probs": [
+          0.06671150773763657,
+          0.9332885146141052
+        ]
+      },
+      "escalated": false,
+      "adversarial": null,
+      "final": {
+        "label": 1,
+        "confidence": 0.9332885146141052,
+        "source": "screener"
+      }
+    },
+    {
+      "text": "It's like Everyone else is allowed to be frustrated but me. So I use a lot of my UPT (unpaid time off; it's the ONLY time off we get, no vacation or anything) for my sister - her wedding (a whole fuck...",
+      "screener": {
+        "label": 1,
+        "confidence": 0.9030354619026184,
+        "probs": [
+          0.0969645157456398,
+          0.9030354619026184
+        ]
+      },
+      "escalated": false,
+      "adversarial": null,
+      "final": {
+        "label": 1,
+        "confidence": 0.9030354619026184,
+        "source": "screener"
+      }
+    },
+    {
+      "text": "I won\u2019t have to make that decision to either shut up and let him have his way or or risk my safety and the safety of my family. I\u2019m not bound to him anymore, but that doesn\u2019t mean that I don\u2019t panic a...",
+      "screener": {
+        "label": 1,
+        "confidence": 0.7799466848373413,
+        "probs": [
+          0.2200533151626587,
+          0.7799466848373413
+        ]
+      },
+      "escalated": false,
+      "adversarial": null,
+      "final": {
+        "label": 1,
+        "confidence": 0.7799466848373413,
+        "source": "screener"
+      }
+    },
+    {
+      "text": "Make sure to take the bus when it comes to WalMart the last time, about 7pm. 6) There is a Chick-Fil-\"A\" next to Walmart where you can get hot food. You can buy Top Rommin at WalMart which sells for 1...",
+      "screener": {
+        "label": 0,
+        "confidence": 0.8828728795051575,
+        "probs": [
+          0.8828728795051575,
+          0.11712709814310074
+        ]
+      },
+      "escalated": false,
+      "adversarial": null,
+      "final": {
+        "label": 0,
+        "confidence": 0.8828728795051575,
+        "source": "screener"
+      }
+    },
+    {
+      "text": "I'll try to keep this short and succint so it's easier to read. I had a very brief relationship with this girl. We both conected inmediately and tried to be in a relationship. We both had problems tha...",
+      "screener": {
+        "label": 0,
+        "confidence": 0.865164577960968,
+        "probs": [
+          0.865164577960968,
+          0.13483545184135437
+        ]
+      },
+      "escalated": false,
+      "adversarial": null,
+      "final": {
+        "label": 0,
+        "confidence": 0.865164577960968,
+        "source": "screener"
+      }
+    },
+    {
+      "text": "I get it; my one friend has personal reasons for being against medication, the other one has a bad personal experience, and my boyfriend had a small midwestern town upbringing that allowed no room for...",
+      "screener": {
+        "label": 0,
+        "confidence": 0.8113627433776855,
+        "probs": [
+          0.8113627433776855,
+          0.18863727152347565
+        ]
+      },
+      "escalated": false,
+      "adversarial": null,
+      "final": {
+        "label": 0,
+        "confidence": 0.8113627433776855,
+        "source": "screener"
+      }
+    },
+    {
+      "text": "According to [a study from <url> and its subjects, major risk factors were family problems and a child\u2019s lack of confidence. These factors aren\u2019t necessarily easy to influence but well worth looking i...",
+      "screener": {
+        "label": 0,
+        "confidence": 0.8709316253662109,
+        "probs": [
+          0.8709316253662109,
+          0.12906840443611145
+        ]
+      },
+      "escalated": false,
+      "adversarial": null,
+      "final": {
+        "label": 0,
+        "confidence": 0.8709316253662109,
+        "source": "screener"
+      }
+    },
+    {
+      "text": "I do not know if I ought to, to be honest. I determined to quit drinking nine months ago, and have been sober seven weeks. But I never had any desire to quit grass, and I still don't. But I am in trau...",
+      "screener": {
+        "label": 1,
+        "confidence": 0.9122552871704102,
+        "probs": [
+          0.08774472773075104,
+          0.9122552871704102
+        ]
+      },
+      "escalated": false,
+      "adversarial": null,
+      "final": {
+        "label": 1,
+        "confidence": 0.9122552871704102,
+        "source": "screener"
+      }
+    },
+    {
+      "text": "She is willing to surrender her cat it's just difficult to find a place rn that can take him. 2. She can't move in with me because I live in a studio apt with my boyfriend and we just renewed our leas...",
+      "screener": {
+        "label": 1,
+        "confidence": 0.6082053780555725,
+        "probs": [
+          0.3917946517467499,
+          0.6082053780555725
+        ]
+      },
+      "escalated": true,
+      "adversarial": {
+        "label": 0,
+        "raw_response": "not stressed",
+        "agreed_with_screener": false
+      },
+      "final": {
+        "label": 0,
+        "confidence": 0.85,
+        "source": "adversarial"
+      }
+    },
+    {
+      "text": "We are making a one hour documentary for BBC One Children in Need on what it\u2019s like to be young and homeless in the UK. Part presented by Stacey Dooley, we hope that a film centered on young people\u2019s ...",
+      "screener": {
+        "label": 0,
+        "confidence": 0.9181095361709595,
+        "probs": [
+          0.9181095361709595,
+          0.08189041912555695
+        ]
+      },
+      "escalated": false,
+      "adversarial": null,
+      "final": {
+        "label": 0,
+        "confidence": 0.9181095361709595,
+        "source": "screener"
+      }
+    },
+    {
+      "text": "I just feel so naked and unprotected. WIll this be any different with the therapist? After all I don't even know if I want to go to this therapy session, I'm so confused about myself it's unbelievable...",
+      "screener": {
+        "label": 1,
+        "confidence": 0.9854122996330261,
+        "probs": [
+          0.01458769105374813,
+          0.9854122996330261
+        ]
+      },
+      "escalated": false,
+      "adversarial": null,
+      "final": {
+        "label": 1,
+        "confidence": 0.9854122996330261,
+        "source": "screener"
+      }
+    },
+    {
+      "text": "Because i feel like nothing i do isn't even worthy of being considered a success. Because the carpet is cover in pee from animals and reminds me of my mothers house. How i used to go to school every m...",
+      "screener": {
+        "label": 1,
+        "confidence": 0.976212739944458,
+        "probs": [
+          0.02378721907734871,
+          0.976212739944458
+        ]
+      },
+      "escalated": false,
+      "adversarial": null,
+      "final": {
+        "label": 1,
+        "confidence": 0.976212739944458,
+        "source": "screener"
+      }
+    },
+    {
+      "text": "Jimmy laughed and chit chatted as if nothing was the matter which was normal for Jimmy even under heavy fire he\u2019d still be nattering in his Scottish accent with a smile under that giant twisty RAF mou...",
+      "screener": {
+        "label": 0,
+        "confidence": 0.871975302696228,
+        "probs": [
+          0.871975302696228,
+          0.12802477180957794
+        ]
+      },
+      "escalated": false,
+      "adversarial": null,
+      "final": {
+        "label": 0,
+        "confidence": 0.871975302696228,
+        "source": "screener"
+      }
+    },
+    {
+      "text": "When people Don't understand and tell you how to be / when you evade all answers and feel like a monstrosity / Shut the blinds / the outside world / hide away / worry about the morning / upcoming day ...",
+      "screener": {
+        "label": 1,
+        "confidence": 0.9667627215385437,
+        "probs": [
+          0.033237215131521225,
+          0.9667627215385437
+        ]
+      },
+      "escalated": false,
+      "adversarial": null,
+      "final": {
+        "label": 1,
+        "confidence": 0.9667627215385437,
+        "source": "screener"
+      }
+    },
+    {
+      "text": "It would help so much if I could use my car and not worry about the insurance etc. It would be a huge help! I would also paint a picture for the person who helps, as I am an avid painter. I just want ...",
+      "screener": {
+        "label": 0,
+        "confidence": 0.876436710357666,
+        "probs": [
+          0.876436710357666,
+          0.12356328964233398
+        ]
+      },
+      "escalated": false,
+      "adversarial": null,
+      "final": {
+        "label": 0,
+        "confidence": 0.876436710357666,
+        "source": "screener"
+      }
+    },
+    {
+      "text": "I've hit a roadblock and I need your help. I created a Gofundme campaign just to try and get my foot in the door. You can check it out at <url> and please, if you're not able to donate, please share i...",
+      "screener": {
+        "label": 1,
+        "confidence": 0.5438153743743896,
+        "probs": [
+          0.45618462562561035,
+          0.5438153743743896
+        ]
+      },
+      "escalated": true,
+      "adversarial": {
+        "label": 0,
+        "raw_response": "not stressed",
+        "agreed_with_screener": false
+      },
+      "final": {
+        "label": 0,
+        "confidence": 0.85,
+        "source": "adversarial"
+      }
+    },
+    {
+      "text": "60 days past due, need 1,500 by the end up business Friday, current payment and past due amount. I made a post on r/borrow and would be willing to offer same terms to anyone here. There I requested $2...",
+      "screener": {
+        "label": 0,
+        "confidence": 0.6434383988380432,
+        "probs": [
+          0.6434383988380432,
+          0.35656166076660156
+        ]
+      },
+      "escalated": true,
+      "adversarial": {
+        "label": 0,
+        "raw_response": "not stressed",
+        "agreed_with_screener": true
+      },
+      "final": {
+        "label": 0,
+        "confidence": 0.85,
+        "source": "consensus"
+      }
+    },
+    {
+      "text": "And they all make it sound like I will have infinity free time and money to go exploring all over where I'm going, like I'm going on a damn vacation. I'll still be spending all my free time job huntin...",
+      "screener": {
+        "label": 1,
+        "confidence": 0.9258861541748047,
+        "probs": [
+          0.07411381602287292,
+          0.9258861541748047
+        ]
+      },
+      "escalated": false,
+      "adversarial": null,
+      "final": {
+        "label": 1,
+        "confidence": 0.9258861541748047,
+        "source": "screener"
+      }
+    },
+    {
+      "text": "Every time I tell him to leave he threatens to harm my pets or take them and release them to the wild (I have ferrets.... they CANNOT survive in the wild where I live) or he goes into rants about how ...",
+      "screener": {
+        "label": 1,
+        "confidence": 0.9516202807426453,
+        "probs": [
+          0.048379670828580856,
+          0.9516202807426453
+        ]
+      },
+      "escalated": false,
+      "adversarial": null,
+      "final": {
+        "label": 1,
+        "confidence": 0.9516202807426453,
+        "source": "screener"
+      }
+    },
+    {
+      "text": "I've never done this before but we always stay at my house, so maybe the odds are just greater here? After she told me about it in the morning I feel like pure shit. She said my eyes were open and I d...",
+      "screener": {
+        "label": 1,
+        "confidence": 0.9788253903388977,
+        "probs": [
+          0.02117457427084446,
+          0.9788253903388977
+        ]
+      },
+      "escalated": false,
+      "adversarial": null,
+      "final": {
+        "label": 1,
+        "confidence": 0.9788253903388977,
+        "source": "screener"
+      }
+    },
+    {
+      "text": "Stage 4 would be perfect. I know that's self-destructive thinking; I know I'm supposed to be present, current, not wallowing in my pain and sorrow. I know I'm supposed to focus on healthy thinking and...",
+      "screener": {
+        "label": 0,
+        "confidence": 0.821302592754364,
+        "probs": [
+          0.821302592754364,
+          0.1786973923444748
+        ]
+      },
+      "escalated": false,
+      "adversarial": null,
+      "final": {
+        "label": 0,
+        "confidence": 0.821302592754364,
+        "source": "screener"
+      }
+    },
+    {
+      "text": "Hello All, I'm 27yrs old male, 100kg 194cm. For one year and half maybe I'm suffering from: **Chronic daily headache (dull behind left eye, pressure like)** * When try to think or remember something i...",
+      "screener": {
+        "label": 1,
+        "confidence": 0.9085761308670044,
+        "probs": [
+          0.09142383933067322,
+          0.9085761308670044
+        ]
+      },
+      "escalated": false,
+      "adversarial": null,
+      "final": {
+        "label": 1,
+        "confidence": 0.9085761308670044,
+        "source": "screener"
+      }
+    },
+    {
+      "text": "I was told by a friend of mine that if you ship something straight to the airport, and just have the receiver pick it up, you would be saving an enormous amount of $$ as opposed to sending it directly...",
+      "screener": {
+        "label": 0,
+        "confidence": 0.9458026885986328,
+        "probs": [
+          0.9458026885986328,
+          0.054197270423173904
+        ]
+      },
+      "escalated": false,
+      "adversarial": null,
+      "final": {
+        "label": 0,
+        "confidence": 0.9458026885986328,
+        "source": "screener"
+      }
+    },
+    {
+      "text": "When I was 16 my braces were removed due to bone loss caused by Pre-juvenile periodontitis. My orthodontist had advised against a retainer because of cost and not believing I would need it. So sometim...",
+      "screener": {
+        "label": 1,
+        "confidence": 0.9802907705307007,
+        "probs": [
+          0.019709188491106033,
+          0.9802907705307007
+        ]
+      },
+      "escalated": false,
+      "adversarial": null,
+      "final": {
+        "label": 1,
+        "confidence": 0.9802907705307007,
+        "source": "screener"
+      }
+    },
+    {
+      "text": "I got upset and called the dogs in and closed the door. When he came in he avoided me at first and when I confronted him about lying and sneaking around he defended it by saying it's my fault that I'm...",
+      "screener": {
+        "label": 1,
+        "confidence": 0.9763602614402771,
+        "probs": [
+          0.023639723658561707,
+          0.9763602614402771
+        ]
+      },
+      "escalated": false,
+      "adversarial": null,
+      "final": {
+        "label": 1,
+        "confidence": 0.9763602614402771,
+        "source": "screener"
+      }
+    },
+    {
+      "text": "Public speaking in class frequently reduced me to tears in front of the class and I could think of nothing else for weeks, from the moment it was assigned. Even listening to other people having a conv...",
+      "screener": {
+        "label": 1,
+        "confidence": 0.9745449423789978,
+        "probs": [
+          0.025455031543970108,
+          0.9745449423789978
+        ]
+      },
+      "escalated": false,
+      "adversarial": null,
+      "final": {
+        "label": 1,
+        "confidence": 0.9745449423789978,
+        "source": "screener"
+      }
+    },
+    {
+      "text": "One second I\u2019m thinking, things are just fine. The next I\u2019m thinking, I\u2019m awful for prolonging this, just do it. It\u2019s exhausting. I know I need a bit of a break for some me time at the very least, but...",
+      "screener": {
+        "label": 1,
+        "confidence": 0.9813296794891357,
+        "probs": [
+          0.018670395016670227,
+          0.9813296794891357
+        ]
+      },
+      "escalated": false,
+      "adversarial": null,
+      "final": {
+        "label": 1,
+        "confidence": 0.9813296794891357,
+        "source": "screener"
+      }
+    },
+    {
+      "text": "She's okay if you say a rude joke back though so she can take it too. She pokes fun at my lifestyle (I count calories by weighing things in grams, get my eyebrows waxed, go to the gym 5 days a week an...",
+      "screener": {
+        "label": 0,
+        "confidence": 0.8961542844772339,
+        "probs": [
+          0.8961542844772339,
+          0.10384577512741089
+        ]
+      },
+      "escalated": false,
+      "adversarial": null,
+      "final": {
+        "label": 0,
+        "confidence": 0.8961542844772339,
+        "source": "screener"
+      }
+    },
+    {
+      "text": "I asked him how he's doing to fund this, if there are any bursaries and if so, how much these are, but he never gives a clear answer.   ---   **tl;dr**: Boyfriend is unemployed, looking for 'perfect' ...",
+      "screener": {
+        "label": 1,
+        "confidence": 0.8670904636383057,
+        "probs": [
+          0.13290953636169434,
+          0.8670904636383057
+        ]
+      },
+      "escalated": false,
+      "adversarial": null,
+      "final": {
+        "label": 1,
+        "confidence": 0.8670904636383057,
+        "source": "screener"
+      }
+    },
+    {
+      "text": "We closed out our list and we are SOOOOOO grateful of everyone's heart who donated. Thank you all so much who openly donated and anonymously donated food and a gift card. This community is full of goo...",
+      "screener": {
+        "label": 0,
+        "confidence": 0.8739566206932068,
+        "probs": [
+          0.8739566206932068,
+          0.1260433793067932
+        ]
+      },
+      "escalated": false,
+      "adversarial": null,
+      "final": {
+        "label": 0,
+        "confidence": 0.8739566206932068,
+        "source": "screener"
+      }
+    },
+    {
+      "text": "They told me I wouldn\u2019t be allowed back to my house until my court date in a MONTH. And even that is certain. Well I found a friend that I can stay with for another 2 days but after that I\u2019m unsure of...",
+      "screener": {
+        "label": 1,
+        "confidence": 0.9832183718681335,
+        "probs": [
+          0.016781650483608246,
+          0.9832183718681335
+        ]
+      },
+      "escalated": false,
+      "adversarial": null,
+      "final": {
+        "label": 1,
+        "confidence": 0.9832183718681335,
+        "source": "screener"
+      }
+    },
+    {
+      "text": "There was no need for child care. When our daughter was 3, my husband, her father, taught her the word privacy. He then explained to her 3 yr old self what it means so she could understand. It was so ...",
+      "screener": {
+        "label": 0,
+        "confidence": 0.9189876914024353,
+        "probs": [
+          0.9189876914024353,
+          0.0810122936964035
+        ]
+      },
+      "escalated": false,
+      "adversarial": null,
+      "final": {
+        "label": 0,
+        "confidence": 0.9189876914024353,
+        "source": "screener"
+      }
+    },
+    {
+      "text": "Lightheadedness/flushed feeling, Burning in head and extremities, Dull Headaches (sometimes in back of head and radiates to front) Disassociation, Vision issues,",
+      "screener": {
+        "label": 1,
+        "confidence": 0.7605853080749512,
+        "probs": [
+          0.23941467702388763,
+          0.7605853080749512
+        ]
+      },
+      "escalated": false,
+      "adversarial": null,
+      "final": {
+        "label": 1,
+        "confidence": 0.7605853080749512,
+        "source": "screener"
+      }
+    },
+    {
+      "text": "I regularly visit a couple tent cities in the dallas/Fort Worth areas. I bring home made chili when it's cold and cold cut sandwiches in the summer, along with bug spray and cigarettes. I'm working wi...",
+      "screener": {
+        "label": 0,
+        "confidence": 0.8789130449295044,
+        "probs": [
+          0.8789130449295044,
+          0.12108690291643143
+        ]
+      },
+      "escalated": false,
+      "adversarial": null,
+      "final": {
+        "label": 0,
+        "confidence": 0.8789130449295044,
+        "source": "screener"
+      }
+    },
+    {
+      "text": "Sorry for the ramble, I would like to know if there is any way to contact them? I have my chemistry teachers phone number but I'm not sure if I should go for it. TL;DR too nervous to talk to school co...",
+      "screener": {
+        "label": 1,
+        "confidence": 0.92798912525177,
+        "probs": [
+          0.07201087474822998,
+          0.92798912525177
+        ]
+      },
+      "escalated": false,
+      "adversarial": null,
+      "final": {
+        "label": 1,
+        "confidence": 0.92798912525177,
+        "source": "screener"
+      }
+    },
+    {
+      "text": "They will appreciate you letting them know instead of, after the fact, expecting a result that never had the chance to come to fruition. 3. Always act with integrity and genuineness. Nobody, and I mea...",
+      "screener": {
+        "label": 0,
+        "confidence": 0.9228570461273193,
+        "probs": [
+          0.9228570461273193,
+          0.07714291661977768
+        ]
+      },
+      "escalated": false,
+      "adversarial": null,
+      "final": {
+        "label": 0,
+        "confidence": 0.9228570461273193,
+        "source": "screener"
+      }
+    },
+    {
+      "text": "Hey everyone. I need a place to vent and place my feelings because I don't know what to do anymore. This evening while playing a boardgame with my BF and some friends, I found out my BF lied big time....",
+      "screener": {
+        "label": 1,
+        "confidence": 0.8425838351249695,
+        "probs": [
+          0.15741616487503052,
+          0.8425838351249695
+        ]
+      },
+      "escalated": false,
+      "adversarial": null,
+      "final": {
+        "label": 1,
+        "confidence": 0.8425838351249695,
+        "source": "screener"
+      }
+    },
+    {
+      "text": "Snot. Slobber. Just uncontrollable sadness. I was about to explain to her that we would be back later that night and if she was good, we'd bring her a treat. But Mom just scooped her up and coddled he...",
+      "screener": {
+        "label": 0,
+        "confidence": 0.622584342956543,
+        "probs": [
+          0.622584342956543,
+          0.37741562724113464
+        ]
+      },
+      "escalated": true,
+      "adversarial": {
+        "label": 0,
+        "raw_response": "not stressed",
+        "agreed_with_screener": true
+      },
+      "final": {
+        "label": 0,
+        "confidence": 0.85,
+        "source": "consensus"
+      }
+    },
+    {
+      "text": "It is the winter and Tyler and I have been going out ice fishing a lot, it\u2019s nice because I get to spend time with him and it\u2019s something we both like to do. Well, once Zack found out, he tells Tyler ...",
+      "screener": {
+        "label": 0,
+        "confidence": 0.9019924998283386,
+        "probs": [
+          0.9019924998283386,
+          0.09800749272108078
+        ]
+      },
+      "escalated": false,
+      "adversarial": null,
+      "final": {
+        "label": 0,
+        "confidence": 0.9019924998283386,
+        "source": "screener"
+      }
+    },
+    {
+      "text": "Hi everyone, This is my first post in this thread, so bear with me. My mother (54F) has always been controlling and anxious, and now that I (19F) have gone to college, it feels like things have gotten...",
+      "screener": {
+        "label": 1,
+        "confidence": 0.9790530800819397,
+        "probs": [
+          0.020946934819221497,
+          0.9790530800819397
+        ]
+      },
+      "escalated": false,
+      "adversarial": null,
+      "final": {
+        "label": 1,
+        "confidence": 0.9790530800819397,
+        "source": "screener"
+      }
+    },
+    {
+      "text": "I'm dating her for more than one year now and everything seems fine. She's loving, she's caring and so am I. I know she truly loves me and I also loves her. However, although all of this, some thought...",
+      "screener": {
+        "label": 0,
+        "confidence": 0.904116690158844,
+        "probs": [
+          0.904116690158844,
+          0.09588327258825302
+        ]
+      },
+      "escalated": false,
+      "adversarial": null,
+      "final": {
+        "label": 0,
+        "confidence": 0.904116690158844,
+        "source": "screener"
+      }
+    },
+    {
+      "text": "Is anyone else consumed by morbid curiosity? I'm constantly on /r/watchpeopledie, /r/morbidreality, /r/accidentalsuicide, as well as sites like death addict, best gore, documenting reality, etc. And -...",
+      "screener": {
+        "label": 0,
+        "confidence": 0.8244988322257996,
+        "probs": [
+          0.8244988322257996,
+          0.17550112307071686
+        ]
+      },
+      "escalated": false,
+      "adversarial": null,
+      "final": {
+        "label": 0,
+        "confidence": 0.8244988322257996,
+        "source": "screener"
+      }
+    },
+    {
+      "text": "No criminal record, he\u2019s not on any list, he changed his name and moved to a new town and no one there knows what he did and he\u2019s been messaging her. I feel so hopeless. How am I supposed to feel safe...",
+      "screener": {
+        "label": 1,
+        "confidence": 0.9480571746826172,
+        "probs": [
+          0.051942866295576096,
+          0.9480571746826172
+        ]
+      },
+      "escalated": false,
+      "adversarial": null,
+      "final": {
+        "label": 1,
+        "confidence": 0.9480571746826172,
+        "source": "screener"
+      }
+    },
+    {
+      "text": "He's exactly what I've needed, maintains his side of an equal partnership, etc. My only problem is that, though our sex life is great, I catch myself being overly sexual sometimes, even if he shows no...",
+      "screener": {
+        "label": 1,
+        "confidence": 0.9722992181777954,
+        "probs": [
+          0.02770073525607586,
+          0.9722992181777954
+        ]
+      },
+      "escalated": false,
+      "adversarial": null,
+      "final": {
+        "label": 1,
+        "confidence": 0.9722992181777954,
+        "source": "screener"
+      }
+    },
+    {
+      "text": "\"I understand as a woman why you are doing this. But as a mother, I am begging you not to press charges. It will ruin his life. Please, let us take care of him. We'll set him straight.",
+      "screener": {
+        "label": 0,
+        "confidence": 0.710564136505127,
+        "probs": [
+          0.710564136505127,
+          0.2894359230995178
+        ]
+      },
+      "escalated": true,
+      "adversarial": {
+        "label": 0,
+        "raw_response": "not stressed",
+        "agreed_with_screener": true
+      },
+      "final": {
+        "label": 0,
+        "confidence": 0.85,
+        "source": "consensus"
+      }
+    },
+    {
+      "text": "At least 20 Ritalin 30mg maybe more (I've learned how to take many at once over the years of daily medication). I don't remember everything but i tried to lie to him and he had to drag me to the bathr...",
+      "screener": {
+        "label": 1,
+        "confidence": 0.9714996218681335,
+        "probs": [
+          0.028500385582447052,
+          0.9714996218681335
+        ]
+      },
+      "escalated": false,
+      "adversarial": null,
+      "final": {
+        "label": 1,
+        "confidence": 0.9714996218681335,
+        "source": "screener"
+      }
+    },
+    {
+      "text": "I keep on getting crap from non work people about oh just fly. I try to psyche myself up to do it but after the 5 minutes of feeling like \u201cyeah I can do it\u201d I feel beyond tense. Anyone been in a simil...",
+      "screener": {
+        "label": 1,
+        "confidence": 0.9384300112724304,
+        "probs": [
+          0.06156998127698898,
+          0.9384300112724304
+        ]
+      },
+      "escalated": false,
+      "adversarial": null,
+      "final": {
+        "label": 1,
+        "confidence": 0.9384300112724304,
+        "source": "screener"
+      }
+    },
+    {
+      "text": "In Nashville, it's going to be below 30 tonight (possibly snow tomorrow). So far it seems my sleeping bag is doing it's job, but my laptop was uber cold. Also gave me some screen errors (I think it ma...",
+      "screener": {
+        "label": 0,
+        "confidence": 0.6192765235900879,
+        "probs": [
+          0.6192765235900879,
+          0.3807234764099121
+        ]
+      },
+      "escalated": true,
+      "adversarial": {
+        "label": 0,
+        "raw_response": "not stressed",
+        "agreed_with_screener": true
+      },
+      "final": {
+        "label": 0,
+        "confidence": 0.85,
+        "source": "consensus"
+      }
+    },
+    {
+      "text": "I really don't know what's wrong with me lately. It seems like every day I'm having some kind of meltdown and I don't know how to get back to normal. The other night I had a massive flashback, no idea...",
+      "screener": {
+        "label": 1,
+        "confidence": 0.9850686192512512,
+        "probs": [
+          0.014931423589587212,
+          0.9850686192512512
+        ]
+      },
+      "escalated": false,
+      "adversarial": null,
+      "final": {
+        "label": 1,
+        "confidence": 0.9850686192512512,
+        "source": "screener"
+      }
+    },
+    {
+      "text": "I am currently only using 5-htp once a week, i get no benefit when i use it daily. I have also been working out which has inevitably eased my depression and made my anxiety more tolerable but its stil...",
+      "screener": {
+        "label": 1,
+        "confidence": 0.9562023282051086,
+        "probs": [
+          0.04379769414663315,
+          0.9562023282051086
+        ]
+      },
+      "escalated": false,
+      "adversarial": null,
+      "final": {
+        "label": 1,
+        "confidence": 0.9562023282051086,
+        "source": "screener"
+      }
+    },
+    {
+      "text": "Hi reddit. I never thought I would need to post anything here, but over the weekend, tragedy struck people that are very close to my heart. This request is not for me, but for some close family friend...",
+      "screener": {
+        "label": 0,
+        "confidence": 0.8467071652412415,
+        "probs": [
+          0.8467071652412415,
+          0.15329281985759735
+        ]
+      },
+      "escalated": false,
+      "adversarial": null,
+      "final": {
+        "label": 0,
+        "confidence": 0.8467071652412415,
+        "source": "screener"
+      }
+    },
+    {
+      "text": "I am doing a research topic on social media and its influence on people, specifically on politics and would like you to spend a minute or two to fill out this form for me, it shouldn't take long This ...",
+      "screener": {
+        "label": 0,
+        "confidence": 0.9506974220275879,
+        "probs": [
+          0.9506974220275879,
+          0.04930252209305763
+        ]
+      },
+      "escalated": false,
+      "adversarial": null,
+      "final": {
+        "label": 0,
+        "confidence": 0.9506974220275879,
+        "source": "screener"
+      }
+    },
+    {
+      "text": "Hello, You are invited to complete a survey for a WMU psychology department research project designed to assess treatment preferences among adults seeking treatment for a variety of concerns. We hope ...",
+      "screener": {
+        "label": 0,
+        "confidence": 0.9442954659461975,
+        "probs": [
+          0.9442954659461975,
+          0.05570458620786667
+        ]
+      },
+      "escalated": false,
+      "adversarial": null,
+      "final": {
+        "label": 0,
+        "confidence": 0.9442954659461975,
+        "source": "screener"
+      }
+    },
+    {
+      "text": "It took some time. And took me running down the street with our 3 year old son in my arms with him chasing me for me to finally get away. Understand that what i have wrote here is literally just the t...",
+      "screener": {
+        "label": 1,
+        "confidence": 0.520409345626831,
+        "probs": [
+          0.47959065437316895,
+          0.520409345626831
+        ]
+      },
+      "escalated": true,
+      "adversarial": {
+        "label": 1,
+        "raw_response": "stressed",
+        "agreed_with_screener": true
+      },
+      "final": {
+        "label": 1,
+        "confidence": 0.85,
+        "source": "consensus"
+      }
+    },
+    {
+      "text": "\u201cHey you can\u2019t lay down like that man.\u201d I could tell you what I wanted to say to the oversized Krillin looking mother\u2026 *inhale* but that was because I was tired. I sat down to kill time before the she...",
+      "screener": {
+        "label": 0,
+        "confidence": 0.7518534064292908,
+        "probs": [
+          0.7518534064292908,
+          0.24814659357070923
+        ]
+      },
+      "escalated": false,
+      "adversarial": null,
+      "final": {
+        "label": 0,
+        "confidence": 0.7518534064292908,
+        "source": "screener"
+      }
+    },
+    {
+      "text": "The misery is so much worse than pre-lamictal, the torment is so much scarier. It feels almost demonic, like someone outside of me is tormenting me (I do not mean this literally or psychotically, it's...",
+      "screener": {
+        "label": 1,
+        "confidence": 0.9821979403495789,
+        "probs": [
+          0.017802096903324127,
+          0.9821979403495789
+        ]
+      },
+      "escalated": false,
+      "adversarial": null,
+      "final": {
+        "label": 1,
+        "confidence": 0.9821979403495789,
+        "source": "screener"
+      }
+    },
+    {
+      "text": "am I writing it because it looks crazy or am I writing it because it's how i feel?~~ Maybe I can't word things clearly because it's my deepest thoughts. I'm going to try to write clearly because I fee...",
+      "screener": {
+        "label": 1,
+        "confidence": 0.9774625301361084,
+        "probs": [
+          0.02253742888569832,
+          0.9774625301361084
+        ]
+      },
+      "escalated": false,
+      "adversarial": null,
+      "final": {
+        "label": 1,
+        "confidence": 0.9774625301361084,
+        "source": "screener"
+      }
+    },
+    {
+      "text": "I was home for winter break, and I didn't see him at all during that time. My issue revolves around me feeling insanely guilty anytime I'm out with him, anytime he buys me things, etc. It's like, I he...",
+      "screener": {
+        "label": 1,
+        "confidence": 0.9713764786720276,
+        "probs": [
+          0.028623485937714577,
+          0.9713764786720276
+        ]
+      },
+      "escalated": false,
+      "adversarial": null,
+      "final": {
+        "label": 1,
+        "confidence": 0.9713764786720276,
+        "source": "screener"
+      }
+    },
+    {
+      "text": "I\u2019ve always been the type of person who\u2019s been gravitated towards romance. The thought of loving someone and being loved in return was nice but I\u2019m a closed off person who\u2019s too afraid to let someone ...",
+      "screener": {
+        "label": 0,
+        "confidence": 0.8634179830551147,
+        "probs": [
+          0.8634179830551147,
+          0.13658203184604645
+        ]
+      },
+      "escalated": false,
+      "adversarial": null,
+      "final": {
+        "label": 0,
+        "confidence": 0.8634179830551147,
+        "source": "screener"
+      }
+    },
+    {
+      "text": "Going to chat to my therapist about it next session too. I need to find some sort of balance here, between living my life and keeping my fear in check. God bless all of you who have been through DV an...",
+      "screener": {
+        "label": 0,
+        "confidence": 0.7576494812965393,
+        "probs": [
+          0.7576494812965393,
+          0.2423505038022995
+        ]
+      },
+      "escalated": false,
+      "adversarial": null,
+      "final": {
+        "label": 0,
+        "confidence": 0.7576494812965393,
+        "source": "screener"
+      }
+    },
+    {
+      "text": "That night wasn\u2019t so great for me as I felt ignored because both of the guys (my bf and the mutual friend) were mostly having conversations with her, leaving me to trail behind. I thought maybe it\u2019s b...",
+      "screener": {
+        "label": 0,
+        "confidence": 0.8655636310577393,
+        "probs": [
+          0.8655636310577393,
+          0.13443633913993835
+        ]
+      },
+      "escalated": false,
+      "adversarial": null,
+      "final": {
+        "label": 0,
+        "confidence": 0.8655636310577393,
+        "source": "screener"
+      }
+    },
+    {
+      "text": "I changed jobs last year and moved up into a management role. I run a small program for kids and have 3 staff. Shortly after accepting my position, my job duties completely changed, I hired one new st...",
+      "screener": {
+        "label": 1,
+        "confidence": 0.9794052839279175,
+        "probs": [
+          0.020594684407114983,
+          0.9794052839279175
+        ]
+      },
+      "escalated": false,
+      "adversarial": null,
+      "final": {
+        "label": 1,
+        "confidence": 0.9794052839279175,
+        "source": "screener"
+      }
+    },
+    {
+      "text": "My online friend  -- let's call him Jim  -- is a Jehovah's Witness. I've known him on and off for about a decade. Nowadays, we only email each other about thrice a year, but I still consider him one o...",
+      "screener": {
+        "label": 0,
+        "confidence": 0.9171644449234009,
+        "probs": [
+          0.9171644449234009,
+          0.0828355923295021
+        ]
+      },
+      "escalated": false,
+      "adversarial": null,
+      "final": {
+        "label": 0,
+        "confidence": 0.9171644449234009,
+        "source": "screener"
+      }
+    },
+    {
+      "text": "I am afraid that she will sell the house because of this and I'm not sure what the future holds for my family. Because I made some very bad decisions in the past, my credit is horrible. I have tried t...",
+      "screener": {
+        "label": 1,
+        "confidence": 0.982352077960968,
+        "probs": [
+          0.017647918313741684,
+          0.982352077960968
+        ]
+      },
+      "escalated": false,
+      "adversarial": null,
+      "final": {
+        "label": 1,
+        "confidence": 0.982352077960968,
+        "source": "screener"
+      }
+    },
+    {
+      "text": "You will be to, you may be 2 years, 5 years, maybe even longer, from escaping it, but please, just trust me. It can and will get better. You'll get out of it Don't lose sight of the potentially massiv...",
+      "screener": {
+        "label": 0,
+        "confidence": 0.886483371257782,
+        "probs": [
+          0.886483371257782,
+          0.11351665109395981
+        ]
+      },
+      "escalated": false,
+      "adversarial": null,
+      "final": {
+        "label": 0,
+        "confidence": 0.886483371257782,
+        "source": "screener"
+      }
+    },
+    {
+      "text": "I was on a tear. I was dressing better, eating better, losing weight, dating a little, saving some money, I was on my way out of this pit. Now nothing seems to matter. Everyone else is so far ahead of...",
+      "screener": {
+        "label": 1,
+        "confidence": 0.5673056244850159,
+        "probs": [
+          0.43269431591033936,
+          0.5673056244850159
+        ]
+      },
+      "escalated": true,
+      "adversarial": {
+        "label": 1,
+        "raw_response": "stressed",
+        "agreed_with_screener": true
+      },
+      "final": {
+        "label": 1,
+        "confidence": 0.85,
+        "source": "consensus"
+      }
+    },
+    {
+      "text": "But I see him during classes and it might be extremely weird. And I don't want to go to the counselling room and knock on the door, what if they're having a session? And I'm probably gonna just nervou...",
+      "screener": {
+        "label": 1,
+        "confidence": 0.977363109588623,
+        "probs": [
+          0.022636890411376953,
+          0.977363109588623
+        ]
+      },
+      "escalated": false,
+      "adversarial": null,
+      "final": {
+        "label": 1,
+        "confidence": 0.977363109588623,
+        "source": "screener"
+      }
+    },
+    {
+      "text": "Throwaway account for <name>. I'm 27M, she's 26. Downloaded Tinder a couple years ago after my last long term relationship. Never thought I'd find someone I might actually be interested in and haven't...",
+      "screener": {
+        "label": 1,
+        "confidence": 0.6204867959022522,
+        "probs": [
+          0.3795132339000702,
+          0.6204867959022522
+        ]
+      },
+      "escalated": true,
+      "adversarial": {
+        "label": 0,
+        "raw_response": "not stressed",
+        "agreed_with_screener": false
+      },
+      "final": {
+        "label": 0,
+        "confidence": 0.85,
+        "source": "adversarial"
+      }
+    },
+    {
+      "text": "So, I used tap water in a neti pot. My cold seemed to get worse right after. I googled, \u201cCan a neti pot make a cold worse?\u201d Suddenly, information appears that if you use tap water in a neti pot you ca...",
+      "screener": {
+        "label": 0,
+        "confidence": 0.9240046143531799,
+        "probs": [
+          0.9240046143531799,
+          0.07599542289972305
+        ]
+      },
+      "escalated": false,
+      "adversarial": null,
+      "final": {
+        "label": 0,
+        "confidence": 0.9240046143531799,
+        "source": "screener"
+      }
+    },
+    {
+      "text": "I have it for 7.5mg twice a day. I also took Trazadone one night and felt similar effects from the Klonopin. Does Buspar have much in terms of withdrawal? I am thinking of maybe picking up some L-Orni...",
+      "screener": {
+        "label": 0,
+        "confidence": 0.8668068051338196,
+        "probs": [
+          0.8668068051338196,
+          0.13319316506385803
+        ]
+      },
+      "escalated": false,
+      "adversarial": null,
+      "final": {
+        "label": 0,
+        "confidence": 0.8668068051338196,
+        "source": "screener"
+      }
+    },
+    {
+      "text": "For the first time, I put my hard-won progress/my mental health/myself first, ahead of my mom, for her birthday in a couple of weeks. My mom isn\u2019t the primary problem. Her second husband is. He is my ...",
+      "screener": {
+        "label": 0,
+        "confidence": 0.6677485704421997,
+        "probs": [
+          0.6677485704421997,
+          0.3322514295578003
+        ]
+      },
+      "escalated": true,
+      "adversarial": {
+        "label": 0,
+        "raw_response": "not stressed",
+        "agreed_with_screener": true
+      },
+      "final": {
+        "label": 0,
+        "confidence": 0.85,
+        "source": "consensus"
+      }
+    },
+    {
+      "text": "I\u2019m definitely keeping the child. We don\u2019t own our house so will just go our separate ways. I\u2019m totally open to him being part of the child\u2019s life if he wants. I know he would be a good dad despite hi...",
+      "screener": {
+        "label": 0,
+        "confidence": 0.8863850235939026,
+        "probs": [
+          0.8863850235939026,
+          0.1136150062084198
+        ]
+      },
+      "escalated": false,
+      "adversarial": null,
+      "final": {
+        "label": 0,
+        "confidence": 0.8863850235939026,
+        "source": "screener"
+      }
+    },
+    {
+      "text": "How did you come up with it? I've wanted to kill myself almost everyday for 17 years. I'm done talking to therapists and asking friends for help. Right now I see two options: commit suicide or develop...",
+      "screener": {
+        "label": 1,
+        "confidence": 0.9820348024368286,
+        "probs": [
+          0.017965199425816536,
+          0.9820348024368286
+        ]
+      },
+      "escalated": false,
+      "adversarial": null,
+      "final": {
+        "label": 1,
+        "confidence": 0.9820348024368286,
+        "source": "screener"
+      }
+    },
+    {
+      "text": "i knew gay was humiliation. i tried bringing up to my dad, and he said he wouldn't care if his son was a fudge packer, nor would he care bout that son anymore. i then had to speak to the bishop of my ...",
+      "screener": {
+        "label": 0,
+        "confidence": 0.8943994045257568,
+        "probs": [
+          0.8943994045257568,
+          0.10560061782598495
+        ]
+      },
+      "escalated": false,
+      "adversarial": null,
+      "final": {
+        "label": 0,
+        "confidence": 0.8943994045257568,
+        "source": "screener"
+      }
+    },
+    {
+      "text": "I just want to get rid of the pent up confused bouncing energy inside me, so I cry because I've overwhelmed myself... not because I'm weak... That's what I tell myself at least.... I force myself to d...",
+      "screener": {
+        "label": 1,
+        "confidence": 0.9241999387741089,
+        "probs": [
+          0.07580006867647171,
+          0.9241999387741089
+        ]
+      },
+      "escalated": false,
+      "adversarial": null,
+      "final": {
+        "label": 1,
+        "confidence": 0.9241999387741089,
+        "source": "screener"
+      }
+    },
+    {
+      "text": "I'm sure as other survivors many of you are overcoming some of the same problems as well, and may have already had some of these realizations (of what makes you YOU) or are in search of them on your j...",
+      "screener": {
+        "label": 0,
+        "confidence": 0.6794707179069519,
+        "probs": [
+          0.6794707179069519,
+          0.32052934169769287
+        ]
+      },
+      "escalated": true,
+      "adversarial": {
+        "label": 0,
+        "raw_response": "not stressed",
+        "agreed_with_screener": true
+      },
+      "final": {
+        "label": 0,
+        "confidence": 0.85,
+        "source": "consensus"
+      }
+    },
+    {
+      "text": "I've never even told anyone this because it makes me feel like a 32-year-old loser. But now I have no pride to lose by saying it, so there it is. **I don't want to die, but the thought of living in a ...",
+      "screener": {
+        "label": 1,
+        "confidence": 0.9757083654403687,
+        "probs": [
+          0.02429163083434105,
+          0.9757083654403687
+        ]
+      },
+      "escalated": false,
+      "adversarial": null,
+      "final": {
+        "label": 1,
+        "confidence": 0.9757083654403687,
+        "source": "screener"
+      }
+    },
+    {
+      "text": "What is for you the most relatable portrayal you have seen/heard I don't have PTSD but reading a retired Marines blog I noticed that when he was talking about his PTSD it sounded a lot like Rick in th...",
+      "screener": {
+        "label": 0,
+        "confidence": 0.9198699593544006,
+        "probs": [
+          0.9198699593544006,
+          0.08013005554676056
+        ]
+      },
+      "escalated": false,
+      "adversarial": null,
+      "final": {
+        "label": 0,
+        "confidence": 0.9198699593544006,
+        "source": "screener"
+      }
+    },
+    {
+      "text": "I'm now 18 Years old,from Germany and going to school right now, planning on study psyochologie. The only thing that seems to slow me down right now is chronic panicattack-like illness that seems to d...",
+      "screener": {
+        "label": 1,
+        "confidence": 0.9651318788528442,
+        "probs": [
+          0.03486808016896248,
+          0.9651318788528442
+        ]
+      },
+      "escalated": false,
+      "adversarial": null,
+      "final": {
+        "label": 1,
+        "confidence": 0.9651318788528442,
+        "source": "screener"
+      }
+    },
+    {
+      "text": "I met my current boyfriend (42M), let\u2019s call him V, back in November. Things were fine, there were no red flags. We dated about a month before one day I went to warm up his coffee for him and he start...",
+      "screener": {
+        "label": 1,
+        "confidence": 0.9268549084663391,
+        "probs": [
+          0.0731450617313385,
+          0.9268549084663391
+        ]
+      },
+      "escalated": false,
+      "adversarial": null,
+      "final": {
+        "label": 1,
+        "confidence": 0.9268549084663391,
+        "source": "screener"
+      }
+    },
+    {
+      "text": "When I was a kid, I suffered a kind of unlikely injury that basically ruined me mentally, and it seems like I just CAN NOT get away from it, because it's such cheap gory shock value that everyone uses...",
+      "screener": {
+        "label": 1,
+        "confidence": 0.9817220568656921,
+        "probs": [
+          0.01827789843082428,
+          0.9817220568656921
+        ]
+      },
+      "escalated": false,
+      "adversarial": null,
+      "final": {
+        "label": 1,
+        "confidence": 0.9817220568656921,
+        "source": "screener"
+      }
+    },
+    {
+      "text": "Hi Im a 19 year old kid dealing with Agoraphobia over the past year. Very boldly said, Agoraphobia is the fear of going to public places, sometimes to even leave the house. The past week, some very un...",
+      "screener": {
+        "label": 1,
+        "confidence": 0.830613911151886,
+        "probs": [
+          0.1693861335515976,
+          0.830613911151886
+        ]
+      },
+      "escalated": false,
+      "adversarial": null,
+      "final": {
+        "label": 1,
+        "confidence": 0.830613911151886,
+        "source": "screener"
+      }
+    },
+    {
+      "text": " *Disclaimer: This Discord is not at all affiliated with this subreddit and is not moderated by anyone from the moderating team here. * Hi all! I run a general mental health peer support chatroom on D...",
+      "screener": {
+        "label": 0,
+        "confidence": 0.9388872385025024,
+        "probs": [
+          0.9388872385025024,
+          0.061112795025110245
+        ]
+      },
+      "escalated": false,
+      "adversarial": null,
+      "final": {
+        "label": 0,
+        "confidence": 0.9388872385025024,
+        "source": "screener"
+      }
+    },
+    {
+      "text": "Bust the stigma, don't whine but be frank, if you know or someone else that is struggling help the best you can, constantly let others know that yes they will not drown, there is a boat, and it fits w...",
+      "screener": {
+        "label": 0,
+        "confidence": 0.9013196229934692,
+        "probs": [
+          0.9013196229934692,
+          0.09868034720420837
+        ]
+      },
+      "escalated": false,
+      "adversarial": null,
+      "final": {
+        "label": 0,
+        "confidence": 0.9013196229934692,
+        "source": "screener"
+      }
+    },
+    {
+      "text": "I've been couchsurfing now for 75 days and life is getting harder at this time as money is sinking. Been getting into bad thought loops so I decided to write a blog that allows me to express my sadnes...",
+      "screener": {
+        "label": 1,
+        "confidence": 0.8446133732795715,
+        "probs": [
+          0.15538658201694489,
+          0.8446133732795715
+        ]
+      },
+      "escalated": false,
+      "adversarial": null,
+      "final": {
+        "label": 1,
+        "confidence": 0.8446133732795715,
+        "source": "screener"
+      }
+    },
+    {
+      "text": "Last week it happened so many times in one trip I decided to go to urgent care about it (at one point I was driving with my window down, in hail, slapping myself in the face to stay alert). Anyway, I ...",
+      "screener": {
+        "label": 0,
+        "confidence": 0.883199155330658,
+        "probs": [
+          0.883199155330658,
+          0.11680079251527786
+        ]
+      },
+      "escalated": false,
+      "adversarial": null,
+      "final": {
+        "label": 0,
+        "confidence": 0.883199155330658,
+        "source": "screener"
+      }
+    },
+    {
+      "text": "My Father has been struggling with alcoholism for nearly his entire life, he hasn\u2019t been in contact with myself, my mom, or my sister in years. I guess it all of sudden caught up with him, he past awa...",
+      "screener": {
+        "label": 1,
+        "confidence": 0.9699808955192566,
+        "probs": [
+          0.030019160360097885,
+          0.9699808955192566
+        ]
+      },
+      "escalated": false,
+      "adversarial": null,
+      "final": {
+        "label": 1,
+        "confidence": 0.9699808955192566,
+        "source": "screener"
+      }
+    },
+    {
+      "text": "He won\u2019t give her access to their bank accounts. He refused to let her learn to drive, told her she wasn\u2019t capable, that she\u2019d get into an accident and kill their daughters. He\u2019s violent, and he tried...",
+      "screener": {
+        "label": 1,
+        "confidence": 0.920767068862915,
+        "probs": [
+          0.07923295348882675,
+          0.920767068862915
+        ]
+      },
+      "escalated": false,
+      "adversarial": null,
+      "final": {
+        "label": 1,
+        "confidence": 0.920767068862915,
+        "source": "screener"
+      }
+    },
+    {
+      "text": "For a bit of background, our relationship isn\u2019t perfect. We\u2019re different people. For example, I\u2019m a very liberal individual, feminist at heart, not very sportsy. He however is more moderate, has much ...",
+      "screener": {
+        "label": 0,
+        "confidence": 0.9134851098060608,
+        "probs": [
+          0.9134851098060608,
+          0.08651483058929443
+        ]
+      },
+      "escalated": false,
+      "adversarial": null,
+      "final": {
+        "label": 0,
+        "confidence": 0.9134851098060608,
+        "source": "screener"
+      }
+    },
+    {
+      "text": "It can take weeks until the problem is solved or I realise I was anxious over nothing. Recently I'm moving home due to family circumstances and it's something I didn't want to really do yet but I am h...",
+      "screener": {
+        "label": 1,
+        "confidence": 0.9828510284423828,
+        "probs": [
+          0.01714901626110077,
+          0.9828510284423828
+        ]
+      },
+      "escalated": false,
+      "adversarial": null,
+      "final": {
+        "label": 1,
+        "confidence": 0.9828510284423828,
+        "source": "screener"
+      }
+    },
+    {
+      "text": "She wants to live off these 400.00 and cut back on everything there is, even her own only connection back to her family if needed. My plan was, to get back to our parents for a while, until we both ea...",
+      "screener": {
+        "label": 1,
+        "confidence": 0.8152135610580444,
+        "probs": [
+          0.18478639423847198,
+          0.8152135610580444
+        ]
+      },
+      "escalated": false,
+      "adversarial": null,
+      "final": {
+        "label": 1,
+        "confidence": 0.8152135610580444,
+        "source": "screener"
+      }
+    },
+    {
+      "text": "Why am I feeling like I miss him.. I\u2019ve been okay for 7 damn days & then he texted my grandmother & asked me if I wanted him to mail me my stuff (a card) & now I\u2019m starting to feel bad. Why is he seem...",
+      "screener": {
+        "label": 1,
+        "confidence": 0.9784172177314758,
+        "probs": [
+          0.02158271335065365,
+          0.9784172177314758
+        ]
+      },
+      "escalated": false,
+      "adversarial": null,
+      "final": {
+        "label": 1,
+        "confidence": 0.9784172177314758,
+        "source": "screener"
+      }
+    },
+    {
+      "text": "I know it's a young relationship, but it's hard adjusting to changes especially since i went from seeing him every day to not seeing him at all anymore. If any one has experience with a PTSD relations...",
+      "screener": {
+        "label": 0,
+        "confidence": 0.7590560913085938,
+        "probs": [
+          0.7590560913085938,
+          0.24094389379024506
+        ]
+      },
+      "escalated": false,
+      "adversarial": null,
+      "final": {
+        "label": 0,
+        "confidence": 0.7590560913085938,
+        "source": "screener"
+      }
+    },
+    {
+      "text": "I can't even talk about the day she left me because it was so traumatic. I can't even admit it to myself. It was awful beyond words and I can't tell anyone. How can I see a therapist if I'm afraid I'm...",
+      "screener": {
+        "label": 1,
+        "confidence": 0.9851576089859009,
+        "probs": [
+          0.01484245341271162,
+          0.9851576089859009
+        ]
+      },
+      "escalated": false,
+      "adversarial": null,
+      "final": {
+        "label": 1,
+        "confidence": 0.9851576089859009,
+        "source": "screener"
+      }
+    },
+    {
+      "text": "Now that I'm approaching middle age, I want to tell myself that they're just busy and don't have time to reply. But how long does it take to write a short email or make a brief phone call? Something s...",
+      "screener": {
+        "label": 1,
+        "confidence": 0.9608850479125977,
+        "probs": [
+          0.03911496326327324,
+          0.9608850479125977
+        ]
+      },
+      "escalated": false,
+      "adversarial": null,
+      "final": {
+        "label": 1,
+        "confidence": 0.9608850479125977,
+        "source": "screener"
+      }
+    },
+    {
+      "text": "I'm going crazy. Now I'm jobless because my attempts to please/help her only screwed myself over and now I'm jobless and my mental health issues are coming out. Getting jobs is really hard for me due ...",
+      "screener": {
+        "label": 1,
+        "confidence": 0.9843136072158813,
+        "probs": [
+          0.015686413273215294,
+          0.9843136072158813
+        ]
+      },
+      "escalated": false,
+      "adversarial": null,
+      "final": {
+        "label": 1,
+        "confidence": 0.9843136072158813,
+        "source": "screener"
+      }
+    },
+    {
+      "text": "________________________________________________ I try to keep reading plenty of motivational quotes during the day just so that I can have some more strength during the day and for fuck's sake, it's ...",
+      "screener": {
+        "label": 0,
+        "confidence": 0.8937232494354248,
+        "probs": [
+          0.8937232494354248,
+          0.10627669095993042
+        ]
+      },
+      "escalated": false,
+      "adversarial": null,
+      "final": {
+        "label": 0,
+        "confidence": 0.8937232494354248,
+        "source": "screener"
+      }
+    },
+    {
+      "text": "The next couple of days have been mostly normal. A large group of my friends were visiting so I had a good time, but that episode made me slightly anxious every now and then. I have no prior history o...",
+      "screener": {
+        "label": 1,
+        "confidence": 0.6547937393188477,
+        "probs": [
+          0.34520623087882996,
+          0.6547937393188477
+        ]
+      },
+      "escalated": true,
+      "adversarial": {
+        "label": 0,
+        "raw_response": "not stressed",
+        "agreed_with_screener": false
+      },
+      "final": {
+        "label": 0,
+        "confidence": 0.85,
+        "source": "adversarial"
+      }
+    },
+    {
+      "text": "I don't know who I'm meant to talk to but I can't breathe. I can barely get out of bed or check my phone without panicking. But I'm always checking my phone in case someone messages me. I don't have i...",
+      "screener": {
+        "label": 1,
+        "confidence": 0.9837851524353027,
+        "probs": [
+          0.016214901581406593,
+          0.9837851524353027
+        ]
+      },
+      "escalated": false,
+      "adversarial": null,
+      "final": {
+        "label": 1,
+        "confidence": 0.9837851524353027,
+        "source": "screener"
+      }
+    },
+    {
+      "text": "Since then, I've been having major anxiety about my voice and have refused to speak to anyone because I am afraid that they will think I am a lying robot. If I sound this way when I'm feeling energeti...",
+      "screener": {
+        "label": 1,
+        "confidence": 0.9801775217056274,
+        "probs": [
+          0.019822442904114723,
+          0.9801775217056274
+        ]
+      },
+      "escalated": false,
+      "adversarial": null,
+      "final": {
+        "label": 1,
+        "confidence": 0.9801775217056274,
+        "source": "screener"
+      }
+    },
+    {
+      "text": "Please don't make me feel worse. I mean, hell, I'm ashamed I even need to ask my boyfriend. But at least we have things to talk about and he's just naturally good at keeping me calm without even reali...",
+      "screener": {
+        "label": 1,
+        "confidence": 0.8864555954933167,
+        "probs": [
+          0.11354446411132812,
+          0.8864555954933167
+        ]
+      },
+      "escalated": false,
+      "adversarial": null,
+      "final": {
+        "label": 1,
+        "confidence": 0.8864555954933167,
+        "source": "screener"
+      }
+    },
+    {
+      "text": "i quickly think to check them all out in seperate windows, and i confirm again that all of the profiles had been made very recently within the past month even up to the day of adding me. it's becoming...",
+      "screener": {
+        "label": 1,
+        "confidence": 0.784483015537262,
+        "probs": [
+          0.21551696956157684,
+          0.784483015537262
+        ]
+      },
+      "escalated": false,
+      "adversarial": null,
+      "final": {
+        "label": 1,
+        "confidence": 0.784483015537262,
+        "source": "screener"
+      }
+    },
+    {
+      "text": "When I asked her how it happened, she said her brother had accidentally elbowed her in the face when they were 'rough-housing'. There was something about the way she said it that seemed a bit off to m...",
+      "screener": {
+        "label": 0,
+        "confidence": 0.8838891983032227,
+        "probs": [
+          0.8838891983032227,
+          0.11611083149909973
+        ]
+      },
+      "escalated": false,
+      "adversarial": null,
+      "final": {
+        "label": 0,
+        "confidence": 0.8838891983032227,
+        "source": "screener"
+      }
+    },
+    {
+      "text": "I\u2019m in Florida, can\u2019t find concrete laws that apartment companies will let me off lease because of abuse. As in me getting my name off lease and him staying here. My fianc\u00e9 is mentally and emotionally...",
+      "screener": {
+        "label": 1,
+        "confidence": 0.9644955992698669,
+        "probs": [
+          0.035504430532455444,
+          0.9644955992698669
+        ]
+      },
+      "escalated": false,
+      "adversarial": null,
+      "final": {
+        "label": 1,
+        "confidence": 0.9644955992698669,
+        "source": "screener"
+      }
+    },
+    {
+      "text": "I posted in this subreddit about 6 years ago and find myself here again. I am just venting, and hoping someone can normalize me... but I know it\u2019s probably 1 in a million posts. The past several month...",
+      "screener": {
+        "label": 1,
+        "confidence": 0.948395848274231,
+        "probs": [
+          0.05160406976938248,
+          0.948395848274231
+        ]
+      },
+      "escalated": false,
+      "adversarial": null,
+      "final": {
+        "label": 1,
+        "confidence": 0.948395848274231,
+        "source": "screener"
+      }
+    },
+    {
+      "text": "I was cleaning my house with bleach, got a nasty burn in my throat when I woke up the next day. Day later it went away, but the day after that I got the worst body aches, chills, 100.6 fever, and dizz...",
+      "screener": {
+        "label": 1,
+        "confidence": 0.9823284149169922,
+        "probs": [
+          0.017671585083007812,
+          0.9823284149169922
+        ]
+      },
+      "escalated": false,
+      "adversarial": null,
+      "final": {
+        "label": 1,
+        "confidence": 0.9823284149169922,
+        "source": "screener"
+      }
+    },
+    {
+      "text": "She'll order so much food, and binges on it, while downing shots the whole time. The way she orders food and drinks kinda makes me change my eating and drinking habits when I'm with her. It's like I'm...",
+      "screener": {
+        "label": 0,
+        "confidence": 0.8539128303527832,
+        "probs": [
+          0.8539128303527832,
+          0.14608719944953918
+        ]
+      },
+      "escalated": false,
+      "adversarial": null,
+      "final": {
+        "label": 0,
+        "confidence": 0.8539128303527832,
+        "source": "screener"
+      }
+    },
+    {
+      "text": "The contract with Apex is over and they screwed me hard. I don't have another job lined up despite having never stopped looking, and I was counting on my income taxes to pay back all the people who I ...",
+      "screener": {
+        "label": 1,
+        "confidence": 0.9819551110267639,
+        "probs": [
+          0.018044879660010338,
+          0.9819551110267639
+        ]
+      },
+      "escalated": false,
+      "adversarial": null,
+      "final": {
+        "label": 1,
+        "confidence": 0.9819551110267639,
+        "source": "screener"
+      }
+    },
+    {
+      "text": "At 26... it was a roller coaster ride. It was great at the start... then I caught him with someone else at a party. I broke up there and then, realised I couldn't let go... we got back together, we br...",
+      "screener": {
+        "label": 1,
+        "confidence": 0.9163268804550171,
+        "probs": [
+          0.08367306739091873,
+          0.9163268804550171
+        ]
+      },
+      "escalated": false,
+      "adversarial": null,
+      "final": {
+        "label": 1,
+        "confidence": 0.9163268804550171,
+        "source": "screener"
+      }
+    },
+    {
+      "text": "For all the bad that happens on the internet, there is still plenty of good to be had. Once again, thank you very much to everyone who helped made my life easier, I really appreciate it. Heck, i'll ev...",
+      "screener": {
+        "label": 0,
+        "confidence": 0.9134202599525452,
+        "probs": [
+          0.9134202599525452,
+          0.08657972514629364
+        ]
+      },
+      "escalated": false,
+      "adversarial": null,
+      "final": {
+        "label": 0,
+        "confidence": 0.9134202599525452,
+        "source": "screener"
+      }
+    },
+    {
+      "text": "\"Indefinitely grounded\" according to my father. How do I proceed with this situation?   ---   **tl;dr**: Parents basically fucking hate me and have called me all sorts of terrible things because I was...",
+      "screener": {
+        "label": 1,
+        "confidence": 0.9587939381599426,
+        "probs": [
+          0.04120607674121857,
+          0.9587939381599426
+        ]
+      },
+      "escalated": false,
+      "adversarial": null,
+      "final": {
+        "label": 1,
+        "confidence": 0.9587939381599426,
+        "source": "screener"
+      }
+    },
+    {
+      "text": "Don\u2019t take this lightly. Acid isn\u2019t for all, and I didn\u2019t take it for a fucking therapy session\u2014but, here I am sat down in front of paper and pastels on a wood floor, not thinking about whatever happe...",
+      "screener": {
+        "label": 0,
+        "confidence": 0.7485122084617615,
+        "probs": [
+          0.7485122084617615,
+          0.25148776173591614
+        ]
+      },
+      "escalated": true,
+      "adversarial": {
+        "label": 0,
+        "raw_response": "not stressed",
+        "agreed_with_screener": true
+      },
+      "final": {
+        "label": 0,
+        "confidence": 0.85,
+        "source": "consensus"
+      }
+    },
+    {
+      "text": "So, Kim Jong Un actually gave a rare, personal response to Donald Trump's speech and my god is it chilling. He mentions late in the speech that he is thinking about his hardest response possible to Tr...",
+      "screener": {
+        "label": 0,
+        "confidence": 0.6709574460983276,
+        "probs": [
+          0.6709574460983276,
+          0.3290424942970276
+        ]
+      },
+      "escalated": true,
+      "adversarial": {
+        "label": 0,
+        "raw_response": "not stressed",
+        "agreed_with_screener": true
+      },
+      "final": {
+        "label": 0,
+        "confidence": 0.85,
+        "source": "consensus"
+      }
+    },
+    {
+      "text": "I am starting a full time job over the summer and will be financially set starting in June. May is going to be very hard for me. My rent is 785, I have other bills as well as purchasing groceries. I c...",
+      "screener": {
+        "label": 1,
+        "confidence": 0.981410026550293,
+        "probs": [
+          0.018590038642287254,
+          0.981410026550293
+        ]
+      },
+      "escalated": false,
+      "adversarial": null,
+      "final": {
+        "label": 1,
+        "confidence": 0.981410026550293,
+        "source": "screener"
+      }
+    },
+    {
+      "text": "My son was septic with respiratory distress for 5 hours (my husband and i didn't know at the time), and the medical staff was too incompetent to realize. The ambulance staff was even worse. My son alm...",
+      "screener": {
+        "label": 1,
+        "confidence": 0.9539391398429871,
+        "probs": [
+          0.04606087878346443,
+          0.9539391398429871
+        ]
+      },
+      "escalated": false,
+      "adversarial": null,
+      "final": {
+        "label": 1,
+        "confidence": 0.9539391398429871,
+        "source": "screener"
+      }
+    },
+    {
+      "text": "I just never had proper doctors who could diagnose me. There's a very long story there. I suffer from PTSD because I have been abused my entire life. I was physically abused by my teacher when I was 8...",
+      "screener": {
+        "label": 1,
+        "confidence": 0.9706345200538635,
+        "probs": [
+          0.02936544083058834,
+          0.9706345200538635
+        ]
+      },
+      "escalated": false,
+      "adversarial": null,
+      "final": {
+        "label": 1,
+        "confidence": 0.9706345200538635,
+        "source": "screener"
+      }
+    },
+    {
+      "text": "Deep breathing, reminding myself that I'm just irrationally panicking, promising myself to take it step by step, analyzing the emotional baggage I've placed on this paper. For weeks now, it's been sit...",
+      "screener": {
+        "label": 1,
+        "confidence": 0.9814099073410034,
+        "probs": [
+          0.018590083345770836,
+          0.9814099073410034
+        ]
+      },
+      "escalated": false,
+      "adversarial": null,
+      "final": {
+        "label": 1,
+        "confidence": 0.9814099073410034,
+        "source": "screener"
+      }
+    }
+  ],
+  "y_true": [
+    1,
+    0,
+    0,
+    0,
+    1,
+    1,
+    0,
+    1,
+    0,
+    1,
+    1,
+    1,
+    0,
+    1,
+    1,
+    0,
+    1,
+    0,
+    0,
+    1,
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    0,
+    0,
+    0,
+    1,
+    0,
+    1,
+    1,
+    0,
+    1,
+    1,
+    0,
+    1,
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    0,
+    1,
+    0,
+    1,
+    1,
+    1,
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    0,
+    0,
+    1,
+    0,
+    1,
+    0,
+    0,
+    1,
+    0,
+    0,
+    1,
+    0,
+    1,
+    1,
+    1,
+    0,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    1,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    0,
+    1,
+    0,
+    1,
+    1,
+    1,
+    1,
+    0,
+    0,
+    1,
+    0,
+    1,
+    0,
+    0,
+    1,
+    1,
+    1,
+    0,
+    1,
+    1,
+    1,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0,
+    1,
+    1,
+    1,
+    0,
+    1,
+    0,
+    0,
+    1,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1
+  ]
+}
