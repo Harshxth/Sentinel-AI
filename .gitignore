@@ -89,3 +89,6 @@ desktop.ini
 presentation/template_unpacked/
 presentation/template.pptx
 node_modules/
+
+# Claude session handoff docs
+.claude-handoff.md
